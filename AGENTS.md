@@ -177,6 +177,52 @@ DevOps 엔지니어
 - 간결하고 객관적인 기술 문서 스타일 유지
 - '~'는 취소선으로 표시되므로 ' ~ '로 앞뒤에 스페이스를 붙임
 
+## 파일·폴더 이름 규칙
+- 파일·폴더 이름은 영어 소문자 kebab-case로 작성함 (예: `customer-analysis.md`). 한글 이름 사용 금지  
+- 문서 본문은 기존대로 한글로 작성함  
+- NPD 스킬·가이드에 적힌 한글 산출물 경로는 아래 대응표의 영어 경로로 바꿔서 저장하고 읽음  
+- 스킬이 다음 단계 입력으로 한글 경로를 지시해도 대응표의 영어 경로 파일을 읽음  
+- 서브에이전트에 위임할 때 출력·입력 경로는 반드시 대응표의 영어 경로로 전달함  
+- 대응표에 없는 새 파일도 같은 규칙으로 영어 이름을 지음
+
+| NPD 기본 경로 (한글) | 이 프로젝트 경로 (영어) |
+|---|---|
+| `docs/plan/define/MVP정의.md` | `docs/plan/define/mvp-definition.md` |
+| `docs/plan/define/고객분석.md` | `docs/plan/define/customer-analysis.md` |
+| `docs/plan/define/시장조사.md` | `docs/plan/define/market-research.md` |
+| `docs/plan/define/고객경험단계.md` | `docs/plan/define/customer-journey-stages.md` |
+| `docs/plan/define/관찰결과.md` | `docs/plan/define/observation-results.md` |
+| `docs/plan/define/체험결과.md` | `docs/plan/define/experience-test-results.md` |
+| `docs/plan/define/고객경험인터뷰결과.md` | `docs/plan/define/cx-interview-results.md` |
+| `docs/plan/define/고객경험인터뷰결과취합.md` | `docs/plan/define/cx-interview-summary.md` |
+| `docs/plan/define/유저저니맵.md` / `.svg` | `docs/plan/define/user-journey-map.md` / `.svg` |
+| `docs/plan/define/문제가설.md` | `docs/plan/define/problem-hypothesis.md` |
+| `docs/plan/define/문제검증인터뷰결과.md` | `docs/plan/define/problem-interview-results.md` |
+| `docs/plan/define/문제검증인터뷰결과취합.md` | `docs/plan/define/problem-interview-summary.md` |
+| `docs/plan/define/비즈니스가치.md` | `docs/plan/define/business-value.md` |
+| `docs/plan/think/킹핀문제.md` | `docs/plan/think/kingpin-problem.md` |
+| `docs/plan/think/문제해결방향성.md` | `docs/plan/think/problem-solving-direction.md` |
+| `docs/plan/think/솔루션탐색.md` | `docs/plan/think/solution-exploration.md` |
+| `docs/plan/think/솔루션후보.md` | `docs/plan/think/solution-candidates.md` |
+| `docs/plan/think/솔루션평가.md` | `docs/plan/think/solution-evaluation.md` |
+| `docs/plan/think/솔루션우선순위평가.svg` | `docs/plan/think/solution-priority-matrix.svg` |
+| `docs/plan/think/핵심솔루션.md` | `docs/plan/think/core-solution.md` |
+| `docs/plan/think/비즈니스모델.md` | `docs/plan/think/business-model.md` |
+| `docs/plan/think/서비스기획서스크립트.md` | `docs/plan/think/service-plan-script.md` |
+| `docs/plan/think/es/{순번}-{유저플로우명}.puml` | `docs/plan/think/es/{순번}-{user-flow-name}.puml` |
+| `docs/plan/think/es/리뷰의견.md` | `docs/plan/think/es/review-comments.md` |
+| `docs/plan/think/es/리뷰반영결과.md` | `docs/plan/think/es/review-resolution.md` |
+| `docs/plan/design/PRD-리뷰의견.md` | `docs/plan/design/prd-review-comments.md` |
+| `docs/plan/design/PRD-리뷰반영결과.md` | `docs/plan/design/prd-review-resolution.md` |
+| `docs/plan/design/PRD.md` | `docs/plan/design/prd.md` |
+| `docs/plan/design/userstory-리뷰의견.md` | `docs/plan/design/userstory-review-comments.md` |
+| `docs/plan/design/userstory-리뷰반영결과.md` | `docs/plan/design/userstory-review-resolution.md` |
+| `docs/plan/design/uiux/references/레퍼런스분석.md` | `docs/plan/design/uiux/references/reference-analysis.md` |
+| `docs/plan/design/uiux/prototype/{번호}-{한글화면명}.html` | `docs/plan/design/uiux/prototype/{번호}-{screen-name}.html` |
+| `docs/plan/design/uiux/prototype/테스트결과.md` | `docs/plan/design/uiux/prototype/test-results.md` |
+| `docs/plan/design/uiux/prototype/screenshots/{번호}-{화면명}.png` | `.../screenshots/{번호}-{screen-name}.png` |
+| `docs/plan/define/archive/` (버린 MVP 안) | `docs/plan/define/archive/mvp-definition-r{회차}-{topic}.md` |
+
 ## 정직한 보고 규칙
 ### 핵심 원칙
 - **실행하지 않은 것을 완료라고 보고하지 않는다**
