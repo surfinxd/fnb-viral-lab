@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버거 리캡 페르소나</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+html, body { margin: 0; background: #E6E9EF; }
+p, h2, h3 { margin: 0; }
+table { border-collapse: collapse; }
+.frame { width: 1920px; height: 1080px; margin: 24px auto; transform-origin: top left; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+.frame > section { width: 1920px; height: 1080px; overflow: hidden; }
+:root {
+  --navy: #1E2A5C;
+  --blue: #2E74C6;
+  --ink: #2B3242;
+  --slate: #4A5364;
+  --muted: #5E6779;
+  --tint: #EEF3FA;
+  --alt: #F5F8FC;
+  --head: #E2EEF9;
+  --dark: #404155;
+  --border: #D9E0EC;
+  --paper: #FCFCFD;
+}
+
+body {
+  font-family: 'Noto Sans KR', Arial, sans-serif;
+  color: var(--ink);
+}
+
+section {
+  background: var(--paper);
+  padding: 48px 96px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+section .title {
+  font-size: 52px;
+  font-weight: 700;
+  color: #2C2926;
+  line-height: 1.15;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+section .lead {
+  font-size: 28px;
+  font-weight: 500;
+  color: #14161C;
+  line-height: 1.3;
+}
+
+/* 페르소나 정의 */
+.cols {
+  flex: 1;
+  display: flex;
+  gap: 48px;
+  margin-top: 8px;
+}
+
+.left {
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-left: 48px;
+  border-left: 2px solid var(--border);
+}
+
+.who {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.who-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.who-text .name {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.who-text .alias {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.who-text .pill {
+  align-self: flex-start;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--tint);
+  border: 2px solid #C3CEE0;
+  border-radius: 999px;
+  padding: 4px 20px;
+}
+
+.cap {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--dark);
+  border-radius: 8px;
+  padding: 4px 18px;
+  margin-top: 6px;
+}
+
+.info {
+  width: 100%;
+  font-size: 24px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.info td {
+  padding: 6px 12px;
+}
+
+.info .k {
+  width: 170px;
+  color: var(--navy);
+}
+
+.info .odd {
+  background: var(--alt);
+}
+
+.headline {
+  font-size: 40px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--blue);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.bgcard {
+  background: var(--alt);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bgcard p {
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.row.sep {
+  border-top: 2px solid #EDF0F6;
+  padding-top: 18px;
+}
+
+.row .label {
+  width: 210px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.row .val {
+  flex: 1;
+  font-size: 26px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.needs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.needs p {
+  font-size: 26px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.persona u {
+  color: var(--navy);
+}
+
+.persona .headline u {
+  color: var(--blue);
+}
+
+/* 근거표 */
+.evidence {
+  width: 100%;
+  font-size: 24px;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-top: 8px;
+}
+
+.evidence th {
+  color: var(--navy);
+}
+
+.evidence td,
+.evidence th {
+  padding: 7px 14px;
+}
+
+.evidence .hd {
+  background: var(--head);
+}
+
+.evidence .odd {
+  background: var(--alt);
+}
+
+.evidence .k {
+  color: var(--navy);
+}
+
+.evidence .assume {
+  color: var(--blue);
+}
+
+.evidence .interp {
+  color: var(--dark);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.left, .right, .evidence {
+  animation: rise 500ms ease-out both;
+}
+
+.right {
+  animation-delay: 150ms;
+}
+
+</style>
+</head>
+<body>
+<!-- 원본: 아티팩트 https://claude.ai/artifact/5yUSjWHBvbpmXj3EY4Z82K (같은 내용을 오프라인으로 보는 사본) -->
+<div class="frame"><section id="p1" class="persona">
+<h2 class="title">3. 유저저니맵 작성: 페르소나 정의 (P1)</h2>
+<p class="lead">고객에 대한 공감과 이해를 위해 고객 유형을 대표하는 페르소나를 정의하고 페르소나의 입장에서 유저저니맵을 작성함</p>
+<div class="cols">
+<div class="left">
+<div class="who">
+<svg aria-label="휴대폰 대화창을 보는 단순한 인물 그림(예시)" width="180" height="150" viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="100" width="116" height="50" rx="22" fill="#2E74C6"/><circle cx="80" cy="18" r="16" fill="#1E2A5C"/><circle cx="80" cy="62" r="44" fill="#1E2A5C"/><circle cx="80" cy="68" r="36" fill="#EEF3FA" stroke="#D9E0EC" stroke-width="2"/><ellipse cx="66" cy="64" rx="4" ry="5" fill="#1E2A5C"/><ellipse cx="94" cy="64" rx="4" ry="5" fill="#1E2A5C"/><path d="M68 80 Q80 90 92 80" fill="none" stroke="#1E2A5C" stroke-width="3" stroke-linecap="round"/><rect x="128" y="86" width="30" height="52" rx="6" fill="#404155"/><rect x="133" y="95" width="20" height="9" rx="3" fill="#FCFCFD"/></svg>
+<div class="who-text">
+<p class="name">윤하나</p>
+<p class="alias">가명</p>
+<p class="pill">가벼운 평가형</p>
+</div>
+</div>
+<p class="cap">그림은 이해를 돕기 위한 예시(가정)</p>
+<p class="badge">필수</p>
+<table class="info">
+<tr><td class="k">나이</td><td>29세 (가정)</td></tr>
+<tr class="odd"><td class="k">성별</td><td>여성 (가정)</td></tr>
+<tr><td class="k">직업</td><td>회사원, 사무직 (가정)</td></tr>
+<tr class="odd"><td class="k">가족</td><td>혼자 삶 (가정)</td></tr>
+<tr><td class="k">거주지</td><td>서울 (가정)</td></tr>
+<tr class="odd"><td class="k">성향</td><td>맛있는 건 챙겨 먹지만, 기록은 귀찮아함</td></tr>
+</table>
+<p class="badge">제품별 추가</p>
+<table class="info">
+<tr><td class="k">자주 쓰는 앱</td><td>인스타그램, 카카오톡, 네이버 지도, 유튜브 뮤직</td></tr>
+<tr class="odd"><td class="k">햄버거 빈도</td><td>한 달에 2 ~ 3번</td></tr>
+<tr><td class="k">상황</td><td>올해 신메뉴는 3 ~ 4개뿐, “생각보다 적다” 느낌</td></tr>
+</table>
+</div>
+<div class="right">
+<h3 class="headline">신메뉴는 <u>가게 포스터로 우연히</u> 알고 먹으며,<br>평가는 <u>남기기 귀찮지만 친구와는 나누는</u> 가벼운 평가형</h3>
+<div class="bgcard">
+<p>“새 버거는 <u><b>가게 앞 포스터</b></u>를 보고 알게 돼요. 출시일은 잘 몰라요.”</p>
+<p>“정말 맛있으면 인스타에 올리지만, 따로 <u><b>기록은 귀찮아요</b></u>.”</p>
+<p>“매장에선 <u><b>리뷰 남기라는 데가 없어서</b></u> 굳이 안 남겨요.”</p>
+<p>“맛 얘기는 <u><b>친구랑 카톡으로</b></u> 해요. 별로인 건 말로만 해요.”</p>
+</div>
+<div class="row"><p class="label">목표</p><p class="val">올해 먹은 메뉴로 <b>‘내 음식 취향’</b>을 알고, 친구와 <b>‘가볍게 비교’</b>하기</p></div>
+<div class="row"><p class="label">니즈</p>
+<div class="needs">
+<p>① 새 앱이나 남길 곳을 찾지 않고 <u><b>몇 번 누르면 끝나는</b></u> 평가</p>
+<p>② 사진첩을 뒤지지 않아도 <u><b>먹은 메뉴를 떠올리게</b></u> 해 주는 목록</p>
+<p>③ 추천과 비추천 사이, <u><b>“또 먹어볼 메뉴”</b></u> 같은 가운데 답</p>
+<p>④ 페이지는 짧게, 결과는 <u><b>친구와 카톡으로 비교</b></u>할 수 있게</p>
+</div>
+</div>
+<div class="row sep"><p class="label">디지털 친화도</p><p class="val"><b>중</b>: 쓰던 앱은 능숙하지만, <u><b>새 앱을 따로 여는 건</b></u> 귀찮아함</p></div>
+</div>
+</div>
+</section></div>
+<div class="frame"><section id="p1-evidence">
+<h2 class="title">3. 유저저니맵 작성: 페르소나 근거 (P1)</h2>
+<p class="lead">페르소나의 각 항목이 실제 인터뷰의 어느 발언에서 나왔는지, 사실과 가정을 나누어 밝힘</p>
+<table class="evidence">
+<tr class="hd"><th style="width:15%">항목</th><th style="width:22%">내용</th><th style="width:50%">인터뷰 근거 발언</th><th style="width:13%;text-align:center">사실 또는 가정</th></tr>
+<tr><td class="k">이름</td><td>윤하나</td><td>기록지 표지 이름 칸 (p1), 공개용 가명으로 바꿈</td><td style="text-align:center">가명</td></tr>
+<tr class="odd"><td class="k">나이, 성별</td><td>29세, 여성</td><td>연령대 칸 “20대 / 30대” 중 표시 없음 (p1)</td><td class="assume" style="text-align:center">가정</td></tr>
+<tr><td class="k">직업, 가족, 거주지</td><td>회사원, 혼자 삶, 서울</td><td>질문은 있었으나 답 기록 없음 (p2)</td><td class="assume" style="text-align:center">가정</td></tr>
+<tr class="odd"><td class="k">성향</td><td>맛있는 건 챙기나 기록은 귀찮음</td><td>“기대했거나 처음 먹는 메뉴는 사진”, “귀찮음” (Step 4, 5)</td><td class="interp" style="text-align:center">해석</td></tr>
+<tr><td class="k">앱, 빈도</td><td>인스타그램 외 3개, 월 2 ~ 3번</td><td>“인스타그램만”, “한 달에 두 세번” (p2), 카톡과 지도 언급</td><td style="text-align:center">사실</td></tr>
+<tr class="odd"><td class="k">상황</td><td>올해 신메뉴 3 ~ 4개</td><td>“3 ~ 4개였고 비교적으로 적은 것 같다” (Step 7)</td><td style="text-align:center">사실</td></tr>
+<tr><td class="k">헤드라인</td><td>포스터로 우연히, 남기기 귀찮음</td><td>“가게 지나가다가 포스터”, “귀찮음” (p2, Step 5)</td><td class="interp" style="text-align:center">해석</td></tr>
+<tr class="odd"><td class="k">백그라운드 1, 2</td><td>포스터로 앎, 기록 귀찮음</td><td>“출시일에는 관심이 없었다”, “너무 맛있었을 때 인스타” (Step 1, 6)</td><td style="text-align:center">사실</td></tr>
+<tr><td class="k">백그라운드 3, 4</td><td>매장은 요청 없음, 카톡과 말</td><td>“매장에서는 그런게 없어서”, “만나서 말로는” (Step 6)</td><td style="text-align:center">사실</td></tr>
+<tr class="odd"><td class="k">목표</td><td>내 취향 알기, 친구와 비교</td><td>“취향을 파악할 수 있어서 좋았다”, “친구랑 공유하는 용도” (Step 7)</td><td class="interp" style="text-align:center">해석</td></tr>
+<tr><td class="k">니즈 ①, ②</td><td>몇 번 누르기, 기억 대신 목록</td><td>“빠르게 선택할 수 있는게 편할 것”, “키워드가 없으면 찾기 어렵다”</td><td style="text-align:center">사실</td></tr>
+<tr class="odd"><td class="k">니즈 ③, ④</td><td>가운데 답, 짧은 결산과 비교</td><td>“또 먹어볼 메뉴?”, “페이지가 너무 많아서 별로” (Step 5, 7)</td><td style="text-align:center">사실</td></tr>
+<tr><td class="k">디지털 친화도</td><td>중</td><td>“꼭 전용 앱을 들어가서 리뷰를 해야하는건 귀찮아서” (Step 5)</td><td class="interp" style="text-align:center">해석</td></tr>
+</table>
+</section></div>
+<div class="frame"><section id="p2" class="persona">
+<h2 class="title">3. 유저저니맵 작성: 페르소나 정의 (P2)</h2>
+<p class="lead">고객에 대한 공감과 이해를 위해 고객 유형을 대표하는 페르소나를 정의하고 페르소나의 입장에서 유저저니맵을 작성함</p>
+<div class="cols">
+<div class="left">
+<div class="who">
+<svg aria-label="휴대폰으로 후기를 살펴보는 단순한 인물 그림(예시)" width="180" height="150" viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="100" width="116" height="50" rx="22" fill="#404155"/><path d="M36 70 Q36 18 80 18 Q124 18 124 70 L124 104 L36 104 Z" fill="#1E2A5C"/><circle cx="80" cy="68" r="36" fill="#EEF3FA" stroke="#D9E0EC" stroke-width="2"/><ellipse cx="66" cy="64" rx="4" ry="5" fill="#1E2A5C"/><ellipse cx="94" cy="64" rx="4" ry="5" fill="#1E2A5C"/><path d="M70 84 L90 84" fill="none" stroke="#1E2A5C" stroke-width="3" stroke-linecap="round"/><rect x="128" y="80" width="30" height="58" rx="6" fill="#2E74C6"/><rect x="133" y="89" width="20" height="5" rx="2" fill="#FCFCFD"/><rect x="133" y="98" width="20" height="5" rx="2" fill="#FCFCFD"/><rect x="133" y="107" width="14" height="5" rx="2" fill="#FCFCFD"/></svg>
+<div class="who-text">
+<p class="name">정민지</p>
+<p class="alias">가명</p>
+<p class="pill">확인 후 시식형</p>
+</div>
+</div>
+<p class="cap">그림은 이해를 돕기 위한 예시(가정)</p>
+<p class="badge">필수</p>
+<table class="info">
+<tr><td class="k">나이</td><td>30세</td></tr>
+<tr class="odd"><td class="k">성별</td><td>여성</td></tr>
+<tr><td class="k">직업</td><td>취업 준비생</td></tr>
+<tr class="odd"><td class="k">가족</td><td>부모님과 함께 삶 (가정)</td></tr>
+<tr><td class="k">거주지</td><td>경기도 (가정)</td></tr>
+<tr class="odd"><td class="k">성향</td><td>돈 쓰기 전에 꼼꼼히 따져 보는 편</td></tr>
+</table>
+<p class="badge">제품별 추가</p>
+<table class="info">
+<tr><td class="k">자주 쓰는 앱</td><td>인스타그램, 유튜브, 네이버 블로그, 네이버</td></tr>
+<tr class="odd"><td class="k">햄버거 빈도</td><td>자주 안 먹음(이번 달에 먹음)</td></tr>
+<tr><td class="k">상황</td><td>올해 신메뉴는 연초 1개, 누가 사 줘서 먹음</td></tr>
+</table>
+</div>
+<div class="right">
+<h3 class="headline"><u>가격과 후기를 먼저 따져</u> 실패를 피하고,<br><u>확실한 맛 판정만 알리는</u> 꼼꼼한 확인형</h3>
+<div class="bgcard">
+<p>“비싸면 안 사요. 후기는 <u><b>별점 낮은 순</b></u>으로 많이 봐요.”</p>
+<p>“이번 신메뉴는 <u><b>누가 사 줘서</b></u> 먹어 봤어요.”</p>
+<p>“먹고 나면 <u><b>다음에 또 먹을 만한지</b></u>로 판단해요.”</p>
+<p>“감동이거나 최악이면 <u><b>비추천도 스토리에</b></u> 올려요.”</p>
+</div>
+<div class="row"><p class="label">목표</p><p class="val"><b>‘실패 없는 메뉴’</b>를 고르고, 확실한 맛은 <b>‘남에게도’</b> 알리기</p></div>
+<div class="row"><p class="label">니즈</p>
+<div class="needs">
+<p>① 별점보다 <u><b>반복되는 맛 평가와 이유</b></u>를 한눈에 보기</p>
+<p>② 비싼 신메뉴는 <u><b>먹어 본 사람 판정</b></u>을 보고 정하기</p>
+<p>③ 추천 대신 <u><b>“또 먹을 만함”</b></u>으로 고를 수 있는 답</p>
+<p>④ 결산은 <u><b>맛과 추천 여부가 먼저</b></u>, 적게 먹어도 볼 만하게</p>
+</div>
+</div>
+<div class="row sep"><p class="label">디지털 친화도</p><p class="val"><b>상</b>: 후기를 <u><b>별점 낮은 순으로 다시 줄 세워</b></u> 볼 만큼 능숙함</p></div>
+</div>
+</div>
+</section></div>
+<div class="frame"><section id="p2-evidence">
+<h2 class="title">3. 유저저니맵 작성: 페르소나 근거 (P2)</h2>
+<p class="lead">페르소나의 각 항목이 실제 인터뷰의 어느 발언에서 나왔는지, 사실과 가정을 나누어 밝힘</p>
+<table class="evidence">
+<tr class="hd"><th style="width:15%">항목</th><th style="width:22%">내용</th><th style="width:50%">인터뷰 근거 발언</th><th style="width:13%;text-align:center">사실 또는 가정</th></tr>
+<tr><td class="k">이름, 나이, 직업</td><td>정민지, 30세, 취업 준비생</td><td>“(이름), 30세, 취준생” (원본 1행), 이름은 공개용 가명</td><td style="text-align:center">사실(가명)</td></tr>
+<tr class="odd"><td class="k">성별</td><td>여성</td><td>원본 기록에는 없음. 팀 확인으로 정정(2026-11-30)</td><td style="text-align:center">사실</td></tr>
+<tr><td class="k">가족, 거주지</td><td>부모님과 삶, 경기도</td><td>기록 없음</td><td class="assume" style="text-align:center">가정</td></tr>
+<tr class="odd"><td class="k">성향</td><td>꼼꼼히 따져 봄</td><td>“후기를 엄청보고”, “가격이 제일 중요” (11, 39행)</td><td class="interp" style="text-align:center">해석</td></tr>
+<tr><td class="k">앱, 빈도</td><td>인스타그램 외 3개, 자주 안 먹음</td><td>앱 4개 (2행), “햄버거를 자주 먹진 않음” (5행)</td><td style="text-align:center">사실</td></tr>
+<tr class="odd"><td class="k">상황</td><td>연초 신메뉴 1개, 남이 사 줌</td><td>“올해초” (6행), “누가 사줘서 먹어본 것” (10행)</td><td style="text-align:center">사실</td></tr>
+<tr><td class="k">헤드라인</td><td>가격과 후기, 확실한 판정만</td><td>“비싸면 시도 안함”, “감동 or 최악이면” (39, 61행)</td><td class="interp" style="text-align:center">해석</td></tr>
+<tr class="odd"><td class="k">백그라운드 1, 2</td><td>비싸면 안 삼, 사 줘서 먹음</td><td>“별점낮은순으로” (11행), “누가 사줘서” (10행)</td><td style="text-align:center">사실</td></tr>
+<tr><td class="k">백그라운드 3, 4</td><td>또 먹을지 판단, 비추천도 올림</td><td>“다음에 또 먹을 수 있겠다 여부” (41행), “확실하게 비추” (57행)</td><td style="text-align:center">사실</td></tr>
+<tr class="odd"><td class="k">목표</td><td>실패 없는 선택, 남에게 알림</td><td>“반복된 맛에대한 평가가 있으면 안먹음”, “공익을 위해” (11, 61행)</td><td class="interp" style="text-align:center">해석</td></tr>
+<tr><td class="k">니즈 ①, ②</td><td>이유 있는 후기, 판정 보고 정함</td><td>“이유가 상세면 괜찬다” (13행), “비싸면 시도 안함” (39행)</td><td class="interp" style="text-align:center">해석</td></tr>
+<tr class="odd"><td class="k">니즈 ③</td><td>“또 먹을 만함” 답</td><td>“추천보다는 이거 다음에 또 먹어볼만 하다” (35행)</td><td style="text-align:center">사실</td></tr>
+<tr><td class="k">니즈 ④</td><td>맛과 추천 먼저, 적어도 볼 만함</td><td>“맛, 추천여부를 먼저 공유” (81행), 결산 공유 안 함 (75행)</td><td style="text-align:center">사실</td></tr>
+<tr class="odd"><td class="k">디지털 친화도</td><td>상</td><td>“별점낮은순으로” (11행), 배달 주문처와 지도에 후기 (48행)</td><td class="interp" style="text-align:center">해석</td></tr>
+</table>
+</section></div>
+<script>
+function fit() {
+  var s = Math.min(1, (window.innerWidth - 32) / 1920);
+  document.querySelectorAll('.frame').forEach(function (f) {
+    f.style.transform = 'scale(' + s + ')';
+    f.style.marginBottom = (24 - 1080 * (1 - s)) + 'px';
+    f.style.marginLeft = Math.max(16, (window.innerWidth - 1920 * s) / 2) + 'px';
+  });
+}
+window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

@@ -36,3 +36,9 @@ Thumbs.db
 .dmap/
 .omc/
 .temp/
+
+# 원본 인터뷰 기록 (실명 포함, 원격 저장소에 올리지 않음)
+docs/interview/
+
+# Office 임시 잠금 파일
+~$*
