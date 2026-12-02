@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>버거 신메뉴 유저 저니맵</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root {
+  --navy: #1E2A5C; --blue: #2E74C6; --red: #B4462E; --ink: #2B3242; --slate: #4A5364; --muted: #5E6779;
+  --tint: #EEF3FA; --alt: #F5F8FC; --head: #E2EEF9; --border: #D9E0EC; --paper: #FCFCFD; --bg: #F1F3F7;
+  --pain: #FCEFEC; --gain: #EAF5EE; --gaininfo: #2F7A4B;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; }
+main { max-width: 1520px; margin: 0 auto; padding: 32px 16px 64px; overflow-wrap: anywhere; }
+main > *, .cmp, .personas > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 30px; margin: 0 0 6px; color: #2C2926; }
+h2 { font-size: 22px; margin: 44px 0 14px; color: var(--navy); }
+h3, h4 { margin: 0; }
+small { font-weight: 400; color: var(--muted); }
+.meta { color: var(--slate); margin: 0 0 14px; }
+.notice { background: #FFF7E6; border: 1px solid #F0D9A8; border-radius: 10px; padding: 12px 16px; color: #5A4A20; }
+.notice b { color: #3D3010; }
+.personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.persona { background: var(--paper); border: 1px solid var(--border); border-top: 5px solid var(--c); border-radius: 12px; padding: 18px 20px; }
+.persona header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.persona .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.persona h3 { font-size: 20px; color: var(--navy); }
+.persona .role { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--c); background: var(--tint); border-radius: 999px; padding: 2px 12px; }
+.persona dl { display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; margin: 0; }
+.persona dt { font-weight: 700; color: var(--navy); }
+.persona dd { margin: 0; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.tabs button { font: inherit; font-weight: 700; border: 1px solid var(--border); background: var(--paper); color: var(--slate); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.panel[hidden] { display: none; }
+.scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; }
+.map { width: 1400px; table-layout: fixed; }
+.map col.rh, .map th.rh { width: 140px; }
+.map th, .map td { border-bottom: 1px solid #EDF0F6; border-left: 1px solid #EDF0F6; padding: 10px 12px; vertical-align: top; text-align: left; }
+.map thead th { background: var(--head); color: var(--navy); font-size: 15px; width: 180px; }
+.map thead th.rh { background: var(--head); }
+.map .no { display: inline-flex; width: 22px; height: 22px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 12px; align-items: center; justify-content: center; margin-right: 6px; }
+.map th.rh { background: var(--alt); color: var(--navy); font-size: 14px; position: sticky; left: 0; z-index: 1; }
+.map td.curve { padding: 0; }
+.map tr.pain td { background: var(--pain); }
+.map tr.gain td { background: var(--gain); }
+.map tr.why td { font-size: 13px; color: var(--muted); background: #FAFBFD; }
+svg .grid { stroke: #E4E8F0; stroke-width: 1; }
+svg .gl { font-size: 12px; fill: #8A93A6; }
+svg .pv { font-size: 15px; font-weight: 700; text-anchor: middle; }
+.cmp { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.cmp .scroll { border: 0; }
+.axis { display: grid; grid-template-columns: repeat(7, 180px); width: 1260px; text-align: center; font-weight: 700; color: var(--navy); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font-size: 14px; color: var(--slate); }
+.legend i { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.legend i.d { border-top-style: dashed; }
+.box { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+.box table th, .box table td { padding: 10px 14px; border-bottom: 1px solid #EDF0F6; text-align: left; vertical-align: top; }
+.box table th { background: var(--head); color: var(--navy); white-space: nowrap; }
+.rank { font-weight: 700; color: var(--red); white-space: nowrap; }
+.src { font-size: 13px; color: var(--muted); }
+.num { font-weight: 700; text-align: center !important; }
+ol.ins { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; counter-reset: i; }
+ol.ins li { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; counter-increment: i; }
+ol.ins h4 { color: var(--navy); font-size: 17px; margin-bottom: 6px; }
+ol.ins h4::before { content: counter(i); display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 13px; align-items: center; justify-content: center; margin-right: 8px; }
+ol.ins p, ul.opps p { margin: 0; }
+ul.opps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.opp { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.opp.hi { border-color: var(--blue); box-shadow: inset 0 4px 0 var(--blue); }
+.opp .tag { font-size: 12px; font-weight: 700; color: var(--blue); background: var(--tint); border-radius: 999px; padding: 2px 10px; }
+.opp h4 { margin: 10px 0 6px; color: var(--navy); font-size: 17px; }
+.opp .src { margin-top: 8px; }
+.where { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.where div { background: var(--tint); border-radius: 12px; padding: 14px 16px; }
+.where b { color: var(--navy); }
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { h1 { font-size: 24px; } .persona dl { grid-template-columns: 80px 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>버거 신메뉴 유저 저니맵</h1>
+<p class="meta">2026 버거 신메뉴 리캡 / 기획 Phase 2 Step 3 / 작성: 도그냥(내용), 클로니(화면) / 2026-11-30</p>
+<p class="notice"><b>실제 인터뷰 2건</b>으로 그린 지도임. 2명뿐이라 모든 내용은 <b>신호 수준</b>이고, 1단계 최우선 고객인 <b>핵심 인증형의 실제 근거는 아직 없음</b>. 이름은 공개용 가명. 지금의 신메뉴 경험을 그렸고, 우리 리캡이 들어갈 자리는 맨 아래에만 둠.</p>
+
+<h2>1. 페르소나</h2>
+<div class="personas">
+<article class="persona" style="--c:#2E74C6"><header><span class="dot"></span><h3>P1 윤하나 <small>가명</small></h3><span class="role">주 페르소나</span></header><dl><dt>세그먼트</dt><dd>가벼운 평가형 (인증 행동은 &quot;정말 맛있을 때&quot;만)  </dd><dt>배경</dt><dd>20대 또는 30대(기록에 표시 없음). 햄버거는 한 달 2 ~ 3번. 올해 신메뉴는 3 ~ 4개  </dd><dt>목표</dt><dd>올해 먹은 메뉴로 내 음식 취향을 알고, 친구와 가볍게 비교하기  </dd><dt>좌절 요소</dt><dd>판단을 남길 곳을 찾는 게 귀찮음. 먹은 메뉴를 떠올릴 실마리가 없음  </dd><dt>디지털 친화도</dt><dd>중. 쓰던 앱은 능숙, 새 앱을 따로 여는 건 귀찮아함</dd></dl></article>
+<article class="persona" style="--c:#B4462E"><header><span class="dot"></span><h3>P2 정민지 <small>가명</small></h3><span class="role">보조 페르소나</span></header><dl><dt>세그먼트</dt><dd>확인 후 시식형 (남기는 쪽으로는 인증형에 가까움)  </dd><dt>배경</dt><dd>30세, 취업 준비생. 햄버거는 자주 안 먹음. 올해 신메뉴는 연초 1개, 남이 사 줌  </dd><dt>목표</dt><dd>실패 없는 메뉴를 고르고, 확실한 맛은 남에게도 알리기  </dd><dt>좌절 요소</dt><dd>별 5개만 있는 후기는 못 믿음. 비싸면 시도 못 함  </dd><dt>디지털 친화도</dt><dd>상. 후기를 별점 낮은 순으로 다시 줄 세워 봄</dd></dl></article>
+</div>
+
+<h2>2. 여정 맵</h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="m1">P1 윤하나</button>
+<button role="tab" aria-selected="false" data-t="m2">P2 정민지</button>
+</div>
+<section class="panel" id="m1"><div class="scroll"><table class="map"><thead><tr><th class="rh"></th><th><span class="no">1</span>인지</th><th><span class="no">2</span>탐색과 비교</th><th><span class="no">3</span>구매</th><th><span class="no">4</span>식사</th><th><span class="no">5</span>평가</th><th><span class="no">6</span>공유</th><th><span class="no">7</span>회상</th></tr></thead><tbody><tr class="emo"><th class="rh">감정<br><small>1 ~ 5점</small></th><td colspan="7" class="curve"><svg viewBox="0 0 1260 220" width="1260" height="220" role="img" aria-label="감정 곡선"><line x1="0" x2="1260" y1="196.0" y2="196.0" class="grid"/><text x="6" y="192.0" class="gl">1</text><line x1="0" x2="1260" y1="153.0" y2="153.0" class="grid"/><text x="6" y="149.0" class="gl">2</text><line x1="0" x2="1260" y1="110.0" y2="110.0" class="grid"/><text x="6" y="106.0" class="gl">3</text><line x1="0" x2="1260" y1="67.0" y2="67.0" class="grid"/><text x="6" y="63.0" class="gl">4</text><line x1="0" x2="1260" y1="24.0" y2="24.0" class="grid"/><text x="6" y="20.0" class="gl">5</text><polyline points="90.0,67.0 270.0,110.0 450.0,110.0 630.0,67.0 810.0,110.0 990.0,67.0 1170.0,110.0" fill="none" stroke="#2E74C6" stroke-width="3"/><circle cx="90.0" cy="67.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="90.0" y="54.0" class="pv" fill="#2E74C6">4</text><circle cx="270.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="270.0" y="97.0" class="pv" fill="#2E74C6">3</text><circle cx="450.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="450.0" y="97.0" class="pv" fill="#2E74C6">3</text><circle cx="630.0" cy="67.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="630.0" y="54.0" class="pv" fill="#2E74C6">4</text><circle cx="810.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="810.0" y="97.0" class="pv" fill="#2E74C6">3</text><circle cx="990.0" cy="67.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="990.0" y="54.0" class="pv" fill="#2E74C6">4</text><circle cx="1170.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="1170.0" y="97.0" class="pv" fill="#2E74C6">3</text></svg></td></tr><tr class=""><th class="rh">행동</th><td>지나가다 가게 앞 포스터를 봄</td><td>버거는 후기 없이 바로 먹기로 함</td><td>매장에 들어가 주문함</td><td>기대한 메뉴라 사진을 찍음</td><td>속으로 &quot;또 먹어볼 메뉴&quot;로 정함</td><td>점심 얘기 중 친구에게 카톡으로 말함</td><td>모아 보기로 지난 음식을 우연히 봄</td></tr><tr class=""><th class="rh">생각</th><td>&quot;포스터가 화려해서 잘 보였다&quot;</td><td>홍보하는 게 궁금해서 먹어 봄</td><td>디저트 품절 뒤 &quot;다음엔 빨리 가야지&quot;</td><td>바삭한 식감이 좋았음</td><td>남기는 건 귀찮아 안 남김</td><td>친구가 내 말 듣고 먹어서 좋았음</td><td>찾아보니 3 ~ 4개, 생각보다 적음</td></tr><tr class=""><th class="rh">터치포인트</th><td>가게 앞 포스터</td><td>없음(버거는 후기 안 봄)</td><td>매장 계산대</td><td>매장 자리, 휴대폰 카메라</td><td>머릿속(남긴 곳 없음)</td><td>카카오톡, 만나서 대화</td><td>인스타그램 모아 보기, 사진첩</td></tr><tr class="pain"><th class="rh">Pain Points<br><small>불편한 점</small></th><td>출시일을 몰라 우연에 맡김</td><td>식당 후기는 이벤트 때문에 못 믿음</td><td>재고를 몰라 품절로 헛걸음(디저트)</td><td>조명이 별로면 찍고도 못 올림</td><td>매장은 후기 요청이 없음, 귀찮음</td><td>비추천은 올리지 않고 말로만</td><td>실마리 없으면 먹은 메뉴를 못 찾음</td></tr><tr class="gain"><th class="rh">Gain Points<br><small>좋았던 점</small></th><td>화려한 포스터로 호기심이 생김</td><td>고민 없이 바로 결정</td><td>지나가다 바로 사 먹음</td><td>맛있었고 바삭함이 좋았음</td><td>&quot;또 먹어볼 메뉴&quot;로 기억에 남음</td><td>친구가 내 추천을 참고해 먹음</td><td>추억이 떠올라 좋았음</td></tr><tr class="why"><th class="rh">감정 근거</th><td>&quot;포스터에 그림 있어서 관심 생겨서 먹었다&quot; (p2), &quot;화려해서 잘 보였다&quot; (p3, S1)</td><td>버거는 후기 없이 &quot;궁금해서 먹어봤다&quot; (p4, S2). 감정 표현 없음 (해석)</td><td>&quot;방문해서 먹었다&quot;뿐, 이 메뉴의 불편 없음 (p4, S3). 품절 불편은 디저트 일 (해석)</td><td>&quot;후덕죽은 좋았다&quot; (p5, S5), 바삭한 식감이 좋았음 (요약)</td><td>&quot;자주 갈 정도는 아니지만 맛있었다&quot;, 남긴 이유 없음 &quot;귀찮음&quot; (p5 ~ p6, S5) (해석)</td><td>&quot;좋았다. 그걸 고려해서 먹었던 친구가 있어서&quot; (p6, S6)</td><td>모아 보기는 &quot;추억이 생각나서 좋았다&quot;(p8), 그러나 찾기 어렵고 적음(p8) (해석: 섞임)</td></tr></tbody></table></div></section>
+<section class="panel" id="m2" hidden><div class="scroll"><table class="map"><thead><tr><th class="rh"></th><th><span class="no">1</span>인지</th><th><span class="no">2</span>탐색과 비교</th><th><span class="no">3</span>구매</th><th><span class="no">4</span>식사</th><th><span class="no">5</span>평가</th><th><span class="no">6</span>공유</th><th><span class="no">7</span>회상</th></tr></thead><tbody><tr class="emo"><th class="rh">감정<br><small>1 ~ 5점</small></th><td colspan="7" class="curve"><svg viewBox="0 0 1260 220" width="1260" height="220" role="img" aria-label="감정 곡선"><line x1="0" x2="1260" y1="196.0" y2="196.0" class="grid"/><text x="6" y="192.0" class="gl">1</text><line x1="0" x2="1260" y1="153.0" y2="153.0" class="grid"/><text x="6" y="149.0" class="gl">2</text><line x1="0" x2="1260" y1="110.0" y2="110.0" class="grid"/><text x="6" y="106.0" class="gl">3</text><line x1="0" x2="1260" y1="67.0" y2="67.0" class="grid"/><text x="6" y="63.0" class="gl">4</text><line x1="0" x2="1260" y1="24.0" y2="24.0" class="grid"/><text x="6" y="20.0" class="gl">5</text><polyline points="90.0,110.0 270.0,153.0 450.0,67.0 630.0,110.0 810.0,110.0 990.0,67.0 1170.0,110.0" fill="none" stroke="#B4462E" stroke-width="3"/><circle cx="90.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="90.0" y="97.0" class="pv" fill="#B4462E">3</text><circle cx="270.0" cy="153.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="270.0" y="140.0" class="pv" fill="#B4462E">2</text><circle cx="450.0" cy="67.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="450.0" y="54.0" class="pv" fill="#B4462E">4</text><circle cx="630.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="630.0" y="97.0" class="pv" fill="#B4462E">3</text><circle cx="810.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="810.0" y="97.0" class="pv" fill="#B4462E">3</text><circle cx="990.0" cy="67.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="990.0" y="54.0" class="pv" fill="#B4462E">4</text><circle cx="1170.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="1170.0" y="97.0" class="pv" fill="#B4462E">3</text></svg></td></tr><tr class=""><th class="rh">행동</th><td>광고와 가게에서 출시와 함께 봄</td><td>후기를 별점 낮은 순으로 많이 봄</td><td>누가 사 줘서 먹음(알고 열흘 뒤)</td><td>내용물이 흘렀는지, 꽉 찼는지 봄</td><td>&quot;다음에 또 먹을 만한가&quot;로 정함</td><td>스토리에 &quot;신제품 나 먹음&quot; 올림</td><td>예전 기록을 다시 찾지 않음</td></tr><tr class=""><th class="rh">생각</th><td>신메뉴를 즐겨 찾진 않음</td><td>별 5개만 있으면 이벤트라 못 믿음</td><td>가격이 제일 중요, 비싸면 안 삼</td><td>광고 사진과 매번 다름, 빈약하면 끝</td><td>굳이 리뷰를 남길 이유가 없음</td><td>감동 또는 최악이면 비추천도 올림</td><td>누가 물어보면 찾는 정도</td></tr><tr class=""><th class="rh">터치포인트</th><td>TV 광고, 가게</td><td>후기 목록(별점 낮은 순)</td><td>사 준 사람, 포장</td><td>포장 상자, 휴대폰 카메라</td><td>머릿속(남긴다면 배달 앱, 지도 후기)</td><td>인스타그램 스토리</td><td>없음(음악 결산은 해 봄)</td></tr><tr class="pain"><th class="rh">Pain Points<br><small>불편한 점</small></th><td>관심이 낮아 먹기까지 열흘 걸림</td><td>이벤트 후기가 섞여 믿을 후기 찾기 수고</td><td>비싸면 시도 자체를 안 함</td><td>실물이 예상보다 빈약하면 다시 안 먹음</td><td>한 번 먹고 애매한 적 있음</td><td>반응은 의례적인 하트 정도</td><td>기록이 적으면 결산이 재미없음</td></tr><tr class="gain"><th class="rh">Gain Points<br><small>좋았던 점</small></th><td>출시와 함께 소식이 닿음</td><td>이유가 자세한 후기는 믿을 만함</td><td>남이 사 줘서 부담 없이 먹어 봄</td><td>맛만 좋으면 모양은 크게 상관없음</td><td>마음먹으면 남기기가 귀찮지 않음</td><td>친구의 웃음 반응이 재밌음</td><td>결과를 한눈에 보는 건 좋았음</td></tr><tr class="why"><th class="rh">감정 근거</th><td>&quot;출시와 동시에 봄&quot;(7행), &quot;신메뉴를 즐겨찾지는 않음&quot;(9행) (해석: 무덤덤)</td><td>&quot;너무 별 5개는 안믿음, 리뷰이벤트일수있고&quot;(13행), 후기를 &quot;엄청&quot; 봄(11행) (해석)</td><td>&quot;누가 사줘서 먹어본 것&quot;(10행), &quot;가격이 제일 중요&quot;(39행) (해석: 가격 부담 없음)</td><td>&quot;실물과 광고사진이 매번 달랐다&quot;, &quot;어느정도는 항상 다를 거라고 생각&quot;(31 ~ 32행) (해석)</td><td>&quot;다음에 또 먹을 수 있겠다 여부로 판단&quot;(41행). 이 메뉴의 맛 판정은 기록 없음 (해석)</td><td>&quot;새로 나왓는데 맛있다&quot;(52행), 반응 &quot;재밌음&quot;(53행)</td><td>&quot;예전에 남은걸 다시 찾아보지는 않음&quot;(72행) (해석: 무관심)</td></tr></tbody></table></div></section>
+<p class="src">감정 점수: 1 극도로 불편, 2 불편, 3 무덤덤, 4 만족, 5 감동. 감정 근거의 "(해석)"은 기록에 감정이 직접 나오지 않아 행동과 말로 매긴 점수. 근거 표기 p는 P1 기록지 쪽수, S는 질문지 Step, 행은 P2 원본 줄 번호.</p>
+
+<h2>3. 감정 곡선 비교와 리캡 기대</h2>
+<div class="cmp">
+<div class="scroll"><svg viewBox="0 0 1260 220" width="1260" height="220" role="img" aria-label="감정 곡선"><line x1="0" x2="1260" y1="196.0" y2="196.0" class="grid"/><text x="6" y="192.0" class="gl">1</text><line x1="0" x2="1260" y1="153.0" y2="153.0" class="grid"/><text x="6" y="149.0" class="gl">2</text><line x1="0" x2="1260" y1="110.0" y2="110.0" class="grid"/><text x="6" y="106.0" class="gl">3</text><line x1="0" x2="1260" y1="67.0" y2="67.0" class="grid"/><text x="6" y="63.0" class="gl">4</text><line x1="0" x2="1260" y1="24.0" y2="24.0" class="grid"/><text x="6" y="20.0" class="gl">5</text><polyline points="90.0,67.0 270.0,110.0 450.0,110.0 630.0,67.0 810.0,110.0 990.0,67.0 1170.0,110.0" fill="none" stroke="#2E74C6" stroke-width="3"/><circle cx="90.0" cy="67.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="90.0" y="54.0" class="pv" fill="#2E74C6">4</text><circle cx="270.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="270.0" y="97.0" class="pv" fill="#2E74C6">3</text><circle cx="450.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="450.0" y="97.0" class="pv" fill="#2E74C6">3</text><circle cx="630.0" cy="67.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="630.0" y="54.0" class="pv" fill="#2E74C6">4</text><circle cx="810.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="810.0" y="97.0" class="pv" fill="#2E74C6">3</text><circle cx="990.0" cy="67.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="990.0" y="54.0" class="pv" fill="#2E74C6">4</text><circle cx="1170.0" cy="110.0" r="7" fill="#fff" stroke="#2E74C6" stroke-width="3"/><text x="1170.0" y="97.0" class="pv" fill="#2E74C6">3</text><polyline points="90.0,110.0 270.0,153.0 450.0,67.0 630.0,110.0 810.0,110.0 990.0,67.0 1170.0,110.0" fill="none" stroke="#B4462E" stroke-width="3"/><circle cx="90.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="90.0" y="97.0" class="pv" fill="#B4462E">3</text><circle cx="270.0" cy="153.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="270.0" y="140.0" class="pv" fill="#B4462E">2</text><circle cx="450.0" cy="67.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="450.0" y="54.0" class="pv" fill="#B4462E">4</text><circle cx="630.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="630.0" y="97.0" class="pv" fill="#B4462E">3</text><circle cx="810.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="810.0" y="97.0" class="pv" fill="#B4462E">3</text><circle cx="990.0" cy="67.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="990.0" y="54.0" class="pv" fill="#B4462E">4</text><circle cx="1170.0" cy="110.0" r="7" fill="#fff" stroke="#B4462E" stroke-width="3"/><text x="1170.0" y="97.0" class="pv" fill="#B4462E">3</text><polyline points="990.0,67.0 1170.0,24.0" fill="none" stroke="#2E74C6" stroke-width="3" stroke-dasharray="8 6"/><circle cx="990.0" cy="67.0" r="6" fill="#2E74C6" stroke="#2E74C6" stroke-width="3"/><text x="990.0" y="54.0" class="pv" fill="#2E74C6">4</text><circle cx="1170.0" cy="24.0" r="6" fill="#2E74C6" stroke="#2E74C6" stroke-width="3"/><text x="1170.0" y="11.0" class="pv" fill="#2E74C6">5</text><polyline points="990.0,67.0 1170.0,67.0" fill="none" stroke="#B4462E" stroke-width="3" stroke-dasharray="8 6"/><circle cx="990.0" cy="67.0" r="6" fill="#B4462E" stroke="#B4462E" stroke-width="3"/><text x="990.0" y="54.0" class="pv" fill="#B4462E">4</text><circle cx="1170.0" cy="67.0" r="6" fill="#B4462E" stroke="#B4462E" stroke-width="3"/><text x="1170.0" y="54.0" class="pv" fill="#B4462E">4</text><polyline points="990.0,67.0 1170.0,153.0" fill="none" stroke="#B4462E" stroke-width="3" stroke-dasharray="8 6"/><circle cx="990.0" cy="67.0" r="6" fill="#FCE9E4" stroke="#B4462E" stroke-width="3"/><text x="990.0" y="54.0" class="pv" fill="#B4462E">4</text><circle cx="1170.0" cy="153.0" r="6" fill="#FCE9E4" stroke="#B4462E" stroke-width="3"/><text x="1170.0" y="140.0" class="pv" fill="#B4462E">2</text></svg><div class="axis"><span>인지</span><span>탐색과 비교</span><span>구매</span><span>식사</span><span>평가</span><span>공유</span><span>회상</span></div></div>
+<div class="legend">
+<span><i style="border-color:#2E74C6"></i>P1 윤하나 지금</span>
+<span><i style="border-color:#B4462E"></i>P2 정민지 지금</span>
+<span><i class="d" style="border-color:#2E74C6"></i>P1 리캡이 있을 때 회상 5 (가정)</span>
+<span><i class="d" style="border-color:#B4462E"></i>P2 리캡이 있을 때 회상 4, 먹은 게 적어 밋밋하면 2 (가정)</span>
+</div>
+</div>
+<p class="src">두 사람 모두 1점이나 5점이 없고 곡선 폭이 좁음. 둘 다 공유 4점에서 회상 3점으로 내려가, 즐거웠던 순간이 회상으로 이어지지 않음.</p>
+
+<h2>4. 핵심 인사이트</h2>
+<div class="box"><table>
+<thead><tr><th>순위</th><th>가장 큰 Pain Point</th><th>단계</th><th>해당</th><th>근거</th></tr></thead>
+<tbody><tr><td class="rank">1</td><td><b>판단을 남길 곳이 없거나 귀찮아, 평가가 머릿속에서 사라짐</b></td><td>5. 평가</td><td>P1, P2</td><td class="src">P1 p6 ~ p7, P2 44 ~ 45, 61행</td></tr><tr><td class="rank">2</td><td><b>추천과 비추천으로 딱 나누기 애매함</b></td><td>5. 평가</td><td>P1, P2</td><td class="src">P1 p5 ~ p6, P2 40 ~ 41행</td></tr><tr><td class="rank">3</td><td><b>먹은 메뉴를 떠올리기 어렵고, 수가 적어 돌아보기가 밋밋함</b></td><td>7. 회상</td><td>P1, P2</td><td class="src">P1 p8, P2 6, 75행</td></tr><tr><td class="rank">참고</td><td><b>이벤트 후기가 섞여 믿을 만한 판정을 찾기 어려움</b></td><td>2. 탐색과 비교</td><td>P1, P2</td><td class="src">P1 p4, P2 13행 (2단계 판정판용)</td></tr></tbody></table></div>
+<h2 style="font-size:18px;margin-top:24px">인사이트</h2>
+<ol class="ins"><li><h4>평가 단계에서 판단이 사라짐</h4><p>두 사람 다 &quot;또 먹을 만한가&quot;를 속으로 정하지만 어디에도 남기지 않음. 남는 것은 정말 좋거나 나쁠 때의 후기뿐임 (P1 p6 ~ p7, P2 61행)</p></li><li><h4>공유의 즐거움이 회상으로 이어지지 않음</h4><p>공유 4점이 회상 3점으로 떨어짐. 스스로 돌아보지 않고, 누가 꺼내 주거나 물어볼 때만 돌아봄 (P1 p7 ~ p8, P2 72행)</p></li><li><h4>신메뉴 경험 자체의 관여가 낮음</h4><p>우연히 보고(P1) 남이 사 줘서(P2) 먹음. 곡선 폭이 좁고 5점이 없음. 리캡은 큰 기대보다 &quot;가볍게 꺼내 주는 재미&quot;로 다가가야 함 (해석)</p></li><li><h4>두 사람의 저점이 다름</h4><p>P1은 남기기 귀찮음(평가), P2는 후기 불신(탐색). P1은 1단계 리캡, P2는 2단계 판정판의 빈자리와 맞닿음 (해석)</p></li></ol>
+<h2 style="font-size:18px;margin-top:24px">이탈 위험 지점</h2>
+<div class="box"><table>
+<thead><tr><th>지점</th><th>무엇이 일어나나</th><th>근거</th></tr></thead>
+<tbody><tr><td><b>지금 여정: 탐색과 비교</b></td><td>같은 나쁜 맛 후기가 반복되면 먹지 않음</td><td class="src">P2 11행</td></tr><tr><td><b>지금 여정: 구매</b></td><td>비싸면 시도 안 함. 품절이면 다른 가게로 감</td><td class="src">P2 39행, P1 p4</td></tr><tr><td><b>리캡 시작 전</b></td><td>누가 권하지 않으면 시작하지 않음</td><td class="src">P1 p9 (&quot;권유하는게 아니면 안할 것&quot;)</td></tr><tr><td><b>리캡 넘기는 중</b></td><td>장 수가 많으면 번거로워 그만둠</td><td class="src">P1 p8 (&quot;페이지가 너무 많아서 별로&quot;)</td></tr><tr><td><b>리캡 결과 화면</b></td><td>먹은 게 적어 결과가 재미없으면 공유 안 함</td><td class="src">P2 75행</td></tr><tr><td><b>리캡 고르는 중</b></td><td>애매한 메뉴에서 망설임 (해석)</td><td class="src">P1 p5 ~ p6, P2 40행</td></tr></tbody></table></div>
+
+<h2>5. 우리 서비스(연말 리캡)가 들어갈 자리</h2>
+<div class="where">
+<div><b>7. 회상</b>이 중심. 지금 두 사람 모두 3점이고, 스스로 돌아보지 않는 빈 단계</div>
+<div><b>5. 평가</b>의 빈자리(남기지 않은 판단)를 메뉴마다 고르며 연말에 한꺼번에 채움</div>
+<div><b>6. 공유</b>의 기존 길(P1 카카오톡, P2 스토리)에 결과 카드가 올라탐</div>
+</div>
+<div class="box"><table>
+<thead><tr><th>인물</th><th>지금 회상</th><th>리캡이 있을 때 (가정)</th><th>올라가는 이유</th><th>떨어지는 조건</th></tr></thead>
+<tbody><tr><td><b>P1</b></td><td class="num">3</td><td class="num">5</td><td>내 취향을 알게 됨(p8), 친구와 공유(p9)</td><td>장 수가 많거나 권유가 없으면 시작 안 함</td></tr><tr><td><b>P2</b></td><td class="num">3</td><td class="num">4 또는 2</td><td>한눈에 보임(78행), 맛과 추천 여부 먼저(81행)</td><td>먹은 게 적어 결과가 밋밋함(75행)</td></tr></tbody></table></div>
+<h2 style="font-size:18px;margin-top:24px">기회 영역</h2>
+<ul class="opps"><li class="opp hi"><span class="tag">높은 우선순위</span><h4>① 대신 꺼내 주는 올해 메뉴 목록</h4><p>한 장씩 보여 주며 먹은 메뉴를 떠올리게 함</p><p class="src">근거: P1 p8 (실마리 없음)</p></li><li class="opp hi"><span class="tag">높은 우선순위</span><h4>② 몇 번 누르면 끝나는 &quot;또 먹을래&quot; 판단</h4><p>남기지 않은 평가를 연말에 한꺼번에 담음</p><p class="src">근거: P1 p6, p9, P2 41행</p></li><li class="opp hi"><span class="tag">높은 우선순위</span><h4>③ 적게 먹어도 볼 만한 결과</h4><p>&quot;안 먹어 봄&quot;이 많아도 재미있는 문장</p><p class="src">근거: P2 6, 75행, P1 p8</p></li><li class="opp "><span class="tag">새로 만들 접점</span><h4>④ 카톡으로 보내는 친구 비교 카드</h4><p>권유로 들어오는 길을 시작점으로 삼음</p><p class="src">근거: P1 p8 ~ p9</p></li><li class="opp "><span class="tag">차별화</span><h4>⑤ 이벤트 없는 진짜 판정 모으기</h4><p>2단계 판정판의 재료. 지금은 쌓기만 함</p><p class="src">근거: P1 p4, P2 13, 61행</p></li></ul>
+
+<footer>원본 내용: docs/plan/define/유저저니맵.md. 근거: 고객경험인터뷰결과취합.md(실제 2건 취합), 페르소나-P1-스크립트.md, 페르소나-P2-스크립트.md. AI 모의 인터뷰(가상 인물)는 근거로 쓰지 않음.</footer>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.id !== b.dataset.t; });
+  });
+});
+</script>
+</body>
+</html>

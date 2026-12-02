@@ -10,7 +10,7 @@
 - MVP 주제: 2026 버거 신메뉴 리캡 — 출시 월·브랜드별 신메뉴를 넘기며 "추천 / 비추천 / 안 먹어 봄"을 고르고,  
   마지막에 결산 카드(예: "당신은 신메뉴 중독자")를 받아 공유하는 참여형 콘텐츠  
   - 미정: 결산 카드 문장·유형 이름, 카드 구성 요소(뱃지·숫자·그림 등), 결과 유형을 나누는 기준  
-  - 상세: `docs/plan/define/mvp-definition.md`
+  - 상세: `docs/plan/define/MVP정의.md`
 
 ## 고객유형
 - 타겟 고객 유형(JTBD): 신메뉴를 먹은 뒤 자신의 평가를 남기고 공유하는 음식 얼리어답터  
@@ -19,7 +19,7 @@
 - 최우선 고객 세그먼트: 인증형 (출시되면 먹고 인스타그램 등에 인증하는 사람)  
   - 1단계 리캡의 두 번째 대상: 기록형  
   - 2단계 "먹을까 말까" 판정판의 주 고객: 리뷰를 찾아보는 사람(확인 후 시식형) — 2단계 전 고객 분석 보완 필요
-- 상세: `docs/plan/define/customer-analysis.md`
+- 상세: `docs/plan/define/고객분석.md`
 
 ## 팀 행동원칙
 - 'M'사상을 믿고 실천한다. : Value-Oriented, Interactive, Iterative
@@ -206,50 +206,14 @@ DevOps 엔지니어
 - '~'는 취소선으로 표시되므로 ' ~ '로 앞뒤에 스페이스를 붙임
 
 ## 파일·폴더 이름 규칙
-- 파일·폴더 이름은 영어 소문자 kebab-case로 작성함 (예: `customer-analysis.md`). 한글 이름 사용 금지  
-- 문서 본문은 기존대로 한글로 작성함  
-- NPD 스킬·가이드에 적힌 한글 산출물 경로는 아래 대응표의 영어 경로로 바꿔서 저장하고 읽음  
-- 스킬이 다음 단계 입력으로 한글 경로를 지시해도 대응표의 영어 경로 파일을 읽음  
-- 서브에이전트에 위임할 때 출력·입력 경로는 반드시 대응표의 영어 경로로 전달함  
-- 대응표에 없는 새 파일도 같은 규칙으로 영어 이름을 지음
-
-| NPD 기본 경로 (한글) | 이 프로젝트 경로 (영어) |
-|---|---|
-| `docs/plan/define/MVP정의.md` | `docs/plan/define/mvp-definition.md` |
-| `docs/plan/define/고객분석.md` | `docs/plan/define/customer-analysis.md` |
-| `docs/plan/define/시장조사.md` | `docs/plan/define/market-research.md` |
-| `docs/plan/define/고객경험단계.md` | `docs/plan/define/customer-journey-stages.md` |
-| `docs/plan/define/관찰결과.md` | `docs/plan/define/observation-results.md` |
-| `docs/plan/define/체험결과.md` | `docs/plan/define/experience-test-results.md` |
-| `docs/plan/define/고객경험인터뷰결과.md` | `docs/plan/define/cx-interview-results.md` |
-| `docs/plan/define/고객경험인터뷰결과취합.md` | `docs/plan/define/cx-interview-summary.md` |
-| `docs/plan/define/유저저니맵.md` / `.svg` | `docs/plan/define/user-journey-map.md` / `.svg` |
-| `docs/plan/define/문제가설.md` | `docs/plan/define/problem-hypothesis.md` |
-| `docs/plan/define/문제검증인터뷰결과.md` | `docs/plan/define/problem-interview-results.md` |
-| `docs/plan/define/문제검증인터뷰결과취합.md` | `docs/plan/define/problem-interview-summary.md` |
-| `docs/plan/define/비즈니스가치.md` | `docs/plan/define/business-value.md` |
-| `docs/plan/think/킹핀문제.md` | `docs/plan/think/kingpin-problem.md` |
-| `docs/plan/think/문제해결방향성.md` | `docs/plan/think/problem-solving-direction.md` |
-| `docs/plan/think/솔루션탐색.md` | `docs/plan/think/solution-exploration.md` |
-| `docs/plan/think/솔루션후보.md` | `docs/plan/think/solution-candidates.md` |
-| `docs/plan/think/솔루션평가.md` | `docs/plan/think/solution-evaluation.md` |
-| `docs/plan/think/솔루션우선순위평가.svg` | `docs/plan/think/solution-priority-matrix.svg` |
-| `docs/plan/think/핵심솔루션.md` | `docs/plan/think/core-solution.md` |
-| `docs/plan/think/비즈니스모델.md` | `docs/plan/think/business-model.md` |
-| `docs/plan/think/서비스기획서스크립트.md` | `docs/plan/think/service-plan-script.md` |
-| `docs/plan/think/es/{순번}-{유저플로우명}.puml` | `docs/plan/think/es/{순번}-{user-flow-name}.puml` |
-| `docs/plan/think/es/리뷰의견.md` | `docs/plan/think/es/review-comments.md` |
-| `docs/plan/think/es/리뷰반영결과.md` | `docs/plan/think/es/review-resolution.md` |
-| `docs/plan/design/PRD-리뷰의견.md` | `docs/plan/design/prd-review-comments.md` |
-| `docs/plan/design/PRD-리뷰반영결과.md` | `docs/plan/design/prd-review-resolution.md` |
-| `docs/plan/design/PRD.md` | `docs/plan/design/prd.md` |
-| `docs/plan/design/userstory-리뷰의견.md` | `docs/plan/design/userstory-review-comments.md` |
-| `docs/plan/design/userstory-리뷰반영결과.md` | `docs/plan/design/userstory-review-resolution.md` |
-| `docs/plan/design/uiux/references/레퍼런스분석.md` | `docs/plan/design/uiux/references/reference-analysis.md` |
-| `docs/plan/design/uiux/prototype/{번호}-{한글화면명}.html` | `docs/plan/design/uiux/prototype/{번호}-{screen-name}.html` |
-| `docs/plan/design/uiux/prototype/테스트결과.md` | `docs/plan/design/uiux/prototype/test-results.md` |
-| `docs/plan/design/uiux/prototype/screenshots/{번호}-{화면명}.png` | `.../screenshots/{번호}-{screen-name}.png` |
-| `docs/plan/define/archive/` (버린 MVP 안) | `docs/plan/define/archive/mvp-definition-r{회차}-{topic}.md` |
+- 기획 산출물(`docs/plan` 아래) 파일·폴더 이름은 한글로 작성함 (예: `docs/plan/define/고객분석.md`). 띄어쓰기 없이 붙여 씀  
+- NPD 스킬·가이드에 적힌 한글 산출물 경로를 그대로 사용함 (예: `MVP정의.md`, `문제가설.md`, `유저저니맵.md`)  
+- 가이드에 없는 새 파일도 같은 방식으로 한글 이름을 지음. 구분이 필요하면 하이픈(-)으로 이음 (예: `페르소나-P1-스크립트.md`)  
+- 버린 MVP 안은 `docs/plan/define/archive/MVP정의-r{회차}-{주제}.md`로 보관함  
+- 상위 폴더(`docs/plan/define`, `archive` 등 NPD 기본 폴더)와 설정·도구 파일(AGENTS.md, CLAUDE.md, README.md,  
+  references, tools)은 영어 이름 그대로 둠  
+- 서브에이전트에 위임할 때 출력·입력 경로는 위 한글 경로로 전달함  
+- 변경 이력: 2026-12-02 사용자 결정으로 영어 kebab-case 규칙에서 한글 이름 규칙으로 바꿈
 
 ## 정직한 보고 규칙
 ### 핵심 원칙
