@@ -44,6 +44,10 @@ section.card > h2 { font-size: 18px; color: var(--navy); margin: 0 0 10px; displ
 .qno { flex: none; font-size: 12px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 6px; padding: 1px 7px; margin-top: 2px; }
 .qt { font-weight: 700; color: var(--ink); }
 .hs { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.pri { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 9px; margin-right: 4px; border: 1px solid currentColor; }
+.pri.must { color: #c0392b; }
+.pri.opt { color: var(--muted); font-weight: 500; }
+body.must-only .q.optq { display: none; }
 .cause { font-size: 14px; color: var(--slate); background: var(--tint); border-radius: 8px; padding: 6px 10px; margin: 6px 0 4px; }
 .note { font-size: 13px; color: var(--muted); margin: 4px 0; }
 .note::before { content: "▷ "; }
@@ -105,6 +109,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 2
 
   <div class="toolbar">
     <label><input type="checkbox" id="optQ" checked> 질문 문장 보기</label>
+    <label><input type="checkbox" id="optMust" onchange="document.body.classList.toggle('must-only', this.checked)"> 필수 질문만 보기 (약 25분)</label>
     <span><span class="star-tag">★</span> 꼭 고르는 칸 (비어 있으면 내려받기 전에 알려 드려요)</span>
   </div>
 
@@ -157,6 +162,11 @@ footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 2
   ];
   var CT = {}; CAUSES.forEach(function (c) { CT[c[0]] = c[1]; });
 
+  // 필수와 선택 (문제검증인터뷰대본.md "시간이 부족할 때" 표와 같음)
+  var PRI = { Q1: '필수', Q2: '필수', Q3: '필수', Q4: '선택', Q5: '필수', Q6: '필수', Q7: '필수', Q8: '필수', Q9: '필수',
+    Q10: '필수', Q11: '선택', Q12: '필수 (2-다는 선택)', Q13: '필수', Q14: '선택', Q15: '필수', Q16: '필수 (3-나는 선택)',
+    Q17: '점수만 필수', Q18: '필수', Q19: '선택', Q20: '선택', Q21: '선택' };
+  function priHtml(q) { var p = PRI[q] || ''; return p ? '<span class="pri ' + (p.indexOf('필수') >= 0 ? 'must' : 'opt') + '">' + esc(p) + '</span>' : ''; }
   // 질문 묶음: { q, t(질문), hs, note, parts:[{cause,fields}] 또는 fields }
   var SECTIONS = [
     { id: 's0', no: 0, title: '시작 (2분)', blocks: [
@@ -305,8 +315,8 @@ footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 2
     return '<div class="' + cls + '" data-name="' + f.name + '"><label class="f" for="' + id + '">' + label(f) + '</label>' + input + '</div>';
   }
   function blockHtml(b) {
-    var h = '<div class="q' + (b.skip ? ' skippable' : '') + '" id="' + b.q.toLowerCase() + '">';
-    h += '<div class="qhead"><span class="qno">' + esc(b.q) + '</span><div>' + (b.t ? '<span class="qt">' + esc(b.t) + '</span>' : '<span class="qt">원인을 예시로 풀어 하나씩 동의 여부를 물어요.</span>') +
+    var h = '<div class="q' + (b.skip ? ' skippable' : '') + (PRI[b.q] === '선택' ? ' optq' : '') + '" id="' + b.q.toLowerCase() + '">';
+    h += '<div class="qhead"><span class="qno">' + esc(b.q) + '</span><div>' + priHtml(b.q) + (b.t ? '<span class="qt">' + esc(b.t) + '</span>' : '<span class="qt">원인을 예시로 풀어 하나씩 동의 여부를 물어요.</span>') +
       (b.hs ? '<span class="hs">[' + esc(b.hs) + ']</span>' : '') + '</div></div>';
     if (b.note) h += '<p class="note">' + esc(b.note) + '</p>';
     if (b.fields) h += '<div class="grid">' + b.fields.map(fieldHtml).join('') + '</div>';
@@ -432,7 +442,7 @@ footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 2
     out.push('- ' + (f.star ? '★ ' : '') + f.label + ': ' + (val ? line(val) : '-') + '  ');
   }
   function blockMd(b, d, out) {
-    out.push('', '### ' + b.q + (b.t ? '. ' + b.t : '. 원인 동의 여부') + (b.hs ? ' [' + b.hs + ']' : ''), '');
+    out.push('', '### ' + b.q + (PRI[b.q] ? ' 【' + PRI[b.q] + '】' : '') + (b.t ? '. ' + b.t : '. 원인 동의 여부') + (b.hs ? ' [' + b.hs + ']' : ''), '');
     (b.fields || []).forEach(function (f) { fieldMd(f, d, out); });
     if (b.calc) out.push('- 떠올림 차이 (자동): ' + (recall(d) || '-') + '  ');
     (b.parts || []).forEach(function (p) { out.push('- 원인 ' + p.cause + '  '); p.fields.forEach(function (f) { fieldMd(f, d, out); }); });
