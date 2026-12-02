@@ -357,4 +357,4 @@ status
 
 ### plan
 - 진행 모드: 단계별 승인
-- 마지막 완료 Phase/Step: Phase 2/Step 3
+- 마지막 완료 Phase/Step: Phase 2/Step 4-1 (문제가설 정의, 검증 인터뷰 전)
