@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문제 검증 인터뷰 기록</title>
+<style>
+:root {
+  --navy: #1E2A5C; --blue: #2E74C6; --ink: #2B3242; --slate: #4A5364; --muted: #6B7385;
+  --tint: #EEF3FA; --alt: #F5F8FC; --border: #D9E0EC; --paper: #FFFFFF; --bg: #F1F3F7;
+  --warn-bg: #FFF7E6; --warn-bd: #F0D9A8; --ok: #2F7A4B; --red: #B4462E;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.6 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; }
+header.top { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; }
+.top-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.top-inner h1 { font-size: 17px; margin: 0; flex: 1 1 auto; }
+.progress { font-size: 13px; opacity: .9; }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--paper); color: var(--navy);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+header.top button { border-color: transparent; }
+main { max-width: 960px; margin: 0 auto; padding: 20px 16px 80px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+nav.toc a { font-size: 13px; color: var(--navy); background: var(--paper); border: 1px solid var(--border);
+  border-radius: 999px; padding: 3px 12px; text-decoration: none; }
+section.card { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+section.card > h2 { font-size: 18px; color: var(--navy); margin: 0 0 12px; display: flex; gap: 8px; align-items: center; }
+.num { display: inline-flex; width: 26px; height: 26px; border-radius: 7px; background: var(--navy); color: #fff;
+  font-size: 13px; align-items: center; justify-content: center; flex: none; }
+.script { background: var(--tint); border-left: 4px solid var(--blue); border-radius: 6px; padding: 10px 14px; margin: 8px 0 12px; }
+.script p { margin: 0 0 6px; } .script p:last-child { margin-bottom: 0; }
+.note { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+.note::before { content: "▷ "; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-bd); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px; }
+label.f { display: block; font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
+input[type=text], input[type=date], input[type=time], input[type=number], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px; }
+textarea { min-height: 64px; resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.q { padding: 12px 0; border-top: 1px dashed var(--border); }
+.q:first-of-type { border-top: 0; }
+.q .qt { font-weight: 700; margin-bottom: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px;
+  padding: 4px 12px; cursor: pointer; background: #fff; font-size: 14px; user-select: none; }
+.choices input { margin: 0; accent-color: var(--blue); }
+.choices label:has(input:checked) { background: var(--tint); border-color: var(--blue); color: var(--navy); font-weight: 700; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+@media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+.problem { border: 1px solid var(--border); border-top: 5px solid var(--blue); border-radius: 12px; padding: 14px 16px; margin: 12px 0; background: var(--alt); }
+.problem h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+.problem .stmt { font-weight: 700; font-size: 16px; margin: 0 0 4px; }
+.problem .why { margin: 0 0 12px; color: var(--slate); }
+.problem .why b { color: var(--navy); }
+.fieldrow { margin: 10px 0; }
+table.apps { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.apps th { background: var(--tint); color: var(--navy); text-align: left; padding: 6px 8px; border: 1px solid var(--border); }
+table.apps td { border: 1px solid var(--border); padding: 4px; vertical-align: top; }
+table.apps input { border: 0; padding: 6px; }
+.scroll { overflow-x: auto; }
+.summary-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+.summary-table th, .summary-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+.summary-table th { background: var(--tint); color: var(--navy); }
+.saved { font-size: 12px; opacity: .85; }
+details.ref { margin-top: 10px; font-size: 13px; color: var(--slate); }
+details.ref summary { cursor: pointer; color: var(--navy); font-weight: 700; }
+footer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 24px; }
+@media print {
+  header.top, nav.toc, .btns, footer { display: none; }
+  body { background: #fff; } section.card { break-inside: avoid; border-color: #ccc; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1>문제 검증 인터뷰 기록</h1>
+    <span class="progress" id="progress">입력 0 / 0</span>
+    <span class="saved" id="saved"></span>
+    <div class="btns">
+      <button class="primary" id="btnExport" type="button">마크다운으로 내려받기</button>
+      <button id="btnPrint" type="button">인쇄</button>
+      <button id="btnReset" type="button">새 인터뷰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="warn"><b>개인정보</b>: 이름, 전화번호, SNS 계정은 적지 않고 가명(P번호)만 씁니다. 입력 내용은 이 브라우저에만 임시 저장되며,
+    끝나면 <b>마크다운으로 내려받기</b>로 파일을 저장해 <code>docs/interview/</code>에 넣어 주세요.</div>
+
+  <nav class="toc" id="toc"></nav>
+  <div id="form"></div>
+
+  <footer>양식 원본: docs/plan/define/problem-interview-sheet.md / 더 깊은 꼬리 질문: problem-interview-guide.md</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'problem-interview-form-v1';
+
+  // ── 양식 정의 (problem-interview-sheet.md 와 같은 내용)
+  var AGE = ['20대 초반', '20대 중반', '20대 후반', '30대 초반', '30대 중반', '30대 후반', '기타'];
+  var TYPE = ['먹기 전에 확인하고 먹는 사람', '호기심으로 그냥 먹는 사람', '먼저 먹고 남기는 사람(마니아 후보)'];
+  var STAGES = [
+    ['알게 되기', '신메뉴는 일부러 찾아보기보다, 가게 앞 포스터나 배달 앱 첫 화면, SNS에서 우연히 알게 된다고 생각합니다. 어떻게 신메뉴 소식을 알게 되십니까?'],
+    ['먹을지 알아보기', '먹을지 고민될 때는 배달 앱의 메뉴 리뷰나 지도 앱, 블로그 후기를 찾아보신다고 생각합니다. 다만 리뷰 이벤트로 쓴 후기나 별 5개만 있는 후기는 잘 믿지 않으실 거라고 생각합니다. 어떻게 알아보고 계십니까?'],
+    ['먹을지 정하기', '값이 평소보다 비싸거나 후기가 애매하면 그 신메뉴를 미루거나, 늘 먹던 메뉴를 고르신다고 생각합니다. 반대로 궁금하면 후기 없이 바로 드시는 때도 있을 거라고 생각합니다. 어떻게 정하고 계십니까?'],
+    ['먹기', '기대했던 메뉴는 사진을 찍고, 포장을 열면 광고 사진과 비슷한지 먼저 보신다고 생각합니다. 맞습니까?'],
+    ['평가하기', '다 드시고 나면 "또 먹을 만한가"를 속으로 정하지만, 정말 맛있거나 정말 별로일 때가 아니면 어디에도 남기지 않는다고 생각합니다. 매장에서 드신 메뉴는 남기라는 곳도 없고요. 어떻게 하고 계십니까?'],
+    ['알리기', '맛 이야기는 친구와 카카오톡이나 만나서 말로 하고, 별로였던 메뉴는 공개적으로 올리기보다 말로만 하신다고 생각합니다. 어떻게 알리고 계십니까?'],
+    ['돌아보기', '예전에 먹은 신메뉴는 일부러 다시 찾아보지 않고, 누가 물어보거나 앱이 모아서 보여 줄 때만 떠올리신다고 생각합니다. 어떠십니까?']
+  ];
+  var PROBLEMS = [
+    { stmt: '신메뉴를 먹을지 정할 때, 그 메뉴의 맛을 믿고 판단할 근거를 얻기 어렵다.',
+      why: '리뷰는 많아도 리뷰 이벤트로 쓴 후기와 배달, 포장 평가가 섞여 있고, 같은 메뉴 리뷰가 지점마다 나뉘어 있어서 그 메뉴의 맛만 믿고 볼 수 없기 때문이다.',
+      ref: '중심 문제: 먹기 전 믿을 근거 없음 (summary 0장, hypothesis 문제 2)' },
+    { stmt: '신메뉴를 먹고 "또 먹을 만한가"를 정해도, 그 판단이 어디에도 남지 않고 사라진다.',
+      why: '매장에서 먹으면 남길 곳이 없고, 주문한 앱의 후기 칸은 별점과 긴 글을 요구해서, 그저 그랬던 메뉴는 굳이 남길 거리가 되지 않기 때문이다.',
+      ref: '근본원인 쪽: 먹은 판단이 사라짐 (summary 3장, hypothesis 문제 1)' },
+    { stmt: '비싸다고 느끼는 신메뉴는 실패할까 봐 먹어 보기를 미루거나 포기한다.',
+      why: '그 값을 할 만한 맛인지 먼저 먹어 본 사람들의 믿을 만한 판단을 미리 알 수 없기 때문이다.',
+      ref: '가격 해석 A(값 자체가 벽)와 B(실패가 두려움) 가르기 (summary 6장 4번)', price: true },
+    { stmt: '올해 먹은 신메뉴를 돌아보려 해도, 무엇을 먹었는지 잘 떠오르지 않는다.',
+      why: '먹은 흔적이 사진첩, 카카오톡, 스토리에 메뉴 이름 없이 흩어져 있고, 올해 나온 신메뉴가 한곳에 정리되어 있지 않기 때문이다.',
+      ref: '리캡이 다루는 회상 문제. 다른 문제보다 점수가 낮은지 비교용 (hypothesis 문제 3)' }
+  ];
+  var IMPORTANCE = ['5', '4', '3', '2', '1'];
+  var IMP_LABEL = { '5': '5 매우 중요', '4': '4 중요', '3': '3 보통', '2': '2 조금 중요', '1': '1 매우 조금 중요' };
+  var DISCOMFORT = ['상', '중', '하'];
+  var DIS_LABEL = { '상': '상 (매우 불편)', '중': '중 (보통)', '하': '하 (조금 불편)' };
+  var DIS_SCORE = { '상': 3, '중': 2, '하': 1 };
+  var AGREE = ['동의', '일부 동의', '동의 안 함'];
+  var APP_ROWS = 4;
+
+  // ── 화면 그리기 도우미
+  var form = document.getElementById('form');
+  var toc = document.getElementById('toc');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function card(id, no, title, inner) {
+    toc.insertAdjacentHTML('beforeend', '<a href="#' + id + '">' + no + '. ' + esc(title) + '</a>');
+    return '<section class="card" id="' + id + '"><h2><span class="num">' + no + '</span>' + esc(title) + '</h2>' + inner + '</section>';
+  }
+  function text(name, label, ph) {
+    return '<div><label class="f" for="' + name + '">' + esc(label) + '</label><input type="text" id="' + name + '" name="' + name + '" placeholder="' + esc(ph || '') + '"></div>';
+  }
+  function area(name, label, ph) {
+    return '<div class="fieldrow"><label class="f" for="' + name + '">' + esc(label) + '</label><textarea id="' + name + '" name="' + name + '" placeholder="' + esc(ph || '') + '"></textarea></div>';
+  }
+  function radios(name, label, opts, labels) {
+    var h = '<div class="fieldrow"><span class="f">' + esc(label) + '</span><div class="choices" role="radiogroup" aria-label="' + esc(label) + '">';
+    opts.forEach(function (o) {
+      h += '<label><input type="radio" name="' + name + '" value="' + esc(o) + '">' + esc(labels ? labels[o] : o) + '</label>';
+    });
+    return h + '</div></div>';
+  }
+  function script(lines) { return '<div class="script">' + lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>'; }
+  function note(t) { return '<p class="note">' + t + '</p>'; }
+
+  var html = '';
+
+  // 0. 인터뷰 정보
+  html += card('s-info', 0, '인터뷰 정보와 대상',
+    '<div class="grid">' +
+      '<div><label class="f" for="date">인터뷰 날짜</label><input type="date" id="date" name="date"></div>' +
+      '<div><label class="f" for="start">시작</label><input type="time" id="start" name="start"></div>' +
+      '<div><label class="f" for="end">끝</label><input type="time" id="end" name="end"></div>' +
+      text('place', '장소') + text('interviewer', '인터뷰어 (닉네임)') + text('recorder', '기록자 (닉네임)') +
+    '</div><div class="grid" style="margin-top:10px">' +
+      text('pid', '가명 (P번호)', '예: P3') +
+      '<div><label class="f" for="gender">성별</label><select id="gender" name="gender"><option value="">선택</option><option>여성</option><option>남성</option><option>답하지 않음</option></select></div>' +
+      '<div><label class="f" for="age">연령대</label><select id="age" name="age"><option value="">선택</option>' + AGE.map(function (a) { return '<option>' + a + '</option>'; }).join('') + '</select></div>' +
+      text('job', '직업') +
+    '</div>' + radios('ptype', '유형 (대상 고르기 결과)', TYPE) +
+    note('연락처는 이 기록지에 적지 않음. 동의를 받은 뒤 별도 명단에만 보관'));
+
+  // 1. 인사
+  html += card('s-hello', 1, '인사',
+    script([
+      '안녕하십니까? 우선, 인터뷰에 응해 주셔서 감사합니다.',
+      '저희는 햄버거 신메뉴를 <b>먹을지 정하고, 먹은 뒤 맛을 평가하고 나누는 경험</b>을 더 낫게 하려는 서비스를 기획하고 있습니다. 이 서비스는 20 ~ 30대 중에서 햄버거 신메뉴를 드셔 보시는 분들을 주요 대상으로 하고 있습니다.',
+      '이 인터뷰의 목적은 저희가 생각한 문제에 대해 얼마나 공감하시는지 알아보는 것입니다. 정말로 이런 문제를 비슷하게 겪고 계신지 확인해야, 이 서비스를 만들 가치가 있는지 확신할 수 있기 때문입니다.',
+      '정답이나 틀린 답은 없습니다. 공감이 안 되시면 "아니다"라고 말씀해 주시는 것이 저희에게 가장 큰 도움이 됩니다. 시간은 30분 정도 걸립니다.',
+      '<b>[녹음 동의]</b> 나중에 잘못 옮겨 적지 않도록 녹음해도 될까요? 녹음은 팀 안에서 정리하는 데만 쓰고, 정리가 끝나면 지우겠습니다. 성함 대신 "P1" 같은 번호로만 기록합니다.'
+    ]) + radios('rec', '녹음 동의', ['동의 (녹음)', '거절 (메모로 진행)']) +
+    note('말로 동의를 받은 뒤에만 녹음함. 거절하면 메모로 진행하고 다시 권하지 않음') +
+    note('이 인터뷰에서는 해결 방법(만들 서비스의 모습)을 소개하지 않음. 문제와 원인에 대한 공감만 확인함'));
+
+  // 2. 기본 정보
+  var apps = '<div class="scroll"><table class="apps"><thead><tr><th>앱/서비스명 또는 기타 방법</th><th>주요 사용 기능</th><th>불편 또는 추가점</th><th>사용 빈도 (1주 횟수, 1회 시간)</th></tr></thead><tbody>';
+  var ph = ['예) 배달 앱', '예) 지도 앱, 블로그', '예) 인스타그램, 카카오톡', ''];
+  for (var r = 0; r < APP_ROWS; r++) {
+    apps += '<tr>' + ['name', 'func', 'pain', 'freq'].map(function (c, j) {
+      return '<td><input type="text" name="app' + r + '_' + c + '" aria-label="앱 표 ' + (r + 1) + '행 ' + c + '" placeholder="' + (j === 0 ? ph[r] : '') + '"></td>';
+    }).join('') + '</tr>';
+  }
+  apps += '</tbody></table></div>';
+  html += card('s-basic', 2, '기본 정보',
+    script(['먼저, 통계 작성을 위해 기본적인 질문을 드리고자 합니다.']) +
+    '<div class="q"><div class="qt">ㅇ 햄버거는 얼마나 자주 드십니까? 매장, 배달, 포장 중 어느 쪽이 많으십니까?</div><div class="grid">' +
+      text('b_freq', '빈도', '예: 주 1회') + text('b_store', '매장 비율') + text('b_deliv', '배달 비율') + text('b_take', '포장 비율') + '</div></div>' +
+    '<div class="q"><div class="qt">ㅇ 최근 3개월 안에 드셔 본 햄버거 신메뉴는 몇 개이고, 무엇이었습니까?</div><div class="grid">' +
+      '<div><label class="f" for="b_count">개수</label><input type="number" min="0" id="b_count" name="b_count"></div>' + text('b_menus', '메뉴') + '</div></div>' +
+    '<div class="q"><div class="qt">ㅇ 신메뉴를 먹기 전에 그 메뉴에 대해 찾아보시는 편입니까, 아니면 궁금하면 그냥 드시는 편입니까?</div>' +
+      radios('b_check', '먹기 전 확인', ['거의 찾아봄', '비쌀 때만 찾아봄', '거의 그냥 먹음']) + '</div>' +
+    '<div class="q"><div class="qt">ㅇ 신메뉴 소식이나 후기를 볼 때, 먹고 나서 평가를 남길 때 쓰시는 앱이나 서비스가 있습니까? 주로 어떤 기능을 쓰시고, 불편하거나 더 있었으면 하는 것은 무엇입니까?</div>' + apps + '</div>');
+
+  // 3. 배경 설명
+  var bg = script([
+    '다음으로는 신메뉴를 드실 때 어떻게 하고 계신지, 저희가 생각하는 바를 말씀드리겠습니다. 들어 보시고, 이와 비슷한지, 아니라면 어떻게 하고 계신지 말씀해 주십시오.',
+    '신메뉴를 먹는 경험에는 <b>알게 되기, 먹을지 알아보기, 먹을지 정하기, 먹기, 평가하기, 알리기, 돌아보기</b>가 있다고 생각합니다.'
+  ]);
+  STAGES.forEach(function (s, i) {
+    bg += '<div class="q"><div class="qt">' + (i + 1) + ') ' + esc(s[0]) + '</div><div class="script"><p>' + esc(s[1]) + '</p></div>' +
+      radios('bg' + i + '_match', '저희 생각과', ['비슷함', '일부 다름', '다름']) +
+      area('bg' + i, '실제로 하는 방식 (말 그대로)', '그대로 받아 적기') + '</div>';
+  });
+  html += card('s-bg', 3, '배경 설명', bg);
+
+  // 4. 문제 검증
+  var pv = script([
+    '위와 같은 신메뉴 경험에서 저희는 다음과 같은 문제를 도출했습니다.',
+    '그 문제가 본인에게 <b>얼마나 중요하다고 느끼는지 5점 만점</b>으로 답해 주십시오. 5점이 매우 중요하다입니다. 그리고 그 문제로 인해 <b>얼마나 불편한지 상, 중, 하</b>로 대답해 주십시오.',
+    '또, "왜냐하면" 뒤에 적은 <b>원인에 동의하시는지</b> 말씀해 주십시오. 마지막으로 그 문제를 <b>현재는 어떻게 해결하고 계신지</b> 말씀하여 주십시오.'
+  ]) + note('문제를 읽을 때 "그렇죠?"처럼 동의를 끌어내는 말을 붙이지 않음. 점수를 먼저 받고 이유를 물음') +
+    note('점수를 말한 뒤 "가장 최근에 그런 일이 언제였어요?"로 실제 사례를 꼭 받음. 사례가 없으면 "사례 없음"');
+  PROBLEMS.forEach(function (p, i) {
+    var n = i + 1;
+    pv += '<div class="problem" id="prob' + n + '"><h3>문제 ' + n + '</h3>' +
+      '<p class="stmt">' + esc(p.stmt) + '</p><p class="why"><b>왜냐하면</b> ' + esc(p.why) + '</p>' +
+      '<div class="row2"><div>' + radios('p' + n + '_imp', '중요도 (1 ~ 5)', IMPORTANCE, IMP_LABEL) + '</div><div>' +
+      radios('p' + n + '_dis', '불편함 정도', DISCOMFORT, DIS_LABEL) + '</div></div>' +
+      radios('p' + n + '_agree', '원인 동의 여부', AGREE) +
+      area('p' + n + '_agree_note', '원인에 대한 의견') +
+      area('p' + n + '_case', '실제 사례 (가장 최근)', '없으면 "사례 없음"') +
+      area('p' + n + '_now', '현재 해결 방법') +
+      (p.price ? '<div class="q"><div class="qt">꼭 물을 것: "후기가 아주 좋으면, 비싸다고 느낀 신메뉴도 드셔 보신 적 있으십니까?"</div>' +
+        radios('p3_price', '답', ['있음 (실패가 두려움, 해석 B)', '없음 (값 자체가 벽, 해석 A)', '판단 불가']) + '</div>' : '') +
+      '<details class="ref"><summary>인터뷰어용 (소리 내어 읽지 않음)</summary>' + esc(p.ref) + '</details></div>';
+  });
+  pv += '<p class="note">중요도: 5 매우 중요 ~ 1 매우 조금 중요. 불편함: 상 매우 불편, 중 보통, 하 조금 불편 (취합 때 상 3, 중 2, 하 1)</p>';
+  html += card('s-prob', 4, '문제 검증', pv);
+
+  // 5. 고객 관점 탐색
+  html += card('s-cust', 5, '고객 관점 탐색',
+    script(['제가 말씀드린 문제점 외에, 신메뉴를 고르거나 먹은 뒤에 <b>더 중요하고 불편한 다른 문제점</b>이 있으면 말씀해 주십시오.']) +
+    area('c_other', '고객이 말한 다른 문제') +
+    script(['그리고, <b>개선 아이디어</b>가 있으시면 자유롭게 말씀하여 주십시오.']) +
+    area('c_idea', '고객의 개선 아이디어') +
+    note('고객이 먼저 말한 아이디어만 받아 적음. 인터뷰어가 저희 서비스 모습을 예로 들지 않음'));
+
+  // 6. 마무리
+  html += card('s-end', 6, '마무리',
+    script([
+      '오늘 시간 내 주셔서 정말 감사합니다. 저희에게 큰 도움이 되었습니다.',
+      '나중에 저희가 만든 첫 화면을 들고 한 번 더 찾아뵈었으면 합니다. 그때도 인터뷰에 응해 주시면 감사하겠습니다.',
+      '그리고 저희는 귀하처럼 햄버거 신메뉴를 드셔 보시는 분, 특히 <b>신메뉴가 나오면 먼저 먹고 후기를 올리시는 분</b>을 더 찾고 있습니다. 혹시 지금 다른 분을 소개해 주실 수 있으십니까?',
+      '감사합니다.'
+    ]) + radios('e_again', '다음 인터뷰 응할 의향', ['예', '아니요', '미정']) +
+    radios('e_refer', '소개 가능', ['소개함 (별도 명단에 기록)', '나중에', '없음']) +
+    note('소개받을 분의 연락처는 그분의 동의를 먼저 받은 뒤 별도 명단에만 적음') +
+    note('녹음은 정리 후 지운다는 약속을 다시 말함'));
+
+  // 7. 인터뷰어 정리
+  html += card('s-wrap', 7, '인터뷰어 정리 (끝나고 바로)',
+    '<div class="scroll"><table class="summary-table" id="sumTable"><thead><tr><th>문제</th><th>중요도</th><th>불편함</th><th>원인 동의</th><th>실제 사례</th></tr></thead><tbody></tbody></table></div>' +
+    '<p class="note">위 표는 4장 입력에서 자동으로 채워짐</p>' +
+    area('w_reject', '원인에 동의하지 않은 문제와 그 이유') +
+    area('w_new', '고객이 새로 말한 문제') +
+    area('w_next', '다음 인터뷰에서 바꿀 점'));
+
+  form.innerHTML = html;
+
+  // ── 값 모으기, 저장, 불러오기
+  function fields() { return Array.prototype.slice.call(form.querySelectorAll('input, textarea, select')); }
+  function collect() {
+    var d = {};
+    fields().forEach(function (el) {
+      if (el.type === 'radio') { if (el.checked) d[el.name] = el.value; }
+      else if (el.value !== '') d[el.name] = el.value;
+    });
+    return d;
+  }
+  function apply(d) {
+    fields().forEach(function (el) {
+      if (el.type === 'radio') el.checked = d[el.name] === el.value;
+      else el.value = d[el.name] || '';
+    });
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(collect())); document.getElementById('saved').textContent = '임시 저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { document.getElementById('saved').textContent = '임시 저장 안 됨 (브라우저 설정)'; }
+  }
+  try { var raw = localStorage.getItem(KEY); if (raw) apply(JSON.parse(raw)); } catch (e) { /* 저장 없이 진행 */ }
+
+  // 진행률: 이름이 있는 칸 묶음(라디오는 한 묶음) 기준
+  function groups() {
+    var seen = {}, list = [];
+    fields().forEach(function (el) { if (!seen[el.name]) { seen[el.name] = 1; list.push(el.name); } });
+    return list;
+  }
+  function refresh() {
+    var d = collect(), g = groups(), filled = g.filter(function (n) { return d[n]; }).length;
+    document.getElementById('progress').textContent = '입력 ' + filled + ' / ' + g.length;
+    var tb = document.querySelector('#sumTable tbody');
+    tb.innerHTML = PROBLEMS.map(function (p, i) {
+      var n = i + 1;
+      return '<tr><td>문제 ' + n + '</td><td>' + esc(d['p' + n + '_imp'] || '-') + '</td><td>' + esc(d['p' + n + '_dis'] || '-') +
+        '</td><td>' + esc(d['p' + n + '_agree'] || '-') + '</td><td>' + (d['p' + n + '_case'] ? (/사례 없음/.test(d['p' + n + '_case']) ? '없음' : '있음') : '-') + '</td></tr>';
+    }).join('');
+  }
+  var t;
+  form.addEventListener('input', function () { refresh(); clearTimeout(t); t = setTimeout(save, 400); });
+  form.addEventListener('change', function () { refresh(); save(); });
+  refresh();
+
+  // ── 마크다운 내보내기 (problem-interview-sheet.md 순서)
+  function v(d, k) { return (d[k] || '').trim(); }
+  function block(s) { return s ? s.split('\n').map(function (l) { return l + '  '; }).join('\n') : '(비어 있음)'; }
+  function cell(s) { return (s || '').replace(/\|/g, '/').replace(/\n+/g, ' '); }
+  function toMarkdown() {
+    var d = collect(), L = [];
+    var date = v(d, 'date');
+    L.push('# 고객 문제 검증 인터뷰 결과: ' + (v(d, 'pid') || 'P__'), '');
+    L.push('> 양식: problem-interview-sheet.md / 기록 도구: problem-interview-form.html', '');
+    L.push('## 인터뷰 정보', '', '| 항목 | 내용 |', '|------|------|');
+    L.push('| 인터뷰 일시 | ' + (date || '') + ' ' + v(d, 'start') + ' ~ ' + v(d, 'end') + ' |');
+    [['장소', 'place'], ['인터뷰어', 'interviewer'], ['기록자', 'recorder'], ['가명', 'pid'], ['성별', 'gender'], ['연령대', 'age'], ['직업', 'job'], ['유형', 'ptype'], ['녹음', 'rec']]
+      .forEach(function (x) { L.push('| ' + x[0] + ' | ' + cell(v(d, x[1])) + ' |'); });
+    L.push('', '## 기본 정보', '');
+    L.push('- 햄버거 빈도: ' + v(d, 'b_freq') + ' / 매장 ' + v(d, 'b_store') + ', 배달 ' + v(d, 'b_deliv') + ', 포장 ' + v(d, 'b_take'));
+    L.push('- 최근 3개월 신메뉴: ' + (v(d, 'b_count') || '_') + '개 / ' + v(d, 'b_menus'));
+    L.push('- 먹기 전 확인: ' + v(d, 'b_check'), '');
+    L.push('| 앱/서비스명 또는 기타 방법 | 주요 사용 기능 | 불편 또는 추가점 | 사용 빈도 |', '|---|---|---|---|');
+    for (var r = 0; r < APP_ROWS; r++) {
+      var row = ['name', 'func', 'pain', 'freq'].map(function (c) { return cell(v(d, 'app' + r + '_' + c)); });
+      if (row.join('')) L.push('| ' + row.join(' | ') + ' |');
+    }
+    L.push('', '## 배경 설명', '');
+    STAGES.forEach(function (s, i) {
+      L.push('### ' + (i + 1) + ') ' + s[0], '', '- 저희 생각과: ' + (v(d, 'bg' + i + '_match') || '-'), '', block(v(d, 'bg' + i)), '');
+    });
+    L.push('## 문제 검증', '', '| 문제 | 중요도 | 불편함 | 불편 점수 | 원인 동의 |', '|------|:-----:|:-----:|:--------:|:--------:|');
+    PROBLEMS.forEach(function (p, i) {
+      var n = i + 1, dis = v(d, 'p' + n + '_dis');
+      L.push('| 문제 ' + n + ' | ' + (v(d, 'p' + n + '_imp') || '-') + ' | ' + (dis || '-') + ' | ' + (DIS_SCORE[dis] || '-') + ' | ' + (v(d, 'p' + n + '_agree') || '-') + ' |');
+    });
+    L.push('');
+    PROBLEMS.forEach(function (p, i) {
+      var n = i + 1;
+      L.push('### 문제 ' + n, '', '- 문제: ' + p.stmt + '  ', '- 왜냐하면: ' + p.why, '');
+      L.push('**원인에 대한 의견**  ', block(v(d, 'p' + n + '_agree_note')), '');
+      L.push('**실제 사례 (가장 최근)**  ', block(v(d, 'p' + n + '_case')), '');
+      L.push('**현재 해결 방법**  ', block(v(d, 'p' + n + '_now')), '');
+      if (p.price) L.push('**가격 질문 답**: ' + (v(d, 'p3_price') || '-'), '');
+    });
+    L.push('## 고객 관점 탐색', '', '**다른 문제**  ', block(v(d, 'c_other')), '', '**개선 아이디어**  ', block(v(d, 'c_idea')), '');
+    L.push('## 마무리', '', '- 다음 인터뷰 의향: ' + (v(d, 'e_again') || '-') + '  ', '- 소개: ' + (v(d, 'e_refer') || '-'), '');
+    L.push('## 인터뷰어 정리', '', '**원인에 동의하지 않은 문제와 이유**  ', block(v(d, 'w_reject')), '',
+      '**고객이 새로 말한 문제**  ', block(v(d, 'w_new')), '', '**다음 인터뷰에서 바꿀 점**  ', block(v(d, 'w_next')), '');
+    return L.join('\n');
+  }
+  document.getElementById('btnExport').addEventListener('click', function () {
+    var d = collect();
+    var name = 'problem-interview-' + ((v(d, 'pid') || 'p').toLowerCase().replace(/[^a-z0-9]/g, '') || 'p') + '-' + ((v(d, 'date') || '').replace(/-/g, '') || 'date') + '.md';
+    var blob = new Blob([toMarkdown()], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+  document.getElementById('btnReset').addEventListener('click', function () {
+    if (!confirm('지금 입력한 내용을 지우고 새 인터뷰를 시작할까요? 내려받지 않은 내용은 사라집니다.')) return;
+    apply({}); try { localStorage.removeItem(KEY); } catch (e) {} refresh(); document.getElementById('saved').textContent = '';
+    window.scrollTo(0, 0);
+  });
+  window.__toMarkdown = toMarkdown; // 점검용
+})();
+</script>
+</body>
+</html>
