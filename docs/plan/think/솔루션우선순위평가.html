@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>솔루션 우선순위 평가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 팀 의사결정 보고서. 결론 먼저, 숫자는 투표 그대로, 차분하게
+   IDEA: 버거집 주문판(메뉴 보드) — 검은 판 위에 케첩·머스터드 색 표시
+   PICTURE: 가로 F·세로 B 우선순위 매트릭스. 점에 마우스를 올리면 표 수
+   COLOUR and TYPE: 숯색 판 + 케첩 빨강(B) + 머스터드(F), 제목 Black Han Sans, 본문 IBM Plex Sans KR
+   LAYOUT: 제목·핵심 숫자 → 매트릭스와 핵심 3개 흐름 → 전체 표 → 원자료 → 조건·미룬 후보 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1a18,#f1eee8);--mute:light-dark(#6b665e,#a8a298);
+--line:light-dark(#e6e1d8,#2c2a27);--board:light-dark(#1f1d1b,#1a1917);--boardInk:#f6f1e7;
+--b:#d7372a;--f:#e9a90c;--g:#3f8f4e;--soft:light-dark(#faf7f1,#1b1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+.top{background:var(--board);color:var(--boardInk)}
+.lede{max-width:70ch;color:#d8d1c4;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.kpi{border-top:2px solid #4a4640;padding-top:10px}.kpi b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1}
+.kpi span{color:#c9c1b2;font-size:14px}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:30px;align-items:start}
+.fig{position:relative;min-height:420px;background:#2a2724;border-radius:6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#1b1a18;padding:8px 10px;border-radius:4px;font-size:14px;line-height:1.4;max-width:230px;box-shadow:0 4px 14px #0006;opacity:0;transition:opacity .12s}
+.note{font-size:13px;color:#c9c1b2;margin:8px 0 0}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.flow li{background:#2a2724;border-radius:6px;padding:14px 16px}
+.flow .t{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.flow .id{font-family:"Black Han Sans",sans-serif;font-size:22px;color:var(--f)}
+.flow .nm{font-weight:700}.flow p{margin:6px 0 10px;color:#d8d1c4;font-size:15px}
+.zone{font-size:12px;border:1px solid #5a554d;border-radius:99px;padding:1px 8px;color:#e9e2d4;white-space:nowrap}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:13px;color:#c9c1b2}
+.bar{height:8px;background:#3a3632;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.arrow{text-align:center;color:#8f887c;font-size:13px;margin:-4px 0}
+.sum{color:#e9e2d4;font-size:15px;margin:14px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cell{display:flex;align-items:center;gap:8px;justify-content:flex-end}.mini{width:70px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.mini i{display:block;height:100%}
+tr.pick td{background:var(--soft)}tr.pick td:first-child{box-shadow:inset 3px 0 var(--b)}
+.tag{font-size:12px;border-radius:99px;padding:1px 8px;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.tag.nb{border-color:var(--g);color:var(--g)}.tag.bb{border-color:var(--b);color:var(--b)}.tag.ut{border-color:var(--f);color:light-dark(#9a6e00,var(--f))}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.ctrl button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctrl button:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:clamp(20px,3vw,40px)}
+.muted{color:var(--mute);font-size:14px}.pre{white-space:nowrap}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n .cell{justify-content:flex-start}.fig{min-height:340px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+<h1>첫 판은 ‘10초 남기기 → 순번 줄 → 스토리 카드’ 한 흐름으로</h1>
+<p class="lede">AI 팀원 9명과 사용자 팀 2명, 모두 11명이 후보 25개에 각자 따로 투표함. 비즈니스 가치(B) 3표, 실현 가능성(F) 3표씩,
+합계 B 33표 · F 33표. 한 축 최대 11표의 절반인 5.5표를 기준선으로 네 칸을 나누고, 핵심 솔루션 3개를 고름.
+2026-12-04, 기획 Phase 3 Step 2 (사용자 팀 2명 투표를 더해 다시 셈).</p>
+<div class="kpis">
+<div class="kpi"><b>25개</b><span>투표한 솔루션 후보</span></div>
+<div class="kpi"><b>11개</b><span>한 표라도 받은 후보</span></div>
+<div class="kpi"><b>0개</b><span>No Brainers (S8은 F 5표로 기준선 아래)</span></div>
+<div class="kpi"><b>10 / 11명</b><span>S5에 F를 준 사람</span></div>
+</div>
+<div class="main">
+<div>
+<div class="fig" id="matrix"><svg id="mx" role="img" aria-label="우선순위 매트릭스: 가로 실현 가능성, 세로 비즈니스 가치"></svg><div class="tip" id="tip"></div></div>
+<p class="note">가로 F(실현 가능성) · 세로 B(비즈니스 가치), 단위는 표 수(최대 11). 점선이 기준선 5.5표.
+B와 F 모두 0표인 후보 14개는 왼쪽 아래 회색 점 하나로 묶음.</p>
+</div>
+<div>
+<h2 style="color:var(--boardInk)">핵심 솔루션 3개</h2>
+<ol class="flow" id="flow"></ol>
+<p class="sum">셋 중 하나라도 빠지면 흐름이 끊김. S5가 없으면 남기기가 무겁고, S1이 없으면 카드에 적을 순번이 없고,
+S8이 없으면 판이 밖으로 퍼지지 않음.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>후보 25개 투표 결과</h2>
+<div class="ctrl" role="group" aria-label="표 보기">
+<button type="button" id="fVoted" aria-pressed="true">표 받은 후보 11개</button>
+<button type="button" id="fAll" aria-pressed="false">전체 25개</button>
+</div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>번호</th><th>후보 이름</th><th>B (가치)</th><th>F (실현)</th><th>영역</th></tr></thead><tbody></tbody></table></div>
+<p class="muted">S8(F 5표)과 S14(B 5표)는 기준선 5.5표 바로 아래임. 9명 때 쓰던 4.5표를 그대로 쓰면 S8은 No Brainers,
+S14는 Bit Bets로 옮겨 가지만 핵심 솔루션은 같음. 사용자 팀 2명의 표는 S4(B 1 · F 2), S15(B 1 · F 1)에 모였고,
+AI 팀원은 표를 주지 않은 S2, S13, S15, S23에도 처음 표가 생김.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div>
+<h2>팀원별 투표 원자료</h2>
+<table class="stack" id="raw"><thead><tr><th>팀원</th><th>B 3표</th><th>F 3표</th></tr></thead><tbody></tbody></table>
+<p class="muted">각자 상의 없이 투표함. 클로니와 피오가 원자료로 따로 세어 B 33 · F 33을 확인함.</p>
+</div>
+<div>
+<h2>지켜야 할 조건</h2>
+<table class="stack" id="cond"><thead><tr><th>조건</th><th>왜</th><th>짚은 팀원</th></tr></thead><tbody></tbody></table>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>뽑히지 않은 주요 후보 다루기 (피오 의견)</h2>
+<table class="stack" id="rest"><thead><tr><th>후보</th><th>B / F</th><th>다루는 법</th></tr></thead><tbody></tbody></table>
+<p class="muted">핵심 솔루션 3개가 모두 ‘남기는 사람’ 쪽이라, 미뤄 둔 MVP 재정의 때 이 셋을 뼈대로 두는 안을 피오가 제안함.
+이 선정은 사용자 승인 뒤 확정됨.</p>
+</div></section>
+
+<footer class="band"><div class="wrap muted">출처: 프로젝트 문서 솔루션평가.md, 핵심솔루션.md, 아이디어취합.md 4장(후보 25개). 작성 피오(제품 책임자), 정리 클로니.</div></footer>
+
+<script>
+{
+const C=[
+[1,'메뉴마다 먹은 순서대로 이름이 줄 섬',9,2],[2,'한 번 남기면 내 목록과 메뉴 판에 함께 쌓이고 뱃지가 붙음',1,1],
+[3,'이미 올린 인스타그램 글·사진첩 사진 가져와 꽂기',0,0],[4,'지난 신메뉴 눌러 담는 짧은 돌아보기 테스트',7,2],
+[5,'글 없이 10초 만에 누르기로 남기기',0,10],[6,'가입 없이 받는 내 버거 주소',0,3],[7,'이번 주 신메뉴 3개만 첫 화면에',0,8],
+[8,'남기면 바로 받는 순번 스토리 카드',9,5],[9,'내 스토리에 메뉴 판 바로가기 붙이기',0,0],[10,'먹어 온 신메뉴 연표 카드',0,0],
+[11,'내 뒤에 먹은 사람들 소식이 옴',0,0],[12,'같은 메뉴 먹은 사람끼리 맞장구·답하기',0,0],[13,'안 먹은 사람이 먼저 먹은 사람에게 묻기',0,1],
+[14,'출시 전에 걸리는 예고판과 첫날 판',5,0],[15,'신메뉴 출시 소식 알림과 소식 글',1,1],[16,'다시 나온 시즌 메뉴에 개근 표시',0,0],
+[17,'출시 첫날 실시간 순번 전광판',0,0],[18,'입맛 맞는 사람 따라가기',0,0],[19,'먼저 먹은 사람들 의견 모음에 이름 싣기',0,0],
+[20,'먹은 기록이 출시 전 시식단 자격이 됨',0,0],[21,'단종 메뉴 추모관과 먹은 사람 명단',0,0],[22,'영수증 사진으로 먹었다는 표시',0,0],
+[23,'남길수록 모이는 포인트와 버거 쿠폰 교환',1,0],[24,'햄슐랭 가이드: 모인 평가로 만든 전국 버거 안내서',0,0],[25,'신청해서 뽑히는 햄버거 평가단',0,0]
+].map(([n,name,b,f])=>({n,name,b,f}));
+const PICK=[8,1,5],T=5.5,MX=11,TOT=33,SC=11.6;
+const zone=d=>d.b===0&&d.f===0?['표 없음','']:d.b>T&&d.f>T?['No Brainers','nb']:d.b>T?['Bit Bets','bb']:d.f>T?['Utilities','ut']:['Unwise',''];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const FLOW=[
+[5,'먹고 나서 10초 만에 남김','글 칸 없이 “또 먹을래 / 한 번이면 됨”과 이유 하나만 고름. 12월 “한마디를 남기는가”의 입구.'],
+[1,'그 메뉴 줄에 몇 번째로 섬','“7번째, 출시 3시간 만”으로 별명이 줄에 서고 첫날 먹은 사람은 표시. 먼저 먹은 발자취를 인정받음.'],
+[8,'순번 카드를 인스타그램에 올림','“○○버거 7번째 평가자” 카드가 바로 나와 하던 인증에 얹힘. 친구가 카드를 보고 판을 보러 옴.']];
+document.getElementById('flow').innerHTML=FLOW.map(([n,step,txt],i)=>{const d=C[n-1],z=zone(d);return `${i?'<div class="arrow" aria-hidden="true">↓</div>':''}<li>
+<div class="t"><span class="id">S${n}</span><span class="nm">${esc(d.name)}</span><span class="zone">${z[0]}</span></div>
+<p><b style="color:#fff">${esc(step)}</b> · ${esc(txt)}</p>
+<div class="bars"><span>B</span><div class="bar"><i style="width:${d.b/MX*100}%;background:var(--b)"></i></div><span class="pre">${d.b} / ${TOT}</span>
+<span>F</span><div class="bar"><i style="width:${d.f/MX*100}%;background:var(--f)"></i></div><span class="pre">${d.f} / ${TOT}</span></div></li>`}).join('');
+
+/* 매트릭스 */
+const s=document.getElementById('mx'),tip=document.getElementById('tip'),box=document.getElementById('matrix');
+const pts=C.filter(d=>(d.b||d.f)&&d.n!==15);
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+const m={l:narrow?34:46,r:16,t:16,b:narrow?40:48},w=W-m.l-m.r,h=H-m.t-m.b;
+const x=v=>m.l+v/SC*w+ (v===0?10:0),y=v=>m.t+h-v/SC*h-(v===0?10:0);
+const tx=m.l+T/SC*w,ty=m.t+h-T/SC*h;
+const q=[[m.l,m.t,tx-m.l,ty-m.t,'Bit Bets','#d7372a'],[tx,m.t,m.l+w-tx,ty-m.t,'No Brainers','#3f8f4e'],
+[m.l,ty,tx-m.l,m.t+h-ty,'Unwise','#6b665e'],[tx,ty,m.l+w-tx,m.t+h-ty,'Utilities','#e9a90c']];
+let g=q.map(([a,b,c,d,lab,col],i)=>`<rect x="${a}" y="${b}" width="${c}" height="${d}" fill="${col}" opacity="${i===1?.22:.12}"/>
+<text x="${a+c-8}" y="${b+(i<2?20:d-10)}" text-anchor="end" font-size="${narrow?11:13}" font-weight="700" fill="${col}" opacity=".95">${lab}</text>`).join('');
+g+=`<line x1="${tx}" y1="${m.t}" x2="${tx}" y2="${m.t+h}" stroke="#bdb5a6" stroke-dasharray="4 4"/>
+<line x1="${m.l}" y1="${ty}" x2="${m.l+w}" y2="${ty}" stroke="#bdb5a6" stroke-dasharray="4 4"/>
+<line x1="${m.l}" y1="${m.t+h}" x2="${m.l+w}" y2="${m.t+h}" stroke="#8f887c"/><line x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${m.t+h}" stroke="#8f887c"/>`;
+if(!narrow)for(let v=0;v<=MX;v+=v<9?3:2)g+=`<text x="${m.l+v/SC*w}" y="${m.t+h+16}" text-anchor="middle" font-size="11" fill="#a8a298">${v}</text><text x="${m.l-8}" y="${m.t+h-v/SC*h+4}" text-anchor="end" font-size="11" fill="#a8a298">${v}</text>`;
+g+=`<text x="${m.l+w/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#e9e2d4">실현 가능성 F →</text>
+<text transform="translate(12 ${m.t+h/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#e9e2d4">비즈니스 가치 B →</text>`;
+g+=`<g class="pt" data-i="z" tabindex="0"><circle cx="${m.l+10}" cy="${m.t+h-10}" r="9" fill="#6b665e"/><text x="${m.l+10}" y="${m.t+h-6}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">14</text></g>`;
+g+=pts.map((d,i)=>{const cx=x(d.f),cy=y(d.b),pk=PICK.includes(d.n),r=pk?13:9,left=d.f>=7;
+return `<g class="pt" data-i="${i}" tabindex="0" style="cursor:default"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${pk?'#fff':'#bdb5a6'}" stroke="${pk?'#d7372a':'none'}" stroke-width="3"/>
+<text x="${left?cx-r-6:cx+r+6}" y="${cy+5}" text-anchor="${left?'end':'start'}" font-size="${pk?15:13}" font-weight="700" fill="${pk?'#fff':'#d8d1c4'}">${d.n===2?'S2·S15':'S'+d.n}</text></g>`}).join('');
+s.innerHTML=g;
+};
+const show=(el)=>{const k=el.dataset.i;let html;
+if(k==='z')html='<b>표 없음 14개</b><br>3, 9 ~ 12, 16 ~ 22, 24, 25번. B·F 모두 0표';
+else{const d=pts[+k];html=d.n===2?`<b>S2·S15 (같은 자리)</b><br>S2 ${esc(C[1].name)}<br>S15 ${esc(C[14].name)}<br>둘 다 B 1 / ${TOT} · F 1 / ${TOT}`:`<b>S${d.n} ${esc(d.name)}</b><br>B ${d.b} / ${TOT} · F ${d.f} / ${TOT}<br>${zone(d)[0]}${PICK.includes(d.n)?' · 핵심 솔루션':''}`}
+tip.innerHTML=html;const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();
+let L=r.left-b.left+r.width/2+12,Tp=r.top-b.top-10;tip.style.opacity=1;
+const tw=tip.offsetWidth,th=tip.offsetHeight;if(L+tw>b.width-6)L=r.left-b.left-tw-12;if(Tp+th>b.height-6)Tp=b.height-th-6;if(Tp<6)Tp=6;
+tip.style.left=Math.max(6,L)+'px';tip.style.top=Tp+'px'};
+const hide=()=>{tip.style.opacity=0};
+s.addEventListener('pointerover',e=>{const p=e.target.closest('.pt');if(p)show(p)});
+s.addEventListener('pointerout',e=>{if(e.target.closest('.pt'))hide()});
+s.addEventListener('focusin',e=>{const p=e.target.closest('.pt');if(p)show(p)});
+s.addEventListener('focusout',hide);
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* 전체 표 */
+const tb=document.querySelector('#tbl tbody'),bV=document.getElementById('fVoted'),bA=document.getElementById('fAll');
+const cell=(v,col)=>`<div class="cell"><div class="mini"><i style="width:${v/MX*100}%;background:${col}"></i></div><span>${v} / ${TOT}</span></div>`;
+const render=all=>{const rows=(all?C:C.filter(d=>d.b||d.f).sort((a,b)=>b.b+b.f-(a.b+a.f)));
+tb.innerHTML=rows.map(d=>{const z=zone(d);return `<tr class="${PICK.includes(d.n)?'pick':''}"><td>S${d.n}</td><td>${esc(d.name)}${PICK.includes(d.n)?' <b style="color:var(--b)">· 핵심</b>':''}</td>
+<td class="n">${cell(d.b,'var(--b)')}</td><td class="n">${cell(d.f,'var(--f)')}</td><td><span class="tag ${z[1]}">${z[0]}</span></td></tr>`}).join('');
+bV.setAttribute('aria-pressed',!all);bA.setAttribute('aria-pressed',all)};
+bV.addEventListener('click',()=>render(false));bA.addEventListener('click',()=>render(true));render(false);
+
+const RAW=[['피오','1, 8, 14','5, 7, 8'],['도그냥','1, 8, 4','5, 7, 6'],['인사이트','8, 14, 4','5, 7, 1'],['아키','1, 8, 4','5, 6, 8'],
+['마법사','8, 1, 4','5, 7, 8'],['데브-백','1, 8, 4','1, 5, 7'],['데브-프론트','1, 8, 4','5, 7, 8'],['가디언','1, 8, 14','5, 7, 8'],['파이프','1, 8, 14','5, 6, 7'],['팀원1 (사용자 팀)','1, 2, 14','2, 4, 15'],['팀원2 (사용자 팀)','4, 15, 23','4, 5, 13']];
+document.querySelector('#raw tbody').innerHTML=RAW.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const COND=[['카드·판에 브랜드 로고, 공식 사진을 쓰지 않음. 메뉴 이름은 글자만','상표 무단 사용, 공식 서비스로 오인될 위험','인사이트, 피오, 데브-프론트, 아키'],
+['여러 사람이 동시에 남길 때 순번이 꼬이거나 겹치지 않는지 공개 전에 시험','순번이 틀리면 “인정”이 무너짐. S1의 F 표가 적은 까닭','데브-백, 가디언'],
+['평가 방향과 상관없이 같은 순번 대우','좋은 평가만 모이면 판을 믿을 수 없음','MVP 확정 설계'],
+['순번·카드에 쿠폰, 포인트 같은 대가를 붙이지 않음','대가를 받은 평가라는 표시 의무가 생김','인사이트']];
+document.querySelector('#cond tbody').innerHTML=COND.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const REST=[['S4 돌아보기 테스트','7 / 2','다음 단계로 미룸. 12월 중순 빈 판이 걱정되면 가장 먼저 꺼낼 예비안'],
+['S14 예고판과 첫날 판','5 / 0','1월 “다시 오는가” 준비 때 다시 봄. 쓸 때는 “공식 아님, 출처: 브랜드 발표” 안내'],
+['S7 이번 주 신메뉴 3개만','0 / 8','핵심은 아니지만 첫 판 운영 규칙으로 씀(메뉴 3개만 손으로 넣음)'],
+['S6 가입 없이 받는 내 주소','0 / 3','휴대폰이 기억하는 방식만 MVP 재정의 때 검토. 네 단어 열쇠말 되찾기는 뺌'],
+['표 없음 14개','0 / 0','보류. 22 ~ 25는 개인정보·대가 표시·공식 오인 위험이 정리되기 전까지 다시 꺼내지 않음']];
+document.querySelector('#rest tbody').innerHTML=REST.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
