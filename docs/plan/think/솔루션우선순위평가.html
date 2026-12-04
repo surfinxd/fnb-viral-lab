@@ -62,15 +62,16 @@ footer{border-top:1px solid var(--line)}
 </head>
 <body>
 <section class="band top"><div class="wrap">
-<h1>첫 판은 ‘10초 남기기 → 순번 줄 → 스토리 카드’ 한 흐름으로</h1>
+<h1>핵심 솔루션 4개 확정: 10초 남기기 → 순번 카드 → 내 목록·뱃지, 출시 알림으로 다시 옴</h1>
 <p class="lede">AI 팀원 9명과 사용자 팀 2명, 모두 11명이 후보 25개에 각자 따로 투표함. 비즈니스 가치(B) 3표, 실현 가능성(F) 3표씩,
-합계 B 33표 · F 33표. 한 축 최대 11표의 절반인 5.5표를 기준선으로 네 칸을 나누고, 핵심 솔루션 3개를 고름.
-2026-12-04, 기획 Phase 3 Step 2 (사용자 팀 2명 투표를 더해 다시 셈).</p>
+합계 B 33표 · F 33표. 한 축 최대 11표의 절반인 5.5표를 기준선으로 네 칸을 나눔.
+표 기준 후보(S8·S1·S5)를 본 뒤 사용자 팀이 S1을 S8에 합치고, 방향 적합성으로 S2·S15를 더해 4개로 확정함.
+S4는 최우선 확장 과제. 2026-12-04, 기획 Phase 3 Step 2.</p>
 <div class="kpis">
 <div class="kpi"><b>25개</b><span>투표한 솔루션 후보</span></div>
-<div class="kpi"><b>11개</b><span>한 표라도 받은 후보</span></div>
+<div class="kpi"><b>4개</b><span>핵심 솔루션 (S2·S5·S8·S15, 사용자 결정)</span></div>
 <div class="kpi"><b>0개</b><span>No Brainers (S8은 F 5표로 기준선 아래)</span></div>
-<div class="kpi"><b>10 / 11명</b><span>S5에 F를 준 사람</span></div>
+<div class="kpi"><b>S4</b><span>최우선 확장 과제 (B 7 · F 2)</span></div>
 </div>
 <div class="main">
 <div>
@@ -79,10 +80,10 @@ footer{border-top:1px solid var(--line)}
 B와 F 모두 0표인 후보 14개는 왼쪽 아래 회색 점 하나로 묶음.</p>
 </div>
 <div>
-<h2 style="color:var(--boardInk)">핵심 솔루션 3개</h2>
+<h2 style="color:var(--boardInk)">핵심 솔루션 4개의 흐름</h2>
 <ol class="flow" id="flow"></ol>
-<p class="sum">셋 중 하나라도 빠지면 흐름이 끊김. S5가 없으면 남기기가 무겁고, S1이 없으면 카드에 적을 순번이 없고,
-S8이 없으면 판이 밖으로 퍼지지 않음.</p>
+<p class="sum">S1(메뉴마다 먹은 순서대로 줄 섬)은 S8과 너무 비슷해 S8에 합침. 순번 줄은 카드에 찍히는 순번 안에 들어감.
+S2·S15는 표가 1표씩이라 투표 순위가 아니라 방향 적합성으로 고름. 표 순위로는 S4(B 7)·S14(B 5)가 위였음.</p>
 </div>
 </div>
 </div></section>
@@ -112,10 +113,10 @@ AI 팀원은 표를 주지 않은 S2, S13, S15, S23에도 처음 표가 생김.<
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-<h2>뽑히지 않은 주요 후보 다루기 (피오 의견)</h2>
+<h2>확장 과제와 나머지 후보</h2>
 <table class="stack" id="rest"><thead><tr><th>후보</th><th>B / F</th><th>다루는 법</th></tr></thead><tbody></tbody></table>
-<p class="muted">핵심 솔루션 3개가 모두 ‘남기는 사람’ 쪽이라, 미뤄 둔 MVP 재정의 때 이 셋을 뼈대로 두는 안을 피오가 제안함.
-이 선정은 사용자 승인 뒤 확정됨.</p>
+<p class="muted">가이드는 핵심 솔루션을 3개 이하로 두지만, 사용자 결정으로 4개로 함. 네 솔루션은 미뤄 둔 MVP 재정의의 뼈대가 됨.
+S15의 알림 연락 방법(이메일·알림 허락)은 가입 없는 방식과 부딪치므로 MVP 재정의 때 꼭 정해야 함.</p>
 </div></section>
 
 <footer class="band"><div class="wrap muted">출처: 프로젝트 문서 솔루션평가.md, 핵심솔루션.md, 아이디어취합.md 4장(후보 25개). 작성 피오(제품 책임자), 정리 클로니.</div></footer>
@@ -133,14 +134,15 @@ const C=[
 [20,'먹은 기록이 출시 전 시식단 자격이 됨',0,0],[21,'단종 메뉴 추모관과 먹은 사람 명단',0,0],[22,'영수증 사진으로 먹었다는 표시',0,0],
 [23,'남길수록 모이는 포인트와 버거 쿠폰 교환',1,0],[24,'햄슐랭 가이드: 모인 평가로 만든 전국 버거 안내서',0,0],[25,'신청해서 뽑히는 햄버거 평가단',0,0]
 ].map(([n,name,b,f])=>({n,name,b,f}));
-const PICK=[8,1,5],T=5.5,MX=11,TOT=33,SC=11.6;
+const PICK=[2,5,8,15],MERGED=1,EXT=4,T=5.5,MX=11,TOT=33,SC=11.6;
 const zone=d=>d.b===0&&d.f===0?['표 없음','']:d.b>T&&d.f>T?['No Brainers','nb']:d.b>T?['Bit Bets','bb']:d.f>T?['Utilities','ut']:['Unwise',''];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const FLOW=[
+[15,'출시를 알고 달려감','신메뉴가 나오면 소식 글과 알림이 오고, 먹어 온 브랜드면 전날 “지금까지 7개, 내일 8번째” 한 통. 1월 “다시 오는가”의 계기.'],
 [5,'먹고 나서 10초 만에 남김','글 칸 없이 “또 먹을래 / 한 번이면 됨”과 이유 하나만 고름. 12월 “한마디를 남기는가”의 입구.'],
-[1,'그 메뉴 줄에 몇 번째로 섬','“7번째, 출시 3시간 만”으로 별명이 줄에 서고 첫날 먹은 사람은 표시. 먼저 먹은 발자취를 인정받음.'],
-[8,'순번 카드를 인스타그램에 올림','“○○버거 7번째 평가자” 카드가 바로 나와 하던 인증에 얹힘. 친구가 카드를 보고 판을 보러 옴.']];
+[8,'순번 카드를 인스타그램에 올림','“○○버거 7번째 평가자, 출시 9시간 만” 카드가 하던 인증에 얹힘(S1 순번 줄 합침). 친구가 보고 판으로 옴.'],
+[2,'내 목록에 한 칸 쌓이고 뱃지','“올해 먹은 신메뉴” 목록이 늘고 고비마다 뱃지. 먼저 먹어 온 발자취가 쌓여 인정받음. 첫 판은 목록 중심.']];
 document.getElementById('flow').innerHTML=FLOW.map(([n,step,txt],i)=>{const d=C[n-1],z=zone(d);return `${i?'<div class="arrow" aria-hidden="true">↓</div>':''}<li>
 <div class="t"><span class="id">S${n}</span><span class="nm">${esc(d.name)}</span><span class="zone">${z[0]}</span></div>
 <p><b style="color:#fff">${esc(step)}</b> · ${esc(txt)}</p>
@@ -189,7 +191,7 @@ const ro=new ResizeObserver(draw);ro.observe(s);
 const tb=document.querySelector('#tbl tbody'),bV=document.getElementById('fVoted'),bA=document.getElementById('fAll');
 const cell=(v,col)=>`<div class="cell"><div class="mini"><i style="width:${v/MX*100}%;background:${col}"></i></div><span>${v} / ${TOT}</span></div>`;
 const render=all=>{const rows=(all?C:C.filter(d=>d.b||d.f).sort((a,b)=>b.b+b.f-(a.b+a.f)));
-tb.innerHTML=rows.map(d=>{const z=zone(d);return `<tr class="${PICK.includes(d.n)?'pick':''}"><td>S${d.n}</td><td>${esc(d.name)}${PICK.includes(d.n)?' <b style="color:var(--b)">· 핵심</b>':''}</td>
+tb.innerHTML=rows.map(d=>{const z=zone(d);return `<tr class="${PICK.includes(d.n)?'pick':''}"><td>S${d.n}</td><td>${esc(d.name)}${PICK.includes(d.n)?' <b style="color:var(--b)">· 핵심</b>':d.n===MERGED?' <b style="color:var(--b)">· S8에 합침</b>':d.n===EXT?' <b style="color:var(--g)">· 최우선 확장</b>':''}</td>
 <td class="n">${cell(d.b,'var(--b)')}</td><td class="n">${cell(d.f,'var(--f)')}</td><td><span class="tag ${z[1]}">${z[0]}</span></td></tr>`}).join('');
 bV.setAttribute('aria-pressed',!all);bA.setAttribute('aria-pressed',all)};
 bV.addEventListener('click',()=>render(false));bA.addEventListener('click',()=>render(true));render(false);
@@ -201,13 +203,16 @@ document.querySelector('#raw tbody').innerHTML=RAW.map(r=>`<tr><td>${r[0]}</td><
 const COND=[['카드·판에 브랜드 로고, 공식 사진을 쓰지 않음. 메뉴 이름은 글자만','상표 무단 사용, 공식 서비스로 오인될 위험','인사이트, 피오, 데브-프론트, 아키'],
 ['여러 사람이 동시에 남길 때 순번이 꼬이거나 겹치지 않는지 공개 전에 시험','순번이 틀리면 “인정”이 무너짐. S1의 F 표가 적은 까닭','데브-백, 가디언'],
 ['평가 방향과 상관없이 같은 순번 대우','좋은 평가만 모이면 판을 믿을 수 없음','MVP 확정 설계'],
-['순번·카드에 쿠폰, 포인트 같은 대가를 붙이지 않음','대가를 받은 평가라는 표시 의무가 생김','인사이트']];
+['순번·카드에 쿠폰, 포인트 같은 대가를 붙이지 않음','대가를 받은 평가라는 표시 의무가 생김','인사이트'],
+['S2 뱃지에 브랜드명을 꾸밈으로 쓰지 않음. 첫 판은 목록 중심, 뱃지는 몇 개만','공식 오인, 뽐내기·평가단 느낌 위험. 결정 15(도감은 1월)와 시기 맞춤','인사이트, 도그냥'],
+['S15 연락 방법을 MVP 재정의 때 정함. 알림은 한 달에 몇 번만, “공식 아님” 안내','가입 없는 방식(S6)·결정 8과 부딪침. 출시 정보 오기·공식 안내 오인','데브-백, 아키, 인사이트']];
 document.querySelector('#cond tbody').innerHTML=COND.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
-const REST=[['S4 돌아보기 테스트','7 / 2','다음 단계로 미룸. 12월 중순 빈 판이 걱정되면 가장 먼저 꺼낼 예비안'],
-['S14 예고판과 첫날 판','5 / 0','1월 “다시 오는가” 준비 때 다시 봄. 쓸 때는 “공식 아님, 출처: 브랜드 발표” 안내'],
+const REST=[['S4 돌아보기 테스트 (최우선 확장 과제)','7 / 2','빈 판을 가장 크게 줄임. 지난 신메뉴 목록 준비 수고가 커서 확장으로 둠. 12월 중순 빈 판이 걱정되면 가장 먼저 꺼냄. 채운 칸은 S2 목록으로 이어짐'],
+['S1 먹은 순서대로 줄 섬','9 / 2','S8과 너무 비슷해 S8에 합침(사용자 결정)'],
+['S14 예고판과 첫날 판','5 / 0','1월 “다시 오는가” 준비 때 S15와 함께 봄. 쓸 때는 “공식 아님, 출처: 브랜드 발표” 안내'],
 ['S7 이번 주 신메뉴 3개만','0 / 8','핵심은 아니지만 첫 판 운영 규칙으로 씀(메뉴 3개만 손으로 넣음)'],
-['S6 가입 없이 받는 내 주소','0 / 3','휴대폰이 기억하는 방식만 MVP 재정의 때 검토. 네 단어 열쇠말 되찾기는 뺌'],
+['S6 가입 없이 받는 내 주소','0 / 3','휴대폰이 기억하는 방식만 검토. 단 S15 연락 방법과 함께 정해야 함. 열쇠말 되찾기는 뺌'],
 ['표 없음 14개','0 / 0','보류. 22 ~ 25는 개인정보·대가 표시·공식 오인 위험이 정리되기 전까지 다시 꺼내지 않음']];
 document.querySelector('#rest tbody').innerHTML=REST.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 }
