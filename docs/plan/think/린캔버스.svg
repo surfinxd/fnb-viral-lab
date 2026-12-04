@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" fill="#202c2a" role="img" aria-labelledby="title"><title id="title">신메뉴 얼리 리뷰판 린 캔버스</title>
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fffefa" stroke="none"/>
+<text x="40" y="61" font-size="42" font-weight="750" fill="#202c2a">신메뉴 얼리 리뷰판 린 캔버스</text>
+<text x="42" y="93" font-size="18" font-weight="400" fill="#515e58">2026-12-04 · 초안 · 사용자 작성 4칸 + 팀 초안 6칸</text>
+<rect x="1570" y="45" width="22" height="22" rx="4" fill="#fff5e6" stroke="#925318"/>
+<text x="1604" y="63" font-size="18" font-weight="600" fill="#202c2a">사용자 작성</text>
+<rect x="1750" y="45" width="22" height="22" rx="4" fill="#edf5f3" stroke="#216452"/>
+<text x="1784" y="63" font-size="18" font-weight="600" fill="#202c2a">팀 초안</text>
+<rect x="40" y="120" width="360" height="399" rx="8" fill="#fff5e6" stroke="#bdc8c0"/>
+<text x="59" y="160" font-size="25" font-weight="700" fill="#925318">문제</text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="196">현상 문제: 신메뉴를 먼저 먹고 평가를 </tspan><tspan x="59" y="223">남겨도 인스타그램, 배달 앱, 사진첩에 </tspan><tspan x="59" y="250">흩어져 내 이야기로 이어지지 않음. </tspan><tspan x="59" y="277">나눠도 지인이나 그 가게 손님에게만 </tspan><tspan x="59" y="304">잠깐 보이고 묻힘</tspan></text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="354">근본 원인: 평가를 남길 곳이 가게 </tspan><tspan x="59" y="381">중심이거나 지인 중심이라, 메뉴를 </tspan><tspan x="59" y="408">중심으로 모이는 곳이 없음</tspan></text>
+<rect x="40" y="529" width="360" height="296" rx="8" fill="#edf5f3" stroke="#bdc8c0"/>
+<text x="59" y="569" font-size="22" font-weight="700" fill="#216452">Existing Alternative</text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="605">인스타 스토리: 하루 뒤 사라지고 </tspan><tspan x="59" y="629">지인에게만 보임</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="662">배달 앱 후기: 가게 점수에 묻힘</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="695">사진첩: 나만 봄</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="728">블로그: 긴 글이 부담</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="761">단톡방: 잠깐 오가고 흘러감</tspan></text>
+<rect x="410" y="120" width="360" height="410" rx="8" fill="#fff5e6" stroke="#bdc8c0"/>
+<text x="429" y="160" font-size="25" font-weight="700" fill="#925318">솔루션</text>
+<text font-size="16" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="196">10초 한마디: 글을 쓰지 않고 "또 먹을래 / </tspan><tspan x="429" y="218">한 번이면 됨"을 한 번 누른 뒤 이유 하나만 </tspan><tspan x="429" y="240">고르면 끝나요.</tspan></text>
+<text font-size="16" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="272">"몇 번째로 먹었는지" 인증 카드: </tspan><tspan x="429" y="294">남기자마자 "이 메뉴 7번째, 출시 3시간 </tspan><tspan x="429" y="316">만" 카드가 나와요. 그대로 인스타 스토리에 </tspan><tspan x="429" y="338">올릴 수 있어요.</tspan></text>
+<text font-size="16" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="370">내 버거 신메뉴 도감: 남길 때마다 내가 먹은 </tspan><tspan x="429" y="392">신메뉴 목록이 한 칸씩 채워져요. "첫 </tspan><tspan x="429" y="414">평가자", "10개 달성" 같은 배지도 받아요.</tspan></text>
+<text font-size="16" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="446">신메뉴 출시 알림: 새 버거가 나오면 미리 </tspan><tspan x="429" y="468">알려 줘서 첫날 먹으러 갈 수 있게 해요.</tspan></text>
+<rect x="410" y="540" width="360" height="285" rx="8" fill="#edf5f3" stroke="#bdc8c0"/>
+<text x="429" y="580" font-size="25" font-weight="700" fill="#216452">핵심 지표</text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="616">한마디 남김 40% (12월)</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="644">인증 카드 나눔 20% (12월)</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="672">카드 1장당 새로 온 사람 1명 (12월)</tspan></text>
+<rect x="423" y="682" width="335" height="49" rx="5" fill="#cde7db" stroke="none"/>
+<text font-size="17" font-weight="700" fill="#134b38" xml:space="preserve"><tspan x="433" y="700">★ 중심: 1월 신메뉴 때 다시 와서 </tspan><tspan x="433" y="723">한마디 더함 15%</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="429" y="758">1월 신메뉴 절반이 7일 안에 한마디 10개</tspan></text>
+<rect x="780" y="120" width="360" height="705" rx="8" fill="#fff5e6" stroke="#bdc8c0"/>
+<text x="799" y="160" font-size="25" font-weight="700" fill="#925318">고유가치제안</text>
+<text font-size="18" font-weight="600" fill="#202c2a" xml:space="preserve"><tspan x="799" y="202">헴버거 신메뉴를 즐기는 나와 남들의 </tspan><tspan x="799" y="232">리뷰를 공유하는 커뮤니티, 나만의 </tspan><tspan x="799" y="262">햄버거 리뷰를 모아보고 돌아볼 수 있는 </tspan><tspan x="799" y="292">서비스</tspan></text>
+<rect x="799" y="546" width="322" height="1" rx="0" fill="#d6bea1" stroke="none"/>
+<text x="799" y="589" font-size="22" font-weight="700" fill="#925318">High-level Concept</text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="799" y="632">너의 마음 속 올해 최고의 버거는?</tspan></text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="799" y="669">너만 버거에 진심이야?</tspan></text>
+<rect x="1150" y="120" width="360" height="410" rx="8" fill="#edf5f3" stroke="#bdc8c0"/>
+<text x="1169" y="160" font-size="25" font-weight="700" fill="#216452">경쟁 우위</text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="1169" y="196">지금은 아직 없음</tspan></text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="1169" y="240">쌓이면 생길 것(가정): 메뉴마다 출시 </tspan><tspan x="1169" y="268">때 남은 순번 기록, 손님 각자의 도감, </tspan><tspan x="1169" y="296">"보상 없는 솔직한 평가" 평판</tspan></text>
+<rect x="1150" y="540" width="360" height="285" rx="8" fill="#edf5f3" stroke="#bdc8c0"/>
+<text x="1169" y="580" font-size="25" font-weight="700" fill="#216452">채널</text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="1169" y="616">데려옴: 인증 카드가 인스타 스토리로 </tspan><tspan x="1169" y="640">퍼짐(주력), 버거 커뮤니티·해시태그</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="1169" y="676">건넴: 앱 설치·가입 없는 링크 하나</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="1169" y="712">다시 오게 함: 출시 알림 (연락 방법 </tspan><tspan x="1169" y="736">미정)</tspan></text>
+<rect x="1520" y="120" width="360" height="705" rx="8" fill="#fff5e6" stroke="#bdc8c0"/>
+<text x="1539" y="160" font-size="25" font-weight="700" fill="#925318">고객군</text>
+<text x="1539" y="196" font-size="19" font-weight="700" fill="#925318">목표고객군:</text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="1539" y="230">남보다 먼저 맛보고 싶어 버거 신메뉴가 </tspan><tspan x="1539" y="258">나오면 찾아보는 음식 얼리어답터</tspan></text>
+<rect x="1539" y="546" width="322" height="1" rx="0" fill="#d6bea1" stroke="none"/>
+<text x="1539" y="589" font-size="20" font-weight="700" fill="#925318">Early Adopter:</text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="1539" y="632">찾아보고 먹어보고 SNS에 공유하는 </tspan><tspan x="1539" y="660">것을 즐기는 사람</tspan></text>
+<rect x="40" y="837" width="914" height="211" rx="8" fill="#edf5f3" stroke="#bdc8c0"/>
+<text x="59" y="877" font-size="25" font-weight="700" fill="#216452">비용 구조</text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="913">고정비: 팀의 손, 신메뉴 목록·출시 시각 정리하는 손(가장 큰 숨은 비용), 운영 응대, 법률 확인</tspan></text>
+<text font-size="18" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="59" y="952">변동비: 접속이 늘 때 드는 사용료, 알림 보내는 비용</tspan></text>
+<rect x="966" y="837" width="914" height="211" rx="8" fill="#edf5f3" stroke="#bdc8c0"/>
+<text x="985" y="877" font-size="25" font-weight="700" fill="#216452">수익 구조</text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="985" y="913">1단계(2026년 12월 ~ 2027년 2월 검증): 수익 없음</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="985" y="944">이후 후보: ① 연말 도감 꾸미기·인쇄물 ② 브랜드에 메뉴별 첫 반응 보고서 ③ 출시 전 시식단 연결 ④ 판정 </tspan><tspan x="985" y="968">서비스 광고</tspan></text>
+<text font-size="17" font-weight="400" fill="#202c2a" xml:space="preserve"><tspan x="985" y="999">③④는 솔직한 평가 믿음을 해칠 위험 큼</tspan></text>
+</svg>
