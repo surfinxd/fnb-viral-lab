@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해장 와퍼 리뷰 카드 (PoC 화면 시안)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --green-900: #0f3d1e;
+    --green-700: #1c6b33;
+    --green-500: #2f9a46;
+    --lime: #d6f04a;
+    --cream: #fbf6ea;
+    --ink: #1b1b17;
+    --muted: #6b6a62;
+    --line: #e7e0cf;
+    --again: #16a34a;   /* 또 먹을래요: 선명한 초록 */
+    --once: #f2611d;    /* 한 번이면 돼: 선명한 주황빨강 */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    background: #e9e4d6;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 440px;
+    margin: 0 auto;
+    background: var(--cream);
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0,0,0,.08);
+  }
+
+  /* 상단 */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px;
+    background: var(--green-900); color: #fff;
+    font-size: 13px;
+  }
+  .topbar b { font-weight: 800; letter-spacing: -.2px; }
+  .topbar .tag {
+    font-size: 11px; padding: 3px 8px; border-radius: 99px;
+    border: 1px solid rgba(255,255,255,.35); color: rgba(255,255,255,.85);
+  }
+
+  /* 제품 사진 */
+  .hero { position: relative; background: var(--green-700); }
+  .hero img { display: block; width: 100%; height: auto; }
+  .hero .badge {
+    position: absolute; right: 14px; bottom: -26px;
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--green-900); color: #fff;
+    border: 4px solid var(--lime);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; line-height: 1.1; text-align: center;
+  }
+  .hero .badge small { font-size: 10px; font-weight: 600; color: var(--lime); }
+  .hero .badge span { font-size: 17px; }
+
+  .title { padding: 22px 18px 6px; }
+  .title .brand { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .title h1 { font-size: 30px; font-weight: 900; letter-spacing: -1px; color: var(--green-900); margin-top: 2px; }
+  .title p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .chips { display: flex; gap: 6px; padding: 10px 18px 0; flex-wrap: wrap; }
+  .chip { font-size: 12px; background: #fff; border: 1px solid var(--line); padding: 5px 10px; border-radius: 99px; }
+
+  section { padding: 22px 18px; border-top: 8px solid #f1ead8; }
+  section:first-of-type { border-top: none; }
+  h2 { font-size: 17px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .stat-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .stat-time { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .stat-note { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  .stat-note b { color: var(--green-900); }
+  .sim-next { margin-top: 8px; font-size: 11px; color: var(--muted); background: none; border: 1px dashed var(--line);
+    border-radius: 8px; padding: 5px 9px; cursor: pointer; font-family: inherit; }
+
+  /* 또 먹을래 / 한 번이면 돼 막대 */
+  .verdict-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+  .verdict-head .side { font-weight: 800; }
+  .verdict-head .side .pct { font-size: 28px; letter-spacing: -1px; display: block; line-height: 1; }
+  .verdict-head .side .lbl { font-size: 13px; }
+  .verdict-head .again { color: var(--again); }
+  .verdict-head .once { color: var(--once); text-align: right; }
+  .bar {
+    display: flex; height: 28px; border-radius: 99px; overflow: hidden; background: var(--line);
+  }
+  .bar .a, .bar .o {
+    display: flex; align-items: center; padding: 0 12px; color: #fff; font-size: 12px; font-weight: 800;
+    white-space: nowrap; overflow: hidden; transition: width .3s;
+  }
+  .bar .a { background: var(--again); width: 68%; }
+  .bar .o { background: var(--once); width: 32%; justify-content: flex-end; box-shadow: -3px 0 0 #fff; } /* 두 판정 사이 흰 틈 */
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-top: 8px; }
+  .bar-meta #cntA { color: var(--again); }
+  .bar-meta #cntO { color: var(--once); }
+
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .reasons .col { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .reasons .col h3 { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .reasons .col.a h3 { color: var(--again); }
+  .reasons .col.o h3 { color: var(--once); }
+  .reasons li { list-style: none; font-size: 13px; display: flex; justify-content: space-between; padding: 3px 0; }
+  .reasons li em { font-style: normal; color: var(--muted); font-size: 12px; }
+
+  /* 내 리뷰 작성 */
+  .write { background: #fff; border: 2px solid var(--green-900); border-radius: 16px; padding: 16px; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choice button {
+    font: inherit; font-size: 15px; font-weight: 800;
+    padding: 14px 8px; border-radius: 12px; cursor: pointer;
+    background: #fff; border: 2px solid var(--line); color: var(--ink);
+  }
+  .choice button .emo { display: block; font-size: 22px; margin-bottom: 2px; }
+  .choice button.on-a { border-color: var(--again); background: #e3f6e9; color: var(--again); }
+  .choice button.on-o { border-color: var(--once); background: #feebe1; color: var(--once); }
+  .label { font-size: 13px; font-weight: 700; margin: 16px 0 8px; }
+  .reason-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .reason-pick button {
+    font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--cream);
+  }
+  .reason-pick button.sel { background: var(--green-900); color: #fff; border-color: var(--green-900); }
+  .detail-title { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .cat-list { list-style: none; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cat-list li { padding: 12px; border-top: 1px solid var(--line); background: var(--cream); }
+  .cat-list li:first-child { border-top: none; }
+  .cat-list li.on { background: #eef5e4; }
+  .cat-name { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .cat-name .ic { font-size: 18px; }
+  .reason-pick button { background: #fff; }
+  .reason-pick button.dim { opacity: .4; }
+  .detail-title { display: flex; justify-content: space-between; align-items: center; }
+  .picked.warn { color: #c0392b; }
+  .submit:disabled { background: #e3dfd2; color: #9a978c; cursor: not-allowed; }
+  .picked { font-size: 12px; color: var(--green-700); font-weight: 700; margin-top: 8px; min-height: 16px; }
+  .nick-input {
+    width: 100%; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; background: var(--cream);
+  }
+  textarea {
+    width: 100%; font: inherit; font-size: 14px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    resize: none; height: 72px; background: var(--cream);
+  }
+  .count { text-align: right; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .submit {
+    width: 100%; margin-top: 12px; font: inherit; font-size: 16px; font-weight: 800;
+    padding: 15px; border: none; border-radius: 12px; cursor: pointer;
+    background: var(--lime); color: var(--green-900);
+  }
+  .submit small { display: block; font-size: 12px; font-weight: 600; opacity: .75; margin-top: 2px; }
+  .notice { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  /* 댓글 게시판 */
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tabs button {
+    font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+  }
+  .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .review { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .review .head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .review .avatar {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--green-700); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+  }
+  .review .who { font-size: 13px; font-weight: 700; }
+  .review .who small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .review .vote { margin-left: auto; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 99px; }
+  .vote.a { color: var(--again); background: #e3f6e9; }
+  .vote.o { color: var(--once); background: #feebe1; }
+  .review .reason { font-size: 12px; color: var(--green-700); font-weight: 700; margin-bottom: 4px; }
+  .review p { font-size: 14px; line-height: 1.55; }
+  .more {
+    width: 100%; font: inherit; font-size: 14px; font-weight: 700; padding: 12px;
+    border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer;
+  }
+
+  /* 내 카드 */
+  .card {
+    position: relative; overflow: hidden;
+    background: var(--green-900); color: #fff; border-radius: 20px; padding: 20px 18px 18px;
+  }
+  .card::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(214,240,74,.35), transparent 70%);
+  }
+  .card .menu { font-size: 12px; color: rgba(255,255,255,.7); font-weight: 600; }
+  .card .card-nick { margin-top: 10px; font-size: 16px; font-weight: 800; }
+  .card .seq { margin-top: 2px; font-size: 15px; font-weight: 700; }
+  .card .seq b { display: block; font-size: 46px; font-weight: 900; letter-spacing: -2px; line-height: 1.05; color: var(--lime); }
+  .card .verdict-pill {
+    display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 800;
+    padding: 6px 12px; border-radius: 99px; background: #fff;
+  }
+  .card .verdict-pill.a { color: var(--again); }
+  .card .verdict-pill.o { color: var(--once); }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .card .tags span {
+    font-size: 12px; padding: 5px 10px; border-radius: 99px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  }
+  .card .memo-q { margin-top: 14px; font-size: 15px; line-height: 1.55; padding-left: 10px; border-left: 3px solid var(--lime); }
+  .card .date { margin-top: 14px; font-size: 11px; color: rgba(255,255,255,.6); }
+  .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .card-actions button {
+    font: inherit; font-size: 15px; font-weight: 800; padding: 14px; border-radius: 12px; cursor: pointer;
+  }
+  .btn-edit { background: #fff; color: var(--green-900); border: 2px solid var(--green-900); }
+  .btn-share { background: var(--lime); color: var(--green-900); border: 2px solid var(--lime); }
+  .card-reset {
+    display: block; margin: 12px auto 0; font: inherit; font-size: 11px; color: var(--muted);
+    background: none; border: none; text-decoration: underline; cursor: pointer;
+  }
+  .cancel-edit {
+    display: block; width: 100%; margin-top: 8px; font: inherit; font-size: 14px; font-weight: 700;
+    padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer;
+  }
+  .cancel-edit[hidden] { display: none; }
+  .review.mine { border: 2px solid var(--green-900); }
+  .review .me { font-size: 10px; font-weight: 800; color: #fff; background: var(--green-900); padding: 2px 6px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; }
+  .review.hidden-r { display: none; }               /* 관리자가 숨긴 리뷰는 손님에게 안 보임 */
+  .reasons li.empty, .empty-board { color: var(--muted); font-weight: 500; }
+  .empty-board { font-size: 13px; text-align: center; padding: 24px 0; }
+  .bar.empty .a, .bar.empty .o { opacity: .6; }
+  .bar .tight { color: transparent; }
+  .card-hidden { margin-top: 10px; font-size: 12px; line-height: 1.5; color: #c0392b; background: #fdecea;
+    border-radius: 10px; padding: 10px 12px; }
+  .demo-tools { margin: 0 18px; padding: 14px; border: 1px dashed var(--line); border-radius: 14px;
+    font-size: 12px; color: var(--muted); }
+  .demo-tools b { display: block; color: var(--ink); margin-bottom: 8px; }
+  .demo-tools label { display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 8px; }
+  .demo-tools .card-reset { margin: 0; }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #fff; font-size: 13px; padding: 11px 16px; border-radius: 12px;
+    opacity: 0; transition: .25s; pointer-events: none; max-width: 400px; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer { padding: 24px 18px 40px; font-size: 11px; color: var(--muted); line-height: 1.6; text-align: center; }
+  footer details { margin-top: 10px; text-align: left; }
+  footer summary { text-align: center; font-weight: 700; color: var(--green-900); cursor: pointer; list-style: none; }
+  footer summary::-webkit-details-marker { display: none; }
+  footer details[open] summary { margin-bottom: 10px; }
+  footer .terms { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  footer .terms h4 { font-size: 12px; color: var(--ink); margin: 0 0 6px; }
+  footer .terms h4 + ul { margin-bottom: 12px; }
+  footer .terms ul { padding-left: 14px; }
+  footer .terms li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <b>신메뉴 얼리 리뷰 카드</b>
+    <span class="tag">출시 첫날부터 · D+0</span>
+  </div>
+
+  <!-- 1. 큰 제품 사진 -->
+  <div class="hero">
+    <img src="images/해장와퍼-포스터.webp" alt="해장 와퍼 포스터">
+  </div>
+
+  <div class="title">
+    <div class="brand">버거킹 · 연말연시 한정 신메뉴</div>
+    <h1>해장 와퍼</h1>
+    <p>먼저 먹은 사람들의 솔직한 한마디를 보고 정하세요</p>
+  </div>
+
+  <!-- 2. 또 먹을래요 / 한 번이면 돼 가로 막대 -->
+  <section>
+    <div class="stat-title">
+      <h2>먼저 먹은 사람들의 판정</h2>
+      <span class="stat-time" id="statTime">오후 12:00 기준 · 10분마다 갱신</span>
+    </div>
+    <div class="sub" id="statSub">지금까지 <span id="statTotal">0</span>명이 리뷰를 남겼어요</div>
+
+    <div class="verdict-head">
+      <div class="side again"><span class="pct" id="pctA">0%</span><span class="lbl">😋 또 먹을래요</span></div>
+      <div class="side once"><span class="pct" id="pctO">0%</span><span class="lbl">한 번이면 돼 🙂</span></div>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="판정 막대">
+      <div class="a" id="barA">또 먹을래요</div><div class="o" id="barO">한 번이면 돼</div>
+    </div>
+    <div class="bar-meta"><span id="cntA">0명</span><span id="cntO">0명</span></div>
+
+    <div class="reasons">
+      <div class="col a">
+        <h3>또 먹을래요, 왜?</h3>
+        <ul id="reasonsA"></ul>
+      </div>
+      <div class="col o">
+        <h3>한 번이면 돼, 왜?</h3>
+        <ul id="reasonsO"></ul>
+      </div>
+    </div>
+    <div class="stat-note" id="statNote" hidden></div>
+  </section>
+
+  <!-- 3. 내 리뷰 작성하기 -->
+  <section id="mySection">
+    <h2 id="myTitle">내 리뷰 작성하기</h2>
+    <div class="sub" id="mySub">10초면 끝나요. 남기면 몇 번째 평가자인지 알려 드려요</div>
+
+    <!-- 내 카드: 리뷰를 남기면 작성 칸 대신 보임 -->
+    <div id="myCard" hidden></div>
+
+    <div class="write" id="writeBox">
+      <div class="choice" id="choice">
+        <button type="button" data-v="a" class="on-a"><span class="emo">😋</span>또 먹을래요</button>
+        <button type="button" data-v="o"><span class="emo">🙂</span>한 번이면 돼</button>
+      </div>
+
+      <div class="label">어떤 점 때문인가요?</div>
+      <div class="detail-title" id="detailTitle"></div>
+      <ul class="cat-list" id="catList"></ul>
+      <div class="picked" id="picked"></div>
+
+      <div class="label">닉네임 (선택)</div>
+      <input type="text" id="nick" class="nick-input" maxlength="12" placeholder="예) 버거순례자 · 비우면 '익명의 버거러'">
+
+      <div class="label">한마디 (선택)</div>
+      <textarea id="memo" placeholder="예) 소스가 진해서 감자튀김 찍어 먹어도 맛있었어요" maxlength="80"></textarea>
+      <div class="count" id="memoCount">0 / 80</div>
+
+      <button type="button" class="submit" id="submitBtn">
+        <span id="submitLabel">리뷰 남기고 순번 받기</span>
+        <small id="submitSub">순번을 확인하고 있어요</small>
+      </button>
+      <button type="button" class="cancel-edit" id="cancelEdit" hidden>수정 그만두기</button>
+      <div class="notice">
+        평가 방향(또 먹을래요 / 한 번이면 돼)과 상관없이 똑같이 순번을 드려요.<br>
+        남긴 리뷰는 수정할 수 있지만 지울 수는 없어요. 리뷰는 이 기기에 묶여 있어요.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 댓글 게시판 -->
+  <section>
+    <h2>한마디 게시판 <span id="boardCount" style="color:var(--muted);font-weight:600;font-size:14px">0</span></h2>
+    <div class="tabs">
+      <button type="button" class="on" data-f="">최신순</button>
+      <button type="button" data-f="a">또 먹을래요</button>
+      <button type="button" data-f="o">한 번이면 돼</button>
+    </div>
+
+    <div id="board"></div>
+
+    <button type="button" class="more" id="moreBtn" hidden>한마디 더 보기</button>
+  </section>
+
+  <div class="demo-tools">
+    <b>시안 확인용 도구 (실제 서비스에는 없음)</b>
+    <button type="button" class="card-reset" id="btnReset">이 기기 이름표 새로 받기 (다른 손님처럼 다시 남겨 보기. 남긴 리뷰는 지워지지 않아요)</button>
+  </div>
+
+  <footer>
+    이 페이지는 먼저 먹어 본 사람들이 직접 남긴 평가를 모은 비공식 리뷰 카드예요.<br>
+    버거킹과 관련 없으며, 메뉴 이름과 이미지의 권리는 버거킹에 있어요.<br>
+    리뷰는 남긴 분의 개인 의견이고, 순번은 남긴 순서를 기록할 뿐 혜택이나 경품은 없어요.
+    <details>
+      <summary>자세히 보기 ›</summary>
+      <div class="terms">
+        <h4>리뷰를 남기기 전에 알아 주세요</h4>
+        <ul>
+          <li>남긴 리뷰는 수정할 수 있지만 직접 지울 수는 없어요. 순번은 남긴 순서의 기록이라, 지웠다 다시 남기는 일을 막기 위해서예요.</li>
+          <li>욕설·비방, 광고, 다른 사람의 개인정보, 먹지 않고 남긴 것으로 보이는 리뷰는 운영자가 숨길 수 있어요. 숨긴 리뷰도 순번은 그대로예요.</li>
+          <li>한마디에 이름, 전화번호, 계정 같은 개인정보를 적지 말아 주세요.</li>
+        </ul>
+        <h4>저장하는 정보</h4>
+        <ul>
+          <li>닉네임, 판정, 고른 이유, 한마디, 남긴 시각</li>
+          <li>이 기기를 알아보기 위한 무작위 이름표 (원래 값은 저장하지 않아요)</li>
+          <li>짧은 시간 많은 요청을 막기 위한 접속 주소 (하루 뒤 지워요)</li>
+        </ul>
+      </div>
+    </details>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // 리뷰는 리뷰 저장소(Supabase)에 저장함. 이 기기를 알아보는 이름표만 브라우저에 둠
+  const CATS = [
+    { key: '맛', ic: '😋' }, { key: '든든함', ic: '💪' },
+    { key: '가격', ic: '💰' }, { key: '기타', ic: '💬' }
+  ];
+  const DETAILS = {
+    a: {
+      '맛': ['소스가 맛있어요', '패티가 맛있어요', '재료 조합이 좋아요', '처음 먹어 보는 맛이에요'],
+      '든든함': ['너무 많아요', '든든해요', '딱 알맞아요', '조금 부족해요'],
+      '가격': ['비싸요', '값을 할 만해요', '이 정도면 저렴해요'],
+      '기타': ['한정이라 또 갈래요', '남에게 추천하고 싶어요', '사진보다 실물이 나아요']
+    },
+    o: {
+      '맛': ['너무 느끼해요', '너무 짜요', '기존 메뉴랑 비슷해요', '재료 조합이 어색해요'],
+      '든든함': ['너무 많아요', '든든해요', '딱 알맞아요', '조금 부족해요'],
+      '가격': ['비싸요', '값을 할 만해요', '이 정도면 저렴해요'],
+      '기타': ['한 번 먹어 본 걸로 충분해요', '먹기 불편해요', '사진이랑 달라요']
+    }
+  };
+  const PER_CAT = 2;                           // 카테고리마다 최대 2개
+  const TOTAL_MAX = CATS.length * PER_CAT;     // 전체 1 ~ 8개 (0개면 순번 버튼 꺼짐)
+  let verdict = 'a';
+  let picks = { '맛': ['소스가 맛있어요'], '든든함': [], '가격': [], '기타': [] };
+  let warn = '';
+  const total = () => Object.values(picks).reduce((s, a) => s + a.length, 0);
+
+  function render() {
+    document.querySelectorAll('#choice button').forEach(b => {
+      b.className = b.dataset.v === verdict ? 'on-' + verdict : '';
+    });
+    const n = total();
+    document.getElementById('detailTitle').innerHTML =
+      `카테고리마다 ${PER_CAT}개까지 골라 주세요`;
+    document.getElementById('catList').innerHTML = CATS.map(c => {
+      const mine = picks[c.key];
+      const full = mine.length >= PER_CAT;
+      return `
+      <li class="${mine.length ? 'on' : ''}">
+        <div class="cat-name"><span class="ic">${c.ic}</span>${c.key}</div>
+        <div class="reason-pick">${DETAILS[verdict][c.key].map(d => {
+          const sel = mine.includes(d);
+          return `<button type="button" data-c="${c.key}" class="${sel ? 'sel' : full ? 'dim' : ''}">${d}</button>`;
+        }).join('')}</div>
+      </li>`;
+    }).join('');
+    const list = CATS.filter(c => picks[c.key].length)
+      .map(c => `${c.key} > ${picks[c.key].join(' · ')}`).join(', ');
+    const picked = document.getElementById('picked');
+    picked.className = 'picked' + (warn || !n ? ' warn' : '');
+    picked.textContent = warn || (n ? `선택한 이유: ${list}` : '이유를 하나 이상 골라야 순번을 받을 수 있어요');
+    document.querySelector('.submit').disabled = n === 0;
+  }
+  document.getElementById('choice').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    verdict = b.dataset.v; warn = '';
+    // 바뀐 판정에도 있는 항목(든든함·가격)은 그대로 두고, 없는 항목은 지움
+    for (const k of Object.keys(picks)) {
+      picks[k] = picks[k].filter(d => DETAILS[verdict][k].includes(d));
+    }
+    render();
+  });
+  document.getElementById('catList').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const c = b.dataset.c, d = b.textContent, mine = picks[c];
+    warn = '';
+    if (mine.includes(d)) picks[c] = mine.filter(x => x !== d);   // 다시 누르면 취소
+    else if (mine.length >= PER_CAT) warn = `${c}${((c.charCodeAt(c.length - 1) - 0xAC00) % 28) ? "은" : "는"} ${PER_CAT}개까지 고를 수 있어요. 하나를 빼고 골라 주세요`;
+    else mine.push(d);
+    render();
+  });
+
+  /* ───────── 리뷰 저장소(Supabase) 연결 ───────── */
+  // 공개용 키: 화면에 넣어도 되는 키. 표에는 직접 닿지 못하고, 정해 둔 함수만 부를 수 있음
+  const SB_URL = 'https://xbsoyplrrqaukdchrhye.supabase.co';
+  const SB_KEY = 'sb_publishable_2Km8H-9GGMVELMK3afyXbA_6AhEGs3e';
+  const MENU_ID = 'haejang-whopper';
+  const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false } });
+  const DEVICE_KEY = 'fnb-viral-lab:device';                         // 이 기기 이름표 (가입 없이 기기를 알아봄)
+  const LOG_KEY = 'fnb-viral-lab:haejang-whopper:verdict-log';       // 판정을 언제 무엇으로 바꿨는지
+  const SNAP_MIN = 10;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const VLABEL = { a: '😋 또 먹을래요', o: '🙂 한 번이면 돼' };
+  let editing = false, busy = false;
+  let page = null;          // { menu, nextSeq, stats, mine }
+  let mine = null;          // 내 리뷰 (저장소에서 받은 것)
+  const load = () => mine;
+
+  function deviceId() {
+    let d = localStorage.getItem(DEVICE_KEY);
+    if (!d) {
+      d = [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(DEVICE_KEY, d);
+    }
+    return d;
+  }
+  // 저장소가 보낸 한국어 안내는 그대로, 연결 오류 같은 영어 메시지는 쉬운 말로 바꿈
+  const NET_MSG = '연결이 불안정해요. 잠시 뒤에 다시 해 주세요';
+  async function call(fn, args) {
+    let res;
+    try { res = await sb.rpc(fn, args); } catch (e) { throw Object.assign(new Error(NET_MSG), { code: '' }); }
+    const { data, error } = res;
+    if (error) {
+      if (!/[가-힣]/.test(error.message || '')) error.message = NET_MSG;
+      throw error;
+    }
+    return data;
+  }
+
+  const fmt = iso => {
+    const d = new Date(iso), h = d.getHours();
+    return `${d.getMonth() + 1}월 ${d.getDate()}일 ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
+  };
+  const fmtTime = d => `${d.getHours() < 12 ? '오전' : '오후'} ${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const DEFAULT_NICK = '익명의 버거러';
+  const nickOf = r => (r.nick || '').trim() || DEFAULT_NICK;
+  const tagList = r => CATS.flatMap(c => (r.picks[c.key] || []).map(d => `${c.key} · ${d}`));
+
+  function toast(msg) {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // 판정 기록: 집계 뒤에 판정을 바꿨는지 알기 위해 이 기기에 적어 둠 (시각은 저장소 시각)
+  const loadLog = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } };
+  function pushLog(r) {
+    const log = loadLog(); log.push({ at: r.updatedAt || r.createdAt, v: r.verdict });
+    localStorage.setItem(LOG_KEY, JSON.stringify(log.slice(-30)));
+  }
+  function verdictAt(r, at) {
+    const log = loadLog();
+    if (!log.length) return new Date(r.createdAt) <= at ? r.verdict : null;
+    let v = null;
+    for (const h of log) if (new Date(h.at) <= at) v = h.v;
+    return v;
+  }
+
+  /* 판정 막대: 10분마다 만든 집계표 + 아직 집계표에 없는 내 한 표 */
+  function renderStats() {
+    if (!page) return;
+    const s = page.stats, r = mine, at = new Date(s.countedAt);
+    let a = s.a, o = s.o, note = '';
+    if (r && r.hidden) {
+      // 숨겨진 내 리뷰는 내 화면에서도 더하지 않음
+    } else if (r && r.seq > s.lastSeq) {
+      if (r.verdict === 'a') a++; else o++;
+      note = `<b>내 한 표</b>는 바로 더해서 보여 드려요. 다른 분들께는 다음 갱신 때 반영돼요`;
+    } else if (r) {
+      const counted = verdictAt(r, at);
+      if (counted && counted !== r.verdict) {
+        if (counted === 'a') { a--; o++; } else { o--; a++; }
+        note = `<b>바꾼 판정</b>은 바로 반영해서 보여 드려요. 다른 분들께는 다음 갱신 때 반영돼요`;
+      }
+    }
+    const n = a + o, pa = n ? Math.round(a / n * 100) : 0, po = n ? 100 - pa : 0;
+    $('statTime').textContent = `${fmtTime(at)} 기준 · ${SNAP_MIN}분마다 갱신`;
+    $('statSub').innerHTML = n ? `지금까지 <span id="statTotal">${n}</span>명이 리뷰를 남겼어요`
+      : '아직 리뷰가 없어요. 첫 번째 평가자가 되어 보세요';
+    $('statNote').hidden = !note; $('statNote').innerHTML = note;
+    $('boardCount').textContent = n;
+    $('pctA').textContent = pa + '%'; $('pctO').textContent = po + '%';
+    $('bar').classList.toggle('empty', !n);
+    $('barA').style.width = (n ? pa : 50) + '%'; $('barO').style.width = (n ? po : 50) + '%';
+    // 칸이 좁으면 막대 안 글자를 숨김 (잘린 글자 방지)
+    $('barA').classList.toggle('tight', n > 0 && pa < 25); $('barO').classList.toggle('tight', n > 0 && po < 25);
+    $('cntA').textContent = a + '명'; $('cntO').textContent = o + '명';
+    $('bar').setAttribute('aria-label', n ? `또 먹을래요 ${pa}퍼센트, 한 번이면 돼 ${po}퍼센트` : '아직 리뷰 없음');
+    const li = list => list.length ? list.map(x => `<li>${esc(x.label)} <em>${x.n}</em></li>`).join('') : '<li class="empty">아직 없어요</li>';
+    $('reasonsA').innerHTML = li(s.reasons.a || []);
+    $('reasonsO').innerHTML = li(s.reasons.o || []);
+  }
+
+  function renderMine() {
+    const r = mine;
+    const showCard = r && !editing;
+    $('myCard').hidden = !showCard;
+    $('writeBox').hidden = showCard;
+    $('cancelEdit').hidden = !editing;
+
+    if (!r) {
+      $('myTitle').textContent = '내 리뷰 작성하기';
+      $('mySub').textContent = '10초면 끝나요. 남기면 몇 번째 평가자인지 알려 드려요';
+      $('submitLabel').textContent = '리뷰 남기고 순번 받기';
+      $('submitSub').textContent = page ? `지금 남기면 ${page.nextSeq}번째 평가자예요` : '순번을 확인하고 있어요';
+      return;
+    }
+    if (editing) {
+      $('myTitle').textContent = '내 리뷰 수정하기';
+      $('mySub').textContent = '판정과 이유, 한마디를 바꿀 수 있어요';
+      $('submitLabel').textContent = '수정한 내용 저장하기';
+      $('submitSub').textContent = `${r.seq}번째 순번은 그대로예요`;
+    } else {
+      $('myTitle').textContent = '내 카드';
+      $('mySub').textContent = '해장 와퍼를 먼저 먹고 남긴 내 기록이에요';
+    }
+
+    const tags = tagList(r).map(t => `<span>${esc(t)}</span>`).join('');
+    $('myCard').innerHTML = `
+      <div class="card">
+        <div class="menu">버거킹 · 해장 와퍼</div>
+        <div class="card-nick">${esc(nickOf(r))} 님은</div>
+        <div class="seq"><b>${r.seq}번째</b>평가자예요</div>
+        <span class="verdict-pill ${r.verdict}">${VLABEL[r.verdict]}</span>
+        <div class="tags">${tags}</div>
+        ${r.memo ? `<div class="memo-q">${esc(r.memo)}</div>` : ''}
+        <div class="date">${fmt(r.createdAt)} 남김${r.updatedAt ? ` · ${fmt(r.updatedAt)} 수정` : ''}</div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn-edit" id="btnEdit">✏️ 수정하기</button>
+        <button type="button" class="btn-share" id="btnShare">📷 사진으로 저장</button>
+      </div>
+      ${r.hidden ? `<div class="card-hidden">운영 기준에 맞지 않아 운영자가 숨긴 리뷰예요. 다른 분들께는 보이지 않아요.
+        수정은 할 수 있고, 순번은 그대로예요.</div>` : ''}`;
+  }
+
+  /* 게시판: 숨기지 않은 리뷰를 최신 순번부터 20개씩 */
+  let boardFilter = '', boardItems = [], boardEnd = true;
+  function reviewHTML(x) {
+    const nick = nickOf(x);
+    return `<div class="review${x.mine ? ' mine' : ''}">
+        <div class="head">
+          <div class="avatar" style="${x.verdict === 'o' ? 'background:var(--once)' : ''}">${esc([...nick][0])}</div>
+          <div class="who">${esc(nick)}${x.mine ? '<span class="me">내 리뷰</span>' : ''}<small>${x.seq}번째 평가자 · ${fmt(x.createdAt)}</small></div>
+          <span class="vote ${x.verdict}">${x.verdict === 'a' ? '또 먹을래요' : '한 번이면 돼'}</span>
+        </div>
+        <div class="reason">${tagList(x).map(t => '#' + esc(t)).join(' ')}</div>
+        ${x.memo ? `<p>${esc(x.memo)}</p>` : ''}
+      </div>`;
+  }
+  function renderBoard() {
+    $('board').innerHTML = boardItems.length ? boardItems.map(reviewHTML).join('')
+      : '<div class="empty-board">아직 남긴 한마디가 없어요</div>';
+    $('moreBtn').hidden = boardEnd;
+  }
+  async function loadBoard(reset) {
+    if (reset) boardItems = [];
+    const before = boardItems.length ? boardItems[boardItems.length - 1].seq : null;
+    const list = await call('get_board', { p_menu: MENU_ID, p_device: deviceId(), p_verdict: boardFilter || null,
+      p_before_seq: before, p_limit: 20 });
+    boardItems.push(...list); boardEnd = list.length < 20;
+    renderBoard();
+  }
+  document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (!b) return;
+    boardFilter = b.dataset.f;
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    loadBoard(true).catch(err => toast(err.message));
+  });
+  $('moreBtn').addEventListener('click', () => loadBoard(false).catch(err => toast(err.message)));
+
+  async function refreshPage() {
+    page = await call('get_page', { p_menu: MENU_ID, p_device: deviceId() });
+    mine = page.mine;
+    renderStats(); renderMine();
+  }
+
+  // 한마디 글자 수
+  $('memo').addEventListener('input', e => { $('memoCount').textContent = `${e.target.value.length} / 80`; });
+
+  // 리뷰 남기기 / 수정 저장: 순번은 저장소가 정함
+  $('submitBtn').addEventListener('click', async () => {
+    if (busy || total() === 0) return;
+    busy = true; $('submitBtn').disabled = true;
+    $('submitLabel').textContent = '저장하고 있어요…';
+    const wasEdit = !!mine;
+    const args = { p_menu: MENU_ID, p_device: deviceId(), p_verdict: verdict,
+      p_picks: JSON.parse(JSON.stringify(picks)), p_nick: $('nick').value.trim(), p_memo: $('memo').value.trim() };
+    try {
+      mine = await call(wasEdit ? 'update_review' : 'submit_review', args);
+      pushLog(mine);
+      editing = false;
+      renderMine(); renderStats();
+      loadBoard(true).catch(() => {});
+      $('mySection').scrollIntoView({ behavior: 'smooth' });
+      toast(wasEdit ? '수정한 내용을 저장했어요' : `${mine.seq}번째 평가자가 됐어요!`);
+    } catch (err) {
+      if (err.code === '23505') { await refreshPage().catch(() => {}); editing = false; toast('이 기기에서는 이미 리뷰를 남겼어요. 내 카드를 보여 드려요'); }
+      else toast(err.message || '저장하지 못했어요. 잠시 뒤에 다시 해 주세요');
+    } finally {
+      busy = false; render(); renderMine();
+    }
+  });
+
+  // 내 카드의 버튼들 (삭제 버튼은 없음: 사용자는 리뷰를 지울 수 없음)
+  $('myCard').addEventListener('click', e => {
+    const id = e.target.closest('button')?.id;
+    if (id === 'btnEdit') {
+      const r = mine;
+      verdict = r.verdict;
+      picks = { '맛': [], '든든함': [], '가격': [], '기타': [] };
+      for (const k of Object.keys(picks)) picks[k] = [...(r.picks[k] || [])];
+      $('nick').value = r.nick || '';
+      $('memo').value = r.memo || '';
+      $('memoCount').textContent = `${(r.memo || '').length} / 80`;
+      warn = ''; editing = true;
+      render(); renderMine();
+    } else if (id === 'btnShare') {
+      saveCardImage();
+    }
+  });
+
+  // 시안 확인용: 이 기기 이름표를 새로 받아 다른 손님처럼 다시 남겨 봄 (남긴 리뷰는 저장소에 그대로 남음)
+  $('btnReset').addEventListener('click', async () => {
+    localStorage.removeItem(DEVICE_KEY); localStorage.removeItem(LOG_KEY);
+    mine = null; editing = false; warn = ''; verdict = 'a';
+    picks = { '맛': ['소스가 맛있어요'], '든든함': [], '가격': [], '기타': [] };
+    $('memo').value = ''; $('memoCount').textContent = '0 / 80'; $('nick').value = '';
+    render();
+    await refreshPage().catch(err => toast(err.message));
+    loadBoard(true).catch(() => {});
+    toast('새 이름표를 받았어요. 다른 손님처럼 다시 남겨 볼 수 있어요');
+  });
+
+  $('cancelEdit').addEventListener('click', () => { editing = false; renderMine(); });
+
+  /* ───────── 내 카드를 사진(PNG)으로 그리기: 인스타그램 세로 비율 1080 × 1350 ───────── */
+  const FONT = '"Pretendard", "Apple SD Gothic Neo", sans-serif';
+  const C = { bg: '#0f3d1e', lime: '#d6f04a', white: '#ffffff', soft: 'rgba(255,255,255,.72)', again: '#16a34a', once: '#f2611d' };
+  const W = 1080, PAD = 80, IN = W - PAD * 2;
+
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  // 글자를 폭에 맞춰 줄바꿈 (한글은 글자 단위로 끊음)
+  function wrapLines(ctx, text, maxW, maxLines) {
+    const lines = []; let line = '';
+    for (const ch of text) {
+      if (ctx.measureText(line + ch).width > maxW && line) { lines.push(line); line = ch.trimStart(); }
+      else line += ch;
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…'; }
+    return lines;
+  }
+
+  // 가운데 내용(닉네임 ~ 한마디)을 y부터 그리고, 끝난 y를 돌려줌
+  function drawBody(ctx, r, y) {
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+
+    // 닉네임
+    ctx.fillStyle = C.soft; ctx.font = `700 46px ${FONT}`;
+    ctx.fillText(`${nickOf(r)} 님은`, PAD, y + 46);
+    y += 46;
+
+    // 순번
+    y += 250;
+    ctx.fillStyle = C.lime; ctx.font = `900 260px ${FONT}`;
+    const num = String(r.seq);
+    ctx.fillText(num, PAD - 10, y);
+    const nw = ctx.measureText(num).width;
+    ctx.fillStyle = C.white; ctx.font = `800 70px ${FONT}`;
+    ctx.fillText('번째 평가자', PAD + nw + 10, y);
+
+    // 판정
+    y += 60;
+    const vt = r.verdict === 'a' ? '😋 또 먹을래요' : '🙂 한 번이면 돼';
+    ctx.font = `800 40px ${FONT}`;
+    const vw = ctx.measureText(vt).width + 64;
+    ctx.fillStyle = C.white; rr(ctx, PAD, y, vw, 80, 40); ctx.fill();
+    ctx.fillStyle = r.verdict === 'a' ? C.again : C.once;
+    ctx.fillText(vt, PAD + 32, y + 54);
+    y += 80;
+
+    // 이유 칩
+    y += 30;
+    ctx.font = `600 32px ${FONT}`;
+    let x = PAD;
+    for (const t of tagList(r)) {
+      const tw = ctx.measureText(t).width + 44;
+      if (x + tw > W - PAD) { x = PAD; y += 70; }
+      ctx.fillStyle = 'rgba(255,255,255,.12)'; rr(ctx, x, y, tw, 56, 28); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; rr(ctx, x, y, tw, 56, 28); ctx.stroke();
+      ctx.fillStyle = C.white; ctx.fillText(t, x + 22, y + 39);
+      x += tw + 12;
+    }
+    y += 56;
+
+    // 한마디
+    if (r.memo) {
+      y += 50;
+      ctx.font = `600 40px ${FONT}`;
+      const lines = wrapLines(ctx, r.memo, IN - 34, 4);
+      ctx.fillStyle = C.lime; ctx.fillRect(PAD, y, 6, lines.length * 58 - 10);
+      ctx.fillStyle = C.white;
+      lines.forEach((l, i) => ctx.fillText(l, PAD + 32, y + 42 + i * 58));
+      y += lines.length * 58;
+    }
+    return y;
+  }
+
+  function drawCard(r) {
+    const HEAD = 230, FOOT = 140;
+    // 가운데 내용의 높이를 먼저 재서 세로 가운데에 놓음 (길면 사진을 늘림)
+    const probe = document.createElement('canvas').getContext('2d');
+    const bodyH = drawBody(probe, r, 0);
+    const c = document.createElement('canvas');
+    c.width = W; c.height = Math.max(1350, HEAD + bodyH + FOOT + 80);
+    const ctx = c.getContext('2d');
+
+    // 배경
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, c.height);
+    const g = ctx.createRadialGradient(W - 60, 80, 0, W - 60, 80, 640);
+    g.addColorStop(0, 'rgba(214,240,74,.32)'); g.addColorStop(1, 'rgba(214,240,74,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, c.height);
+
+    // 머리글
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = C.lime; ctx.font = `800 34px ${FONT}`;
+    ctx.fillText('신메뉴 얼리 리뷰 카드', PAD, 120);
+    ctx.fillStyle = C.white; ctx.font = `900 72px ${FONT}`;
+    ctx.fillText('해장 와퍼', PAD, 200);
+    ctx.fillStyle = C.soft; ctx.font = `600 30px ${FONT}`;
+    ctx.textAlign = 'right'; ctx.fillText('버거킹 · 연말연시 한정', W - PAD, 200); ctx.textAlign = 'left';
+
+    // 가운데 내용
+    const space = c.height - HEAD - FOOT;
+    drawBody(ctx, r, HEAD + Math.max(40, (space - bodyH) / 2));
+
+    // 바닥글
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(PAD, c.height - 100, IN, 2);
+    ctx.fillStyle = C.soft; ctx.font = `500 26px ${FONT}`;
+    ctx.fillText(`${fmt(r.createdAt)} 먼저 먹고 남김`, PAD, c.height - 52);
+    ctx.textAlign = 'right'; ctx.fillText('비공식 리뷰 카드 · PoC', W - PAD, c.height - 52); ctx.textAlign = 'left';
+    return c;
+  }
+
+  const toBlob = c => new Promise((res, rej) => {
+    try { c.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'); } catch (e) { rej(e); }
+  });
+
+  async function saveCardImage() {
+    const r = load(); if (!r) return;
+    toast('사진을 만들고 있어요…');
+    if (document.fonts) await document.fonts.ready;
+    const blob = await toBlob(drawCard(r));
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `해장와퍼-${r.seq}번째-평가자.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('내 카드를 사진으로 저장했어요');
+  }
+  window.__drawCard = drawCard;   // 시안 확인용
+
+  render();
+  // 10분 집계가 새로 만들어질 때쯤 판정 숫자만 다시 받아 옴 (페이지 하나당 10분에 한 번)
+  setInterval(() => {
+    if (!page || busy) return;
+    const due = new Date(page.stats.countedAt).getTime() + (SNAP_MIN * 60 + 30) * 1000;
+    if (Date.now() >= due) refreshPage().catch(() => {});
+  }, 30000);
+  (async () => {
+    try { await refreshPage(); await loadBoard(true); }
+    catch (err) {
+      $('statTime').textContent = '연결 안 됨';
+      toast('리뷰 저장소에 연결하지 못했어요. 잠시 뒤에 새로 열어 주세요');
+    }
+  })();
+</script>
+</body>
+</html>

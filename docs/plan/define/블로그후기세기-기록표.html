@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 후기 세기</title>
+<style>
+:root{
+  --bg:#FAF7F2; --panel:#FFFDF9; --line:#E4DACB; --ink:#1E1B18; --soft:#5C544C;
+  --accent:#B4400C; --accent-soft:#F6E3D6; --ok:#1F6F43; --warn:#9A5B00; --input:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#1A1714;--panel:#231F1B;--line:#3A332C;--ink:#F3EDE4;--soft:#BDB3A7;
+  --accent:#F2A06B;--accent-soft:#3A2A1F;--ok:#7FD1A1;--warn:#F0C46A;--input:#2B2621;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{padding:20px 16px 8px;max-width:1400px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:28px 0 8px}
+h3{font-size:16px;margin:18px 0 6px}
+p.help{color:var(--soft);margin:4px 0}
+main{max-width:1400px;margin:0 auto;padding:0 16px 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:3px}
+input,select{font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+input[type=number]{width:84px}
+input.wide{width:420px;max-width:100%}
+input.url{width:220px}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#FFF8F0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tabs button.on{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle;white-space:nowrap}
+th{font-size:12px;color:var(--soft);font-weight:700;background:var(--panel);position:sticky;top:0}
+td.calc{font-weight:700}
+td.cap{color:var(--warn);font-weight:700}
+tr.p1 td:first-child{border-left:4px solid #E9B58F}
+tr.p2 td:first-child{border-left:4px solid #C98B5E}
+tr.p3 td:first-child{border-left:4px solid #8F5A35}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:12px;color:var(--soft)}
+.stat .v{font-size:22px;font-weight:800}
+.stat .s{font-size:12px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.tag.real{color:var(--ok);border-color:var(--ok)}
+.tag.fake{color:var(--accent);border-color:var(--accent)}
+.note{font-size:13px;color:var(--soft)}
+details summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>블로그 후기 세기 기록표</h1>
+  <p class="help">순서: ① 하루씩 검색해 페이지 수로 <b>전체 글</b>을 셈 (AI 글 포함) → ② 표본 20개를 직접 보고 <b>진짜 후기</b>만 가려냄 → ③ 진짜 후기 수를 따로 적거나 표본 비율로 어림함.</p>
+  <p class="help">세는 기간: 출시 첫 7일 (1 ~ 3일째, 4 ~ 7일째 두 시기로 나눔).</p>
+  <p class="help">입력한 내용은 이 브라우저에만 저장됨. 다른 사람과 나누거나 백업하려면 아래 “파일로 내보내기”를 씀.</p>
+</header>
+<main>
+
+<div class="panel">
+  <div class="row">
+    <label class="f">한 페이지에 나오는 글 수 (꽉 찬 페이지에서 직접 셈)<input type="number" id="perPage" min="1" value="7"></label>
+    <label class="f">한계 페이지<input type="number" id="capPage" min="1" value="143"></label>
+    <button id="exportCsv">파일로 내보내기 (표 · CSV)</button>
+    <button id="exportJson">백업 내보내기 (JSON)</button>
+    <label class="f">백업 불러오기<input type="file" id="importJson" accept=".json"></label>
+    <button id="addMenu">메뉴 추가</button>
+  </div>
+  <details style="margin-top:10px">
+    <summary>검색 방법과 판단 기준 보기</summary>
+    <p class="note">검색어 예: <code>"빅아치" 후기 -협찬 -체험단 -원고료 -제공</code> · 띄어 쓴 표기도 따로 검색 (<code>"빅 아치"</code>)</p>
+    <p class="note">기간: 블로그 검색 → 기간 → 직접 입력에서 시작일과 끝일을 같은 날로 넣어 하루씩 셈.</p>
+    <p class="note">그날 글 수 = (마지막 페이지 − 1) × 한 페이지 글 수 + 마지막 페이지 글 수. 하루로 끊어도 한계 페이지에 닿으면 “한계 도달”로 표시되고, 실제 글은 그보다 많음.</p>
+    <p class="note">진짜 후기 판단: 아래 네 가지 중 셋 이상이면 “진짜 후기”. ① 직접 찍은 사진(영수증, 매장, 포장지, 먹던 버거) ② 언제·어디서·어떻게 샀는지 구체적 ③ 개인적인 맛 묘사(식감, 소스, 다른 메뉴와 비교) ④ 블로그의 다른 글이 일상 기록. 애매하면 “판단 어려움”으로 두고 진짜 후기에 넣지 않음.</p>
+    <p class="note">개인정보: 공개된 블로그 이름과 글 주소만 적음. 실명, 사진, 연락처는 적지 않음.</p>
+  </details>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="panel" id="menuInfo"></div>
+
+<h2>요약</h2>
+<div class="stats" id="stats"></div>
+<p class="note" id="compare"></p>
+
+<h2>① 하루별 전체 글 (AI 글 포함, 페이지 수로 계산)</h2>
+<p class="help">“검토 후 진짜 후기 수”는 그날 글을 모두 직접 봤을 때만 적음. 비워 두면 표본 비율로 어림한 값을 씀.</p>
+<div class="scroll"><table id="dayTable"></table></div>
+
+<h2>② 표본 검토 (진짜 후기 가려내기, 시기별 10개씩)</h2>
+<p class="help">네 가지 표시 중 셋 이상이면 “진짜 후기”를 권함. 최종 판단은 직접 고름.</p>
+<div class="scroll"><table id="sampleTable"></table></div>
+
+</main>
+<script>
+const KEY='blog-review-count-v2',OLD_KEY='blog-review-count-v1',DAYS=7;
+const PERIODS=[{id:1,name:'1 ~ 3일째',from:1,to:3},{id:2,name:'4 ~ 7일째',from:4,to:7}];
+const JUDGE=['','진짜 후기','AI·홍보 글','판단 어려움'];
+function blankDays(){return Array.from({length:DAYS},()=>({last:'',lastCount:'',extra:'',shown:'',real:''}));}
+function blankSamples(){return Array.from({length:20},(_,i)=>({period:Math.floor(i/10)+1,day:'',url:'',blog:'',sponsor:'',c1:false,c2:false,c3:false,c4:false,judge:'',dir:'',yearCount:'',trace:'',multi:'',pastLink:'',memo:''}));}
+function newMenu(name,launch,sales,q,q2,note){return {name,launch,sales,q,q2,note,days:blankDays(),samples:blankSamples()};}
+function defaults(){return {perPage:7,capPage:143,active:0,menus:[
+  newMenu('맥도날드 빅아치','2026-10-22',600000,'"빅아치" 후기 -협찬 -체험단 -원고료 -제공','"빅 아치" 후기 -협찬 -체험단 -원고료 -제공','화제 신메뉴. 1주 판매량 60만 개는 가정 (2주 100만 개(맥도날드 보도자료)의 60%. 신메뉴는 첫 주에 더 팔린다고 봄)'),
+  newMenu('롯데리아 리아 불고기 레드','2026-09-02',300000,'"불고기 레드" 후기 -협찬 -체험단 -원고료 -제공','"불고기레드" 후기 -협찬 -체험단 -원고료 -제공','평범한 쪽 신메뉴. 1주 판매량 30만 개는 가정 (2주 약 50만 개의 60%)'),
+  newMenu('맥도날드 빅맥 (비교)','2026-10-22',385000,'"빅맥" 후기 -협찬 -체험단 -원고료 -제공','','스테디셀러 비교용. 빅아치와 같은 기간. 1주 판매량 38.5만 개는 가정 (2020년 연 2,000만 개 ÷ 52. 늘 팔리는 메뉴라 주마다 같다고 봄)'),
+  newMenu('버거킹 해장 와퍼','2026-12-07',0,'"해장 와퍼" 후기 -협찬 -체험단 -원고료 -제공','"해장와퍼" 후기 -협찬 -체험단 -원고료 -제공','실시간 관찰. 출시 첫 3일을 그날그날 셈. 판매량 모름')
+]};}
+let S;
+const OLD_SALES={1000000:600000,500000:300000,770000:385000};
+function fit(d,fromOld){(d.menus||[]).forEach(m=>{m.days=(m.days||[]).slice(0,DAYS);while(m.days.length<DAYS)m.days.push({last:'',lastCount:'',extra:'',shown:'',real:''});
+  m.samples=(m.samples||[]).filter(x=>x.period<=2).slice(0,20);if(m.samples.length<20)m.samples=blankSamples().map((b,i)=>m.samples.find((x,j)=>j===i&&x.period===b.period)||b);
+  if(fromOld&&OLD_SALES[m.sales])m.sales=OLD_SALES[m.sales];});return d;}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=fit(JSON.parse(r));return;}const o=localStorage.getItem(OLD_KEY);S=o?fit(JSON.parse(o),true):defaults();}catch(e){S=defaults();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n;};
+const fmt=n=>n==null?'–':Math.round(n).toLocaleString('ko-KR');
+const pct=n=>n==null?'–':(n*100).toFixed(1)+'%';
+function dateOf(m,d){if(!m.launch)return '';const t=new Date(m.launch+'T00:00:00');t.setDate(t.getDate()+d-1);return (t.getMonth()+1)+'/'+t.getDate();}
+function periodOf(d){return d<=3?1:d<=7?2:3;}
+function dayRaw(r){const last=num(r.last),lc=num(r.lastCount),ex=num(r.extra)||0;if(last==null)return null;return (last-1)*S.perPage+(lc==null?S.perPage:lc)+ex;}
+function capped(r){const last=num(r.last);return last!=null&&last>=S.capPage;}
+function ratio(m,p){const xs=m.samples.filter(s=>s.period===p&&s.judge);if(!xs.length)return null;return xs.filter(s=>s.judge==='진짜 후기').length/xs.length;}
+function ratioAll(m){const xs=m.samples.filter(s=>s.judge);if(!xs.length)return null;return xs.filter(s=>s.judge==='진짜 후기').length/xs.length;}
+function dayReal(m,i){const r=m.days[i],direct=num(r.real);if(direct!=null)return {v:direct,how:'직접'};const raw=dayRaw(r);if(raw==null)return {v:null,how:''};let q=ratio(m,periodOf(i+1));if(q==null)q=ratioAll(m);if(q==null)return {v:null,how:''};return {v:raw*q,how:'어림'};}
+function summary(m){let raw=0,rawN=0,real=0,realN=0,raw3=0,real3=0,cap=0;
+  m.days.forEach((r,i)=>{const a=dayRaw(r);if(a!=null){raw+=a;rawN++;if(i<3)raw3+=a;}if(capped(r))cap++;const b=dayReal(m,i);if(b.v!=null){real+=b.v;realN++;if(i<3)real3+=b.v;}});
+  return {raw:rawN?raw:null,rawN,real:realN?real:null,realN,raw3,real3,cap,share3:realN?real3/real:(rawN?raw3/raw:null),per10k:(realN&&num(m.sales))?real/(num(m.sales)/10000):null};}
+function renderTabs(){$('tabs').innerHTML='';S.menus.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.name;if(i===S.active)b.className='on';b.onclick=()=>{S.active=i;save();render();};$('tabs').appendChild(b);});}
+function renderInfo(){const m=S.menus[S.active];$('menuInfo').innerHTML=`
+  <div class="row">
+   <label class="f">메뉴 이름<input id="mName" value="${esc(m.name)}"></label>
+   <label class="f">출시일<input type="date" id="mLaunch" value="${m.launch||''}"></label>
+   <label class="f">출시 첫 1주 판매량 (개, 가정 가능, 모르면 비움)<input type="number" id="mSales" style="width:120px" value="${m.sales||''}"></label>
+   <label class="f">검색어 (기본 표기)<input class="wide" id="mQ" value="${esc(m.q)}"></label>
+   <label class="f">검색어 (띄어 쓴 표기)<input class="wide" id="mQ2" value="${esc(m.q2)}"></label>
+  </div>
+  <p class="note" style="margin-top:8px">${esc(m.note||'')}</p>
+  <div class="row" style="margin-top:6px"><button id="resetMenu">이 메뉴 입력 지우기</button>${S.menus.length>1?'<button id="delMenu">이 메뉴 삭제</button>':''}</div>`;
+  const bind=(id,k,f)=>{$(id).onchange=e=>{m[k]=f?f(e.target.value):e.target.value;save();render();};};
+  bind('mName','name');bind('mLaunch','launch');bind('mSales','sales',v=>num(v)||0);bind('mQ','q');bind('mQ2','q2');
+  $('resetMenu').onclick=()=>{if(confirm('이 메뉴에 입력한 숫자와 표본을 모두 지웁니다. 되돌릴 수 없습니다. 계속할까요?')){m.days=blankDays();m.samples=blankSamples();save();render();}};
+  if($('delMenu'))$('delMenu').onclick=()=>{if(confirm('이 메뉴를 삭제합니다. 되돌릴 수 없습니다. 계속할까요?')){S.menus.splice(S.active,1);S.active=0;save();render();}};}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function renderStats(){const m=S.menus[S.active],x=summary(m);
+  const items=[
+   ['7일 전체 글 (AI 포함)',fmt(x.raw),`${x.rawN}/7일 입력${x.cap?` · 한계 도달 ${x.cap}일 (실제는 더 많음)`:''}`],
+   ['진짜 후기 비율 (표본)',pct(ratioAll(m)),PERIODS.map(p=>p.name+' '+pct(ratio(m,p.id))).join(' · ')],
+   ['7일 진짜 후기 (직접 + 어림)',fmt(x.real),`${x.realN}/7일 계산됨`],
+   ['첫 3일 비율 (H6, 첫 7일 중, 기준 55% 가정)',pct(x.share3),(x.real!=null?'진짜 후기 기준':'전체 글 기준')+((x.real!=null?x.realN:x.rawN)<7?' · 7일을 모두 채워야 맞는 값':'')],
+   ['판매 1만 개당 진짜 후기',x.per10k==null?'–':x.per10k.toFixed(1)+'건',num(m.sales)?`1주 판매량 ${fmt(num(m.sales))}개`:'판매량을 넣으면 계산됨'],
+  ];
+  $('stats').innerHTML=items.map(([k,v,s])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  const big=S.menus.find(z=>z.name.includes('빅맥')),arch=S.menus.find(z=>z.name.includes('빅아치'));
+  if(big&&arch){const a=summary(arch).per10k,b=summary(big).per10k;
+    $('compare').textContent=(a!=null&&b!=null&&b>0)?`H1 신메뉴일 때 더 남기나: 빅아치 ${a.toFixed(1)}건 vs 빅맥 ${b.toFixed(1)}건 (판매 1만 개당) → ${(a/b).toFixed(1)}배 (기준 3배 이상)`:'H1 비교: 빅아치와 빅맥을 모두 채우면 판매 1만 개당 진짜 후기 수를 비교함 (기준 3배 이상)';}}
+function renderDays(){const m=S.menus[S.active];
+  let h=`<tr><th>출시 며칠째</th><th>날짜</th><th>시기</th><th>마지막 페이지</th><th>마지막 페이지 글 수</th><th>띄어 쓴 표기 글 수 (선택)</th><th>화면 표시 전체 건수 (선택)</th><th>전체 글 (계산)</th><th>검토 후 진짜 후기 수 (직접)</th><th>진짜 후기 (직접 또는 어림)</th></tr>`;
+  m.days.forEach((r,i)=>{const raw=dayRaw(r),c=capped(r),re=dayReal(m,i),p=periodOf(i+1);
+   h+=`<tr class="p${p}"><td>${i+1}일째</td><td>${dateOf(m,i+1)}</td><td>${PERIODS[p-1].name}</td>
+   <td><input type="number" min="1" data-d="${i}" data-k="last" value="${r.last}"></td>
+   <td><input type="number" min="0" data-d="${i}" data-k="lastCount" value="${r.lastCount}"></td>
+   <td><input type="number" min="0" data-d="${i}" data-k="extra" value="${r.extra}"></td>
+   <td><input type="number" min="0" data-d="${i}" data-k="shown" value="${r.shown}"></td>
+   <td class="${c?'cap':'calc'}">${fmt(raw)}${c?' 이상 (한계 도달)':''}</td>
+   <td><input type="number" min="0" data-d="${i}" data-k="real" value="${r.real}"></td>
+   <td class="calc">${fmt(re.v)}${re.how?` <span class="note">${re.how}</span>`:''}</td></tr>`;});
+  $('dayTable').innerHTML=h;
+  $('dayTable').querySelectorAll('input').forEach(el=>el.onchange=e=>{m.days[+e.target.dataset.d][e.target.dataset.k]=e.target.value;save();render();});}
+function sel(opts,val,attrs){return `<select ${attrs}>${opts.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('')}</select>`;}
+function renderSamples(){const m=S.menus[S.active];
+  let h=`<tr><th>#</th><th>시기</th><th>출시 며칠째</th><th>글 주소</th><th>블로그 이름</th><th>협찬 표시</th><th>① 직접 사진</th><th>② 구매 구체</th><th>③ 개인 맛 묘사</th><th>④ 일상 블로그</th><th>표시 수</th><th>최종 판단</th><th>평가 방향</th><th>올해 버거 신메뉴 후기 수</th><th>정리 흔적 (K2)</th><th>여러 곳에 올림 (K1)</th><th>지난 후기 모음 링크</th><th>메모 (먼저 먹음 표현 등)</th></tr>`;
+  m.samples.forEach((s,i)=>{const n=[s.c1,s.c2,s.c3,s.c4].filter(Boolean).length;const sug=n>=3?'<span class="tag real">진짜 후기 권함</span>':n<=1?'<span class="tag fake">AI·홍보 의심</span>':'<span class="tag">애매</span>';
+   const a=`data-s="${i}"`;
+   h+=`<tr class="p${s.period}"><td>${i+1}</td><td>${PERIODS[s.period-1].name}</td>
+   <td><input type="number" min="1" max="7" ${a} data-k="day" value="${s.day}"></td>
+   <td><input class="url" ${a} data-k="url" value="${esc(s.url)}" placeholder="https://blog.naver.com/..."></td>
+   <td><input ${a} data-k="blog" value="${esc(s.blog)}"></td>
+   <td>${sel(['','아니오','예','알 수 없음'],s.sponsor,a+' data-k="sponsor"')}</td>
+   ${['c1','c2','c3','c4'].map(k=>`<td><input type="checkbox" ${a} data-k="${k}" ${s[k]?'checked':''}></td>`).join('')}
+   <td>${n} ${sug}</td>
+   <td>${sel(JUDGE,s.judge,a+' data-k="judge"')}</td>
+   <td>${sel(['','또 먹을래','한 번이면 됨','알 수 없음'],s.dir,a+' data-k="dir"')}</td>
+   <td><input type="number" min="0" ${a} data-k="yearCount" value="${s.yearCount}"></td>
+   <td>${sel(['','없음','연재 번호','전용 카테고리','전용 해시태그','인스타 하이라이트'],s.trace,a+' data-k="trace"')}</td>
+   <td>${sel(['','예','아니오','알 수 없음'],s.multi,a+' data-k="multi"')}</td>
+   <td>${sel(['','있음','없음'],s.pastLink,a+' data-k="pastLink"')}</td>
+   <td><input ${a} data-k="memo" value="${esc(s.memo)}" style="width:240px"></td></tr>`;});
+  $('sampleTable').innerHTML=h;
+  $('sampleTable').querySelectorAll('input,select').forEach(el=>el.onchange=e=>{const t=e.target,s=m.samples[+t.dataset.s];s[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;save();render();});}
+function render(){$('perPage').value=S.perPage;$('capPage').value=S.capPage;renderTabs();renderInfo();renderStats();renderDays();renderSamples();}
+$('perPage').onchange=e=>{S.perPage=num(e.target.value)||7;save();render();};
+$('capPage').onchange=e=>{S.capPage=num(e.target.value)||143;save();render();};
+$('addMenu').onclick=()=>{const n=prompt('메뉴 이름');if(!n)return;S.menus.push(newMenu(n,'',0,`"${n}" 후기 -협찬 -체험단 -원고료 -제공`,'',''));S.active=S.menus.length-1;save();render();};
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+$('exportJson').onclick=()=>download('블로그후기세기-백업.json',JSON.stringify(S,null,1),'application/json');
+$('importJson').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.menus)throw 0;fit(d);if(confirm('지금 입력한 내용을 백업 파일 내용으로 바꿉니다. 계속할까요?')){S=d;save();render();}}catch(_){alert('백업 파일을 읽지 못했습니다.');}});};
+$('exportCsv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let rows=[];
+  rows.push(['구분','메뉴','출시 며칠째','날짜','마지막 페이지','마지막 페이지 글 수','띄어 쓴 표기 글 수','화면 표시 전체 건수','전체 글(계산)','한계 도달','진짜 후기(직접)','진짜 후기(직접 또는 어림)']);
+  S.menus.forEach(m=>m.days.forEach((r,i)=>{const re=dayReal(m,i);rows.push(['하루별',m.name,i+1,dateOf(m,i+1),r.last,r.lastCount,r.extra,r.shown,dayRaw(r)??'',capped(r)?'예':'',r.real,re.v==null?'':Math.round(re.v)]);}));
+  rows.push([]);rows.push(['구분','메뉴','#','시기','출시 며칠째','글 주소','블로그 이름','협찬 표시','직접 사진','구매 구체','개인 맛 묘사','일상 블로그','최종 판단','평가 방향','올해 버거 신메뉴 후기 수','정리 흔적','여러 곳에 올림','지난 후기 모음 링크','메모']);
+  S.menus.forEach(m=>m.samples.forEach((s,i)=>{if(!s.url&&!s.judge)return;rows.push(['표본',m.name,i+1,PERIODS[s.period-1].name,s.day,s.url,s.blog,s.sponsor,s.c1?'O':'',s.c2?'O':'',s.c3?'O':'',s.c4?'O':'',s.judge,s.dir,s.yearCount,s.trace,s.multi,s.pastLink,s.memo]);}));
+  download('블로그후기세기.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');};
+load();render();
+</script>
+</body>
+</html>
