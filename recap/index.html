@@ -53,15 +53,15 @@ button:focus-visible,.deck:focus-visible,a:focus-visible{outline:3px solid var(-
 .resume span{color:var(--sub);font-weight:600;font-size:14px;display:block}
 .foot{padding:16px 0 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px}
 /* 16 평가 */
-#vSwipe{grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+#vSwipe{grid-template-rows:auto minmax(0,1fr) auto;height:100%;height:100dvh}
 .count{font-weight:800;font-size:15px;color:var(--sub);white-space:nowrap}
 .bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 #vSwipe .head .x{margin-left:-12px}
-#vSwipe > div:first-child,#vSwipe .acts{width:min(100%,calc((100svh - 340px) * .75),400px);margin:0 auto}
+#vSwipe > div:first-child,#vSwipe .acts{width:min(100%,400px);margin:0 auto}
 .bar span{height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:background 250ms}
 .bar span.on{background:#fff}
 .q{margin-top:12px;font-size:clamp(20px,5vw,24px);font-weight:800;line-height:1.3}
-.deck{position:relative;margin:12px auto 0;width:min(100%,calc((100svh - 340px) * .75),400px);aspect-ratio:3/4;align-self:center;touch-action:none}
+.deck{position:relative;margin:12px auto 0;width:min(100%,400px);height:calc(100% - 12px);max-height:560px;min-height:240px;align-self:start;touch-action:none}
 .card{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#1b1b22;box-shadow:0 10px 30px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;will-change:transform;transition:transform 300ms cubic-bezier(.2,.8,.2,1),opacity 300ms}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .card img.bg{filter:blur(22px) brightness(.45);transform:scale(1.15)}
