@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영자 메뉴 목록 - 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  [hidden]{display:none!important}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:var(--m);margin-bottom:var(--l);flex-wrap:wrap}
+  .head h1{margin:0}
+  .head .btn{width:auto;padding:0 var(--l);height:48px;font-size:15px}
+  .tbl-wrap{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card)}
+  table.tbl{min-width:720px}
+  table.tbl td.num,table.tbl th.num{text-align:right}
+  .draft{color:var(--text3)}
+  .draft-tag{display:inline-block;padding:2px 8px;border-radius:var(--r-badge);background:var(--page);color:var(--text2);font-size:13px;font-weight:600}
+  .pub-tag{font-size:13px;font-weight:600;color:var(--success)}
+  .sub{display:block;font-size:12px;color:var(--text3);font-weight:500}
+  .btn-s.btn-sub{display:inline-flex;min-height:44px;height:44px}
+  .hint{margin-top:var(--m)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="admin">
+  <div id="navSlot"></div>
+  <main id="main" class="admin-main">
+    <div class="head">
+      <h1>신메뉴</h1>
+      <button type="button" class="btn" id="newMenu">새 메뉴 만들기</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="tbl">
+        <caption class="sr-only">신메뉴 목록. 한 줄이 메뉴 하나예요</caption>
+        <thead><tr>
+          <th scope="col">메뉴 이름</th><th scope="col">브랜드</th><th scope="col">공개</th><th scope="col">판매 상태</th>
+          <th scope="col">기준일</th><th scope="col" class="num">리뷰 수</th><th scope="col"><span class="sr-only">고치기</span></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="caption muted3 hint" id="count" role="status"></p>
+  </main>
+</div>
+<script>
+(function () {
+  if (!App.requireAdmin()) return;
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function drafts() { try { return JSON.parse(localStorage.getItem('elr_menuDrafts') || '{}'); } catch (e) { return {}; } }
+  function md(iso) { var p = (iso || '').split('-'); return p.length === 3 ? p[1] + '-' + p[2] : '-'; }
+
+  // 왼쪽 메뉴 (2차 이후 항목은 준비 중)
+  $('#navSlot').outerHTML = App.adminNavHTML('19');
+  App.bindAdminNav();
+
+  function render() {
+    var menus = App.getMenus(), dr = drafts(), ids = {};
+    var html = '';
+    menus.forEach(function (m) {
+      ids[m.id] = 1; var d = dr[m.id];
+      html += row(m, !!d, false);
+    });
+    Object.keys(dr).forEach(function (id) { if (!ids[id]) html += row(dr[id], true, true); });
+    $('#rows').innerHTML = html || '<tr><td colspan="7">아직 메뉴가 없어요. "새 메뉴 만들기"로 시작해요</td></tr>';
+    $('#count').textContent = '메뉴 ' + (menus.length + Object.keys(dr).filter(function (id) { return !ids[id]; }).length) + '개';
+  }
+  function row(m, hasDraft, draftOnly) {
+    var total = draftOnly ? 0 : m.total;
+    var pub = draftOnly ? '<span class="draft-tag">초안</span>' : '<span class="pub-tag">공개됨</span>' + (hasDraft ? '<span class="sub">고친 초안 있음</span>' : '');
+    var show = draftOnly ? m : m; // 목록에는 공개된 값을 보여 줌
+    var status = App.STATUS_TEXT[show.status] || '-';
+    return '<tr' + (draftOnly ? ' class="draft"' : '') + '>' +
+      '<th scope="row" style="text-align:left;font-weight:600;border-bottom:1px solid var(--line);padding:12px;font-size:15px;' + (draftOnly ? 'color:var(--text3)' : '') + '">' + esc(m.name || '(이름 없음)') + (m.relaunch ? ' <span class="badge">재출시</span>' : '') + '</th>' +
+      '<td>' + esc(m.brand || '-') + '</td><td>' + pub + '</td><td>' + esc(status) + '</td><td>' + md(m.statusDate) + '</td>' +
+      '<td class="num">' + total + '</td>' +
+      '<td><a class="btn btn-s btn-sub" href="' + App.url('20', { id: m.id }) + '" aria-label="' + esc(m.name || '이름 없는 메뉴') + ' 고치기">고치기</a></td></tr>';
+  }
+  render();
+
+  $('#newMenu').addEventListener('click', function () { App.go('20'); });
+})();
+</script>
+</body>
+</html>

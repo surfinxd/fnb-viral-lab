@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가입 동의 · 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  .join-head{padding-top:var(--l)}
+  .join-head h1{font-size:28px}
+  .join-head .lead{margin-top:var(--xs);color:var(--text2)}
+  .nick-field{margin-top:var(--l)}
+  .nick-field .input{padding-right:var(--m)}
+  .field-msg.error{display:flex;gap:6px;align-items:flex-start}
+  .field-msg.error svg{flex:none;margin-top:1px}
+  .taste-note{margin-top:var(--m);padding:12px var(--m);border-radius:var(--r-btn);background:var(--primary-soft);color:var(--primary-press);font-size:15px}
+  .agree{margin-top:var(--l);border:1px solid var(--line);border-radius:var(--r-card);padding:4px var(--m)}
+  .agree .all{border-bottom:1px solid var(--line);padding:4px 0}
+  .agree .all label{font-weight:700}
+  .agree-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s)}
+  .agree-row .check{flex:1;min-width:0;font-size:15px}
+  .agree-row .view{flex:none;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:flex-end;color:var(--text2);font-size:14px;font-weight:600;text-decoration:none}
+  .agree-row .view:hover{text-decoration:underline}
+  .req{color:var(--primary);font-weight:700}
+  .agree-error{color:var(--error-text)}
+  .rule-line{margin-top:var(--m);font-size:14px;color:var(--text2)}
+  .bottombar .age-line{font-size:13px;color:var(--text2);text-align:center;margin-bottom:var(--s)}
+  .bottombar .btn[aria-disabled="true"]{background:var(--line);color:var(--text-dis);cursor:not-allowed}
+  .agree-msg{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:var(--s);font-size:14px;color:var(--error-text);font-weight:600;min-height:20px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-card">
+  <header id="topbar"></header>
+  <main id="main" class="page-pad">
+    <form id="joinForm" novalidate>
+      <div class="join-head">
+        <h1>거의 다 됐어요</h1>
+        <p class="lead">리뷰 카드에 쓸 닉네임이에요</p>
+      </div>
+
+      <div class="field nick-field">
+        <label for="nick">닉네임</label>
+        <input class="input" id="nick" name="nick" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="nickMsg" required>
+        <p class="field-msg" id="nickMsg">카카오 닉네임을 미리 채웠어요. 2 ~ 12자, 바꿔도 돼요</p>
+      </div>
+
+      <p class="taste-note" id="tasteNote" hidden>남긴 판정은 가입하면 순번과 함께 이어서 저장돼요</p>
+
+      <fieldset class="agree" style="margin-left:0;margin-right:0;min-width:0">
+        <legend class="sr-only">약관 동의</legend>
+        <div class="all"><label class="check"><input type="checkbox" id="all"><span>모두 동의</span></label></div>
+        <div class="agree-row">
+          <label class="check" id="l14"><input type="checkbox" id="a14" aria-describedby="agreeMsg"><span><span class="req">(필수)</span> 만 14세 이상이에요</span></label>
+        </div>
+        <div class="agree-row">
+          <label class="check"><input type="checkbox" id="aTerms" aria-describedby="agreeMsg"><span><span class="req">(필수)</span> 이용약관 동의</span></label>
+          <a class="view" id="viewTerms" href="#" aria-label="이용약관 보기">보기 &gt;</a>
+        </div>
+        <div class="agree-row">
+          <label class="check"><input type="checkbox" id="aPriv" aria-describedby="agreeMsg"><span><span class="req">(필수)</span> 개인정보 수집·이용 동의</span></label>
+          <a class="view" id="viewPriv" href="#" aria-label="개인정보 수집·이용 보기">보기 &gt;</a>
+        </div>
+      </fieldset>
+
+      <p class="rule-line">브랜드 관계자·대가 받은 분은 리뷰하지 않아요</p>
+
+      <div class="bottombar">
+        <p class="age-line">만 14세 이상만 가입할 수 있어요</p>
+        <button type="submit" class="btn is-disabled" id="joinBtn" aria-disabled="true">가입하고 순번 받기</button>
+        <p class="agree-msg" id="agreeMsg" role="alert"></p>
+      </div>
+    </form>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var A = App, P = A.params(), $ = A.$;
+  var from = /^(01|02|03|04|05|09)$/.test(P.from || '') ? P.from : '01';
+  var menuId = P.id && A.menuById(P.id) ? P.id : null;
+  A.renderTopbar($('#topbar'), { left: 'back', right: 'none', fallback: '06' });
+
+  function returnTo() { A.go(from, menuId ? { id: menuId } : undefined); }
+  function snapshot() { return { mine: A.store.get('myReviews', {}) }; }
+  function afterLogin(pre, moved) { // 06 과 같은 규칙 (uiux.md 3-2)
+    if (from === '03') return returnTo();
+    if (menuId) {
+      if (pre.mine[menuId]) return A.go('04', { id: menuId, notice: 'already' });
+      if (moved.indexOf(menuId) >= 0) return A.go('04', { id: menuId, notice: 'taste' });
+      if (from === '05') return A.go('04', { id: menuId, state: 'retake' });
+      return returnTo();
+    }
+    if (moved.length) return A.go('04', { id: moved[0], notice: 'taste' });
+    return returnTo();
+  }
+
+  if (A.isLoggedIn()) { returnTo(); return; }
+  if (Object.keys(A.store.get('taste', {})).length) $('#tasteNote').hidden = false;
+
+  var nick = $('#nick'), nickMsg = $('#nickMsg'), all = $('#all'), a14 = $('#a14'), aTerms = $('#aTerms'), aPriv = $('#aPriv');
+  var btn = $('#joinBtn'), agreeMsg = $('#agreeMsg'), DEFAULT_HINT = '카카오 닉네임을 미리 채웠어요. 2 ~ 12자, 바꿔도 돼요';
+  var checks = [a14, aTerms, aPriv];
+
+  /* 약관 보기: 쓰던 내용을 잠깐 담아 두고 갔다 돌아오면 되살림 */
+  function saveDraft() { A.store.set('draft07', { nick: nick.value, a14: a14.checked, aTerms: aTerms.checked, aPriv: aPriv.checked }); }
+  var draft = A.store.get('draft07', null);
+  nick.value = draft ? draft.nick : A.KAKAO_NICK_HINT;
+  if (draft) { a14.checked = !!draft.a14; aTerms.checked = !!draft.aTerms; aPriv.checked = !!draft.aPriv; }
+  $('#viewTerms').href = A.url('08', { tab: 'terms' });
+  $('#viewPriv').href = A.url('08', { tab: 'privacy' });
+  ['viewTerms', 'viewPriv'].forEach(function (id) { $('#' + id).addEventListener('click', saveDraft); });
+
+  function syncAll() {
+    all.checked = checks.every(function (c) { return c.checked; });
+    var ok = all.checked;
+    btn.classList.toggle('is-disabled', !ok); btn.setAttribute('aria-disabled', String(!ok));
+    if (ok) clearAgreeMsg();
+  }
+  all.addEventListener('change', function () { checks.forEach(function (c) { c.checked = all.checked; }); syncAll(); saveDraft(); });
+  checks.forEach(function (c) { c.addEventListener('change', function () { syncAll(); saveDraft(); }); });
+  syncAll();
+
+  /* 닉네임 규칙 (겹침·욕설·브랜드 이름·운영자로 오해될 말) */
+  function norm(s) { return s.replace(/\s+/g, '').toLowerCase(); }
+  var TAKEN = (function () { // 이미 쓰는 닉네임 (샘플 리뷰 기준). 가져온 카카오 닉네임은 본인 것이라 뺌
+    var set = {};
+    A.getMenus().forEach(function (m) { A.reviewsOf(m.id).forEach(function (r) { set[norm(r.nickname)] = 1; }); });
+    delete set[norm(A.KAKAO_NICK_HINT)];
+    return set;
+  })();
+  var BAD = ['시발', '씨발', '병신', '개새', '좆', '지랄', 'fuck'];
+  var BRANDS = ['맥도날드', '버거킹', '롯데리아', '맘스터치', '쉐이크쉑', '노브랜드', 'kfc'];
+  var SURNAME = /^[김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노곽차구민천방공현함변염여추석설길연위표명기반왕금옥육인맹제모탁국어은편용예봉][가-힣]{1,2}$/;
+  function check(v) { // 안 되는 이유를 글로, 괜찮으면 ''
+    var t = v.trim(), n = norm(t);
+    if (!t) return '닉네임을 적어 주세요';
+    if (t.length < 2 || t.length > 12) return '2자 이상 12자 이하로 적어 주세요';
+    if (!/^[가-힣A-Za-z0-9 _.]+$/.test(t)) return '한글·영문·숫자·_ · . 만 쓸 수 있어요. 다른 이름으로 바꿔 주세요';
+    if (BAD.some(function (w) { return n.indexOf(w) >= 0; })) return '쓸 수 없는 말이 들어 있어요. 다른 이름으로 바꿔 주세요';
+    if (BRANDS.some(function (w) { return n.indexOf(w) >= 0; }) || /브랜드[a-e]/.test(n)) return '브랜드 이름은 쓸 수 없어요. 다른 이름으로 바꿔 주세요';
+    if (/공식|인증|운영자|관리자/.test(n)) return '운영자나 서비스로 오해될 수 있는 말이 들어간 이름은 쓸 수 없어요. 다른 이름으로 바꿔 주세요';
+    if (TAKEN[n]) return '이미 쓰는 닉네임이에요. 다른 이름으로 바꿔 주세요';
+    return '';
+  }
+  function looksRealName(v) { return SURNAME.test(v.trim()); }
+
+  function setNickError(msg) {
+    nick.classList.toggle('is-error', !!msg);
+    nick.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    nickMsg.className = 'field-msg' + (msg ? ' error' : '');
+    if (msg) nickMsg.innerHTML = A.icons.alert(16) + '<span></span>';
+    if (msg) nickMsg.lastChild.textContent = msg; else nickMsg.textContent = DEFAULT_HINT;
+  }
+  function setAgreeMsg(msg) { agreeMsg.innerHTML = msg ? A.icons.alert(16) + '<span></span>' : ''; if (msg) agreeMsg.lastChild.textContent = msg; }
+  function clearAgreeMsg() { setAgreeMsg(''); }
+  nick.addEventListener('input', function () { if (nick.classList.contains('is-error')) setNickError(''); saveDraft(); });
+
+  var submitting = false;
+  function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+  $('#joinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    var nickErr = check(nick.value), firstBad = null, agreeErr = '';
+    setNickError(nickErr);
+    if (nickErr) { firstBad = nick; shake(nick); }
+    var order = [[a14, '만 14세 이상만 가입할 수 있어요'], [aTerms, '이용약관에 동의해 주세요'], [aPriv, '개인정보 수집·이용에 동의해 주세요']];
+    for (var i = 0; i < order.length; i++) { if (!order[i][0].checked) { agreeErr = order[i][1]; if (!firstBad) firstBad = order[i][0]; break; } }
+    setAgreeMsg(agreeErr);
+    if (firstBad) { firstBad.focus(); return; }
+
+    var name = nick.value.trim();
+    var go = function () {
+      submitting = true; btn.classList.add('is-busy'); btn.textContent = '가입하는 중';
+      setTimeout(function () {
+        var pre = snapshot(), moved = A.login(name);
+        A.setJoined(name);
+        A.store.del('draft07');
+        afterLogin(pre, moved);
+      }, 500);
+    };
+    if (looksRealName(name)) {
+      A.confirm({ title: '실명 같아요, 바꿀까요?', body: '리뷰 카드에 이 닉네임이 그대로 찍혀요. 실명이면 바꾸는 편이 안전해요', cancel: '바꿀게요', ok: '그대로 쓸게요' }).then(function (yes) {
+        if (yes) go(); else { nick.focus(); nick.select(); }
+      });
+    } else go();
+  });
+})();
+</script>
+</body>
+</html>

@@ -7,21 +7,21 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
-    --green-900: #0f3d1e;
-    --green-700: #1c6b33;
-    --green-500: #2f9a46;
-    --lime: #d6f04a;
-    --cream: #fbf6ea;
-    --ink: #1b1b17;
-    --muted: #6b6a62;
-    --line: #e7e0cf;
-    --again: #16a34a;   /* 또 먹을래요: 선명한 초록 */
+    --blue-900: #0b2545;
+    --blue-700: #13407a;
+    --blue-500: #2b6cb0;
+    --sky: #7cc4ff;
+    --cream: #f3f7fc;
+    --ink: #141a24;
+    --muted: #5f6b7a;
+    --line: #dbe4f0;
+    --again: #2563eb;   /* 또 먹을래요: 선명한 파랑 */
     --once: #f2611d;    /* 한 번이면 돼: 선명한 주황빨강 */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
-    background: #e9e4d6;
+    background: #e4ebf5;
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
   }
@@ -37,7 +37,7 @@
   .topbar {
     display: flex; justify-content: space-between; align-items: center;
     padding: 14px 18px;
-    background: var(--green-900); color: #fff;
+    background: var(--blue-900); color: #fff;
     font-size: 13px;
   }
   .topbar b { font-weight: 800; letter-spacing: -.2px; }
@@ -47,34 +47,34 @@
   }
 
   /* 제품 사진 */
-  .hero { position: relative; background: var(--green-700); }
+  .hero { position: relative; background: var(--blue-700); }
   .hero img { display: block; width: 100%; height: auto; }
   .hero .badge {
     position: absolute; right: 14px; bottom: -26px;
     width: 84px; height: 84px; border-radius: 50%;
-    background: var(--green-900); color: #fff;
-    border: 4px solid var(--lime);
+    background: var(--blue-900); color: #fff;
+    border: 4px solid var(--sky);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-weight: 800; line-height: 1.1; text-align: center;
   }
-  .hero .badge small { font-size: 10px; font-weight: 600; color: var(--lime); }
+  .hero .badge small { font-size: 10px; font-weight: 600; color: var(--sky); }
   .hero .badge span { font-size: 17px; }
 
   .title { padding: 22px 18px 6px; }
   .title .brand { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .title h1 { font-size: 30px; font-weight: 900; letter-spacing: -1px; color: var(--green-900); margin-top: 2px; }
+  .title h1 { font-size: 30px; font-weight: 900; letter-spacing: -1px; color: var(--blue-900); margin-top: 2px; }
   .title p { font-size: 14px; color: var(--muted); margin-top: 6px; }
   .chips { display: flex; gap: 6px; padding: 10px 18px 0; flex-wrap: wrap; }
   .chip { font-size: 12px; background: #fff; border: 1px solid var(--line); padding: 5px 10px; border-radius: 99px; }
 
-  section { padding: 22px 18px; border-top: 8px solid #f1ead8; }
+  section { padding: 22px 18px; border-top: 8px solid #e8eef7; }
   section:first-of-type { border-top: none; }
   h2 { font-size: 17px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 4px; }
   .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
   .stat-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .stat-time { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; }
   .stat-note { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
-  .stat-note b { color: var(--green-900); }
+  .stat-note b { color: var(--blue-900); }
   .sim-next { margin-top: 8px; font-size: 11px; color: var(--muted); background: none; border: 1px dashed var(--line);
     border-radius: 8px; padding: 5px 9px; cursor: pointer; font-family: inherit; }
 
@@ -107,7 +107,7 @@
   .reasons li em { font-style: normal; color: var(--muted); font-size: 12px; }
 
   /* 내 리뷰 작성 */
-  .write { background: #fff; border: 2px solid var(--green-900); border-radius: 16px; padding: 16px; }
+  .write { background: #fff; border: 2px solid var(--blue-900); border-radius: 16px; padding: 16px; }
   .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .choice button {
     font: inherit; font-size: 15px; font-weight: 800;
@@ -115,7 +115,7 @@
     background: #fff; border: 2px solid var(--line); color: var(--ink);
   }
   .choice button .emo { display: block; font-size: 22px; margin-bottom: 2px; }
-  .choice button.on-a { border-color: var(--again); background: #e3f6e9; color: var(--again); }
+  .choice button.on-a { border-color: var(--again); background: #e0ebff; color: var(--again); }
   .choice button.on-o { border-color: var(--once); background: #feebe1; color: var(--once); }
   .label { font-size: 13px; font-weight: 700; margin: 16px 0 8px; }
   .reason-pick { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -123,20 +123,20 @@
     font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 99px; cursor: pointer;
     border: 1px solid var(--line); background: var(--cream);
   }
-  .reason-pick button.sel { background: var(--green-900); color: #fff; border-color: var(--green-900); }
+  .reason-pick button.sel { background: var(--blue-900); color: #fff; border-color: var(--blue-900); }
   .detail-title { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
   .cat-list { list-style: none; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .cat-list li { padding: 12px; border-top: 1px solid var(--line); background: var(--cream); }
   .cat-list li:first-child { border-top: none; }
-  .cat-list li.on { background: #eef5e4; }
+  .cat-list li.on { background: #e6f0fd; }
   .cat-name { font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
   .cat-name .ic { font-size: 18px; }
   .reason-pick button { background: #fff; }
   .reason-pick button.dim { opacity: .4; }
   .detail-title { display: flex; justify-content: space-between; align-items: center; }
   .picked.warn { color: #c0392b; }
-  .submit:disabled { background: #e3dfd2; color: #9a978c; cursor: not-allowed; }
-  .picked { font-size: 12px; color: var(--green-700); font-weight: 700; margin-top: 8px; min-height: 16px; }
+  .submit:disabled { background: #dde4ee; color: #8a95a5; cursor: not-allowed; }
+  .picked { font-size: 12px; color: var(--blue-700); font-weight: 700; margin-top: 8px; min-height: 16px; }
   .nick-input {
     width: 100%; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 10px;
     padding: 10px 12px; background: var(--cream);
@@ -150,7 +150,7 @@
   .submit {
     width: 100%; margin-top: 12px; font: inherit; font-size: 16px; font-weight: 800;
     padding: 15px; border: none; border-radius: 12px; cursor: pointer;
-    background: var(--lime); color: var(--green-900);
+    background: var(--sky); color: var(--blue-900);
   }
   .submit small { display: block; font-size: 12px; font-weight: 600; opacity: .75; margin-top: 2px; }
   .notice { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
@@ -165,15 +165,15 @@
   .review { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
   .review .head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .review .avatar {
-    width: 32px; height: 32px; border-radius: 50%; background: var(--green-700); color: #fff;
+    width: 32px; height: 32px; border-radius: 50%; background: var(--blue-700); color: #fff;
     display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
   }
   .review .who { font-size: 13px; font-weight: 700; }
   .review .who small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
   .review .vote { margin-left: auto; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 99px; }
-  .vote.a { color: var(--again); background: #e3f6e9; }
+  .vote.a { color: var(--again); background: #e0ebff; }
   .vote.o { color: var(--once); background: #feebe1; }
-  .review .reason { font-size: 12px; color: var(--green-700); font-weight: 700; margin-bottom: 4px; }
+  .review .reason { font-size: 12px; color: var(--blue-700); font-weight: 700; margin-bottom: 4px; }
   .review p { font-size: 14px; line-height: 1.55; }
   .more {
     width: 100%; font: inherit; font-size: 14px; font-weight: 700; padding: 12px;
@@ -183,16 +183,16 @@
   /* 내 카드 */
   .card {
     position: relative; overflow: hidden;
-    background: var(--green-900); color: #fff; border-radius: 20px; padding: 20px 18px 18px;
+    background: var(--blue-900); color: #fff; border-radius: 20px; padding: 20px 18px 18px;
   }
   .card::after {
     content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px;
-    border-radius: 50%; background: radial-gradient(circle, rgba(214,240,74,.35), transparent 70%);
+    border-radius: 50%; background: radial-gradient(circle, rgba(124,196,255,.35), transparent 70%);
   }
   .card .menu { font-size: 12px; color: rgba(255,255,255,.7); font-weight: 600; }
   .card .card-nick { margin-top: 10px; font-size: 16px; font-weight: 800; }
   .card .seq { margin-top: 2px; font-size: 15px; font-weight: 700; }
-  .card .seq b { display: block; font-size: 46px; font-weight: 900; letter-spacing: -2px; line-height: 1.05; color: var(--lime); }
+  .card .seq b { display: block; font-size: 46px; font-weight: 900; letter-spacing: -2px; line-height: 1.05; color: var(--sky); }
   .card .verdict-pill {
     display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 800;
     padding: 6px 12px; border-radius: 99px; background: #fff;
@@ -204,14 +204,14 @@
     font-size: 12px; padding: 5px 10px; border-radius: 99px;
     background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
   }
-  .card .memo-q { margin-top: 14px; font-size: 15px; line-height: 1.55; padding-left: 10px; border-left: 3px solid var(--lime); }
+  .card .memo-q { margin-top: 14px; font-size: 15px; line-height: 1.55; padding-left: 10px; border-left: 3px solid var(--sky); }
   .card .date { margin-top: 14px; font-size: 11px; color: rgba(255,255,255,.6); }
   .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .card-actions button {
     font: inherit; font-size: 15px; font-weight: 800; padding: 14px; border-radius: 12px; cursor: pointer;
   }
-  .btn-edit { background: #fff; color: var(--green-900); border: 2px solid var(--green-900); }
-  .btn-share { background: var(--lime); color: var(--green-900); border: 2px solid var(--lime); }
+  .btn-edit { background: #fff; color: var(--blue-900); border: 2px solid var(--blue-900); }
+  .btn-share { background: var(--sky); color: var(--blue-900); border: 2px solid var(--sky); }
   .card-reset {
     display: block; margin: 12px auto 0; font: inherit; font-size: 11px; color: var(--muted);
     background: none; border: none; text-decoration: underline; cursor: pointer;
@@ -221,8 +221,8 @@
     padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer;
   }
   .cancel-edit[hidden] { display: none; }
-  .review.mine { border: 2px solid var(--green-900); }
-  .review .me { font-size: 10px; font-weight: 800; color: #fff; background: var(--green-900); padding: 2px 6px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; }
+  .review.mine { border: 2px solid var(--blue-900); }
+  .review .me { font-size: 10px; font-weight: 800; color: #fff; background: var(--blue-900); padding: 2px 6px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; }
   .review.hidden-r { display: none; }               /* 관리자가 숨긴 리뷰는 손님에게 안 보임 */
   .reasons li.empty, .empty-board { color: var(--muted); font-weight: 500; }
   .empty-board { font-size: 13px; text-align: center; padding: 24px 0; }
@@ -244,7 +244,7 @@
 
   footer { padding: 24px 18px 40px; font-size: 11px; color: var(--muted); line-height: 1.6; text-align: center; }
   footer details { margin-top: 10px; text-align: left; }
-  footer summary { text-align: center; font-weight: 700; color: var(--green-900); cursor: pointer; list-style: none; }
+  footer summary { text-align: center; font-weight: 700; color: var(--blue-900); cursor: pointer; list-style: none; }
   footer summary::-webkit-details-marker { display: none; }
   footer details[open] summary { margin-bottom: 10px; }
   footer .terms { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
@@ -259,7 +259,7 @@
 
   <div class="topbar">
     <b>신메뉴 얼리 리뷰 카드</b>
-    <span class="tag">출시 첫날부터 · D+0</span>
+    <span class="tag" id="dday">출시 첫날부터 · D+0</span>
   </div>
 
   <!-- 1. 큰 제품 사진 -->
@@ -390,22 +390,24 @@
     { key: '맛', ic: '😋' }, { key: '든든함', ic: '💪' },
     { key: '가격', ic: '💰' }, { key: '기타', ic: '💬' }
   ];
+  // 판정(또 먹을래요 / 한 번이면 돼)과 상관없이 늘 같은 이유 항목을 보여 줌
   const DETAILS = {
-    a: {
-      '맛': ['소스가 맛있어요', '패티가 맛있어요', '재료 조합이 좋아요', '처음 먹어 보는 맛이에요'],
-      '든든함': ['너무 많아요', '든든해요', '딱 알맞아요', '조금 부족해요'],
-      '가격': ['비싸요', '값을 할 만해요', '이 정도면 저렴해요'],
-      '기타': ['한정이라 또 갈래요', '남에게 추천하고 싶어요', '사진보다 실물이 나아요']
-    },
-    o: {
-      '맛': ['너무 느끼해요', '너무 짜요', '기존 메뉴랑 비슷해요', '재료 조합이 어색해요'],
-      '든든함': ['너무 많아요', '든든해요', '딱 알맞아요', '조금 부족해요'],
-      '가격': ['비싸요', '값을 할 만해요', '이 정도면 저렴해요'],
-      '기타': ['한 번 먹어 본 걸로 충분해요', '먹기 불편해요', '사진이랑 달라요']
-    }
+    '맛': ['소스가 맛있어요', '재료 조합이 좋아요', '처음 먹어 보는 맛이에요',
+          '너무 느끼해요', '너무 짜요', '기존 메뉴랑 비슷해요', '재료 조합이 어색해요'],
+    '든든함': ['너무 많아요', '든든해요', '딱 알맞아요', '조금 부족해요'],
+    '가격': ['비싸요', '값을 할 만해요', '이 정도면 저렴해요'],
+    '기타': ['한정이라 또 갈래요', '남에게 추천하고 싶어요',
+           '한 번 먹어 본 걸로 충분해요', '먹기 불편해요']
   };
-  const PER_CAT = 2;                           // 카테고리마다 최대 2개
-  const TOTAL_MAX = CATS.length * PER_CAT;     // 전체 1 ~ 8개 (0개면 순번 버튼 꺼짐)
+  // 출시 첫날(2026-12-07)을 D+0으로 두고 오늘까지 지난 날 수를 셈 (이 기기의 날짜 기준)
+  const LAUNCH = new Date(2026, 11, 7);
+  (function showDday() {
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const d = Math.round((today - LAUNCH) / 86400000);
+    document.getElementById('dday').textContent = d >= 0 ? `출시 첫날부터 · D+${d}` : `출시까지 · D-${-d}`;
+  })();
+  const PER_CAT = 3;                           // 카테고리마다 최대 3개
+  const TOTAL_MAX = CATS.length * PER_CAT;     // 전체 1 ~ 12개 (0개면 순번 버튼 꺼짐)
   let verdict = 'a';
   let picks = { '맛': ['소스가 맛있어요'], '든든함': [], '가격': [], '기타': [] };
   let warn = '';
@@ -424,7 +426,7 @@
       return `
       <li class="${mine.length ? 'on' : ''}">
         <div class="cat-name"><span class="ic">${c.ic}</span>${c.key}</div>
-        <div class="reason-pick">${DETAILS[verdict][c.key].map(d => {
+        <div class="reason-pick">${DETAILS[c.key].map(d => {
           const sel = mine.includes(d);
           return `<button type="button" data-c="${c.key}" class="${sel ? 'sel' : full ? 'dim' : ''}">${d}</button>`;
         }).join('')}</div>
@@ -440,10 +442,7 @@
   document.getElementById('choice').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     verdict = b.dataset.v; warn = '';
-    // 바뀐 판정에도 있는 항목(든든함·가격)은 그대로 두고, 없는 항목은 지움
-    for (const k of Object.keys(picks)) {
-      picks[k] = picks[k].filter(d => DETAILS[verdict][k].includes(d));
-    }
+    // 이유 항목은 판정과 상관없이 같으므로 고른 이유를 그대로 둠
     render();
   });
   document.getElementById('catList').addEventListener('click', e => {
@@ -704,7 +703,7 @@
 
   /* ───────── 내 카드를 사진(PNG)으로 그리기: 인스타그램 세로 비율 1080 × 1350 ───────── */
   const FONT = '"Pretendard", "Apple SD Gothic Neo", sans-serif';
-  const C = { bg: '#0f3d1e', lime: '#d6f04a', white: '#ffffff', soft: 'rgba(255,255,255,.72)', again: '#16a34a', once: '#f2611d' };
+  const C = { bg: '#0b2545', lime: '#7cc4ff', white: '#ffffff', soft: 'rgba(255,255,255,.72)', again: '#2563eb', once: '#f2611d' };
   const W = 1080, PAD = 80, IN = W - PAD * 2;
 
   function rr(ctx, x, y, w, h, r) {
@@ -791,7 +790,7 @@
     // 배경
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, c.height);
     const g = ctx.createRadialGradient(W - 60, 80, 0, W - 60, 80, 640);
-    g.addColorStop(0, 'rgba(214,240,74,.32)'); g.addColorStop(1, 'rgba(214,240,74,0)');
+    g.addColorStop(0, 'rgba(124,196,255,.32)'); g.addColorStop(1, 'rgba(124,196,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, c.height);
 
     // 머리글

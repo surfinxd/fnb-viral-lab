@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신메뉴 얼리 리뷰 소개</title>
+<meta name="claude:search" content="버거 신메뉴를 먼저 먹은 사람들의 '또 먹을래 / 한 번이면 됨' 판정을 메뉴마다 모아 보여 주는 웹 서비스의 소개 페이지. 어두운 바탕에 버거 사진, 판정 비율 카드, 옆으로 넘기는 신메뉴 카드, 이용 순서와 자주 묻는 질문이 이어지는 랜딩 페이지.">
+<style>
+/* VOICE occasion: 출시 첫날 줄 서는 사람에게 건네는 밤의 포스터
+   IDEA 출시일 밤의 버거 가게 쇼윈도. 조명 아래 신메뉴, 그 앞에 붙은 "먼저 먹은 사람들" 판정표
+   PICTURE 첫 화면 가득한 버거 사진 위에 실제 화면과 같은 판정 비율 카드와 리뷰 카드
+   COLOUR 거의 검정 바탕, 아래쪽 붉은 빛, 흰 글자, 파랑(또 먹을래) 주황(한 번이면 됨) 노랑(순번)
+   TYPE 프로토타입과 같은 시스템 고딕(Pretendard 우선), 굵기 대비로 크기 4단
+   LAYOUT 노트북: 사진 꽉 채우고 왼쪽 아래 제목, 오른쪽 카드 / 휴대폰: 제목, 사진 속 카드, 버튼 순 */
+:root{color-scheme:dark;--bg:#0a0a0e;--ink:#fff;--sub:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5);--card:#16161d;--line:rgba(255,255,255,.12);--blue:#2563EB;--blue2:#60A5FA;--orange:#EA580C;--orange2:#FB923C;--gold:#FFB020;--r:16px;
+  --font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse 90% 40% at 50% 104%,rgba(150,28,40,.45),transparent 70%),var(--bg);color:var(--ink);font:500 16px/1.6 var(--font);overflow-x:clip;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;background:#fff;color:#111;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#e8e8e8}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+.btn:focus-visible,.arrow:focus-visible,nav a:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+/* 위쪽 바 */
+header{position:sticky;top:0;z-index:30;background:rgba(10,10,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+.logo i{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.85)}
+nav{display:flex;align-items:center;gap:4px}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.85);font-weight:700;font-size:15px;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+nav .go{background:#fff;color:#111}
+nav .go:hover{background:#e8e8e8;color:#111}
+/* 첫 화면 */
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-items:end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.92) 0%,rgba(10,10,14,.55) 45%,rgba(10,10,14,0) 75%),linear-gradient(0deg,var(--bg) 0%,rgba(10,10,14,0) 30%)}
+.hero .in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:end;padding-block:72px 64px}
+.hero h1{font-size:clamp(38px,5.6vw,72px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+.hero p.lead{margin-top:20px;font-size:clamp(17px,1.6vw,20px);color:var(--sub);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.small{margin-top:14px;font-size:13px;color:var(--dim)}
+/* 판정 카드 (프로토타입 "먼저 먹은 사람들"과 같은 모양) */
+.board{justify-self:end;width:min(100%,380px);display:grid;gap:12px}
+.panel{background:rgba(22,22,29,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel .k{font-size:13px;color:var(--dim);font-weight:700}
+.panel h3{font-size:18px;margin:4px 0 14px}
+.split{display:flex;height:14px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}
+.split b{background:var(--blue)}.split s{background:var(--orange)}
+.legend{display:flex;justify-content:space-between;margin-top:10px;font-weight:800;font-size:15px}
+.legend span:first-child{color:var(--blue2)}.legend span:last-child{color:var(--orange2)}
+.legend em{font-style:normal;font-size:24px;margin-left:6px;color:#fff}
+.panel .n{margin-top:6px;font-size:13px;color:var(--dim)}
+.ticket{display:flex;align-items:center;gap:16px;background:#fff;color:#111;border-radius:var(--r);padding:16px 20px}
+.ticket .no{font-size:40px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.ticket .no small{font-size:16px;font-weight:800}
+.ticket p{font-size:14px;line-height:1.4;color:#4B5563}
+.ticket strong{display:block;color:#111;font-size:16px}
+/* 신메뉴 카드 줄 */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2,.how h2,.rank h2,.faq h2,.end h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.sec-h p{color:var(--sub);margin-top:10px;max-width:34em}
+.arrows{display:flex;gap:8px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:20px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.arrow:hover:not([disabled]){background:rgba(255,255,255,.2)}
+.arrow[disabled]{opacity:.35;cursor:default}
+.track{--cw:clamp(230px,26vw,320px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px calc(50% - var(--cw) / 2) 32px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.mc{flex:none;width:var(--cw);aspect-ratio:2/3;position:relative;border-radius:14px;overflow:hidden;scroll-snap-align:center;transition:transform 250ms,filter 250ms;transform:scale(var(--s,.9));filter:brightness(var(--b,.7));background:#1b1b22}
+.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mc::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.9) 40%,rgba(0,0,0,.55) 60%,rgba(0,0,0,0) 80%)}
+.mc .ref{position:absolute;top:10px;left:10px;font-size:12px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.66)}
+.mc .st{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:#fff;color:#111}
+.mc .body{position:absolute;left:16px;right:16px;bottom:16px}
+.mc .br{font-size:13px;color:var(--sub)}
+.mc h3{font-size:20px;line-height:1.3;margin:2px 0 12px}
+.mc .split{height:8px}
+.mc .lg{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:700}
+.mc .lg span:first-child{color:var(--blue2)}.mc .lg span:last-child{color:var(--orange2)}
+.mc .none{font-size:14px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.mc{transition:none}html{scroll-behavior:auto}}
+/* 이용 순서 */
+.how .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.how figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;position:relative}
+.how figure img{width:100%;height:100%;object-fit:cover}
+.credit{position:absolute;left:10px;bottom:10px;font-size:12px;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.66);color:#fff}
+ol.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+ol.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+ol.steps .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:rgba(255,255,255,.1)}
+ol.steps li:nth-child(2) .dot{background:var(--blue)}
+ol.steps li:nth-child(3) .dot{background:var(--gold);color:#111}
+ol.steps h3{font-size:18px}
+ol.steps p{color:var(--sub);font-size:15px;margin-top:2px}
+.choice{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.choice span{padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;border:1px solid var(--line)}
+.choice span:first-child{background:var(--blue);border-color:var(--blue)}
+/* 순번 */
+.rank{position:relative;overflow:hidden;min-height:560px;display:grid;align-items:center}
+.rank>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%}
+.rank::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.85) 0%,rgba(10,10,14,.35) 55%,rgba(10,10,14,0) 80%)}
+.rank .in{position:relative;z-index:1;width:100%}
+.rank .txt{max-width:540px}
+.rank p{color:var(--sub);margin-top:16px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{padding:16px;border-radius:12px;background:rgba(22,22,29,.8);border:1px solid var(--line)}
+.facts b{display:block;font-size:16px}
+.facts span{font-size:14px;color:var(--sub)}
+.rank .credit{left:auto;right:12px}
+/* 자주 묻는 질문 */
+.faq .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px)}
+.faq p.s{color:var(--sub);margin-top:12px}
+dl{margin:0;display:grid;gap:0}
+dt{font-weight:800;font-size:17px;padding-top:20px}
+dd{margin:6px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);color:var(--sub)}
+/* 마지막 */
+.end .in{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(28px,4vw,48px);border-radius:24px;background:linear-gradient(120deg,#1d4ed8,#2563EB 55%,#3b82f6)}
+.end p{color:#dbe6ff;margin-top:10px}
+.end .btn{height:56px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer b{color:var(--sub)}
+footer ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+footer a{color:var(--sub)}
+/* 좁은 화면 */
+@media (max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.board{justify-self:start}.how .in,.faq .in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){nav a:not(.go){display:none}}
+@media (max-width:720px){.hero>img{object-position:70% 30%}.hero>img{height:340px;bottom:auto}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) calc(100% - 340px),rgba(10,10,14,.1) calc(100% - 140px),rgba(10,10,14,0) 100%)}.hero .in{padding-block:250px 40px}.facts{grid-template-columns:minmax(0,1fr)}.end .in{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:minmax(0,1fr)}.rank::after{background:linear-gradient(0deg,rgba(10,10,14,.92) 30%,rgba(10,10,14,.4) 100%)}.rank{align-items:end}}
+@media (max-width:420px){.cta .btn{width:100%}.ticket .no{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">신메뉴 얼리 리뷰 <i>임시 이름</i></a>
+    <nav aria-label="페이지 안 이동">
+      <a href="#menus">신메뉴</a>
+      <a href="#how">이용 순서</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a class="go" href="https://claude.ai/artifact/5bBDfR7GScHvz91gmKeZUR" target="_blank" rel="noopener">시험판 써 보기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="images/hero.jpg" alt="어두운 배경, 나무 받침 위에 치킨 버거와 감자튀김 바구니" fetchpriority="high">
+    <div class="in band">
+      <div>
+        <h1>새 버거, 먹어 본 사람이 먼저 말해요</h1>
+        <p class="lead">출시 첫날 먹고 온 사람들이 "또 먹을래" 아니면 "한 번이면 됨" 하나만 눌러요. 메뉴마다 그 비율이 한눈에 보이고, 누른 사람은 몇 번째로 평가했는지 순번을 받아요.</p>
+        <div class="cta">
+          <a class="btn" href="https://claude.ai/artifact/5bBDfR7GScHvz91gmKeZUR" target="_blank" rel="noopener">시험판 써 보기</a>
+          <a class="btn ghost" href="#how">어떻게 쓰나요</a>
+        </div>
+        <p class="small">12월 20일 전후 작은 판으로 먼저 열어요. 가입 없이 둘러볼 수 있어요.</p>
+      </div>
+      <div class="board" aria-label="화면 예시">
+        <div class="panel">
+          <p class="k">먼저 먹은 사람들 · 예시</p>
+          <h3>예시 해장 버거</h3>
+          <div class="split" role="img" aria-label="또 먹을래 72퍼센트, 한 번이면 됨 28퍼센트"><b style="width:72%"></b><s style="width:28%"></s></div>
+          <div class="legend"><span>또 먹을래<em>72%</em></span><span>한 번이면 됨<em>28%</em></span></div>
+          <p class="n">46명이 남겼어요</p>
+        </div>
+        <div class="ticket">
+          <div class="no">7<small>번째</small></div>
+          <p><strong>이 메뉴 7번째 평가자</strong>리뷰 카드로 받아 인스타그램에 공유해요</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="menus" aria-labelledby="menus-h">
+    <div class="in">
+      <div class="sec-h">
+        <div>
+          <h2 id="menus-h">이번 주 신메뉴, 먼저 먹은 사람들의 판정</h2>
+          <p>카드를 옆으로 넘겨 보세요. 아직 아무도 안 먹었으면 첫 번째 평가자가 될 수 있어요.</p>
+        </div>
+        <div class="arrows"><button class="arrow" id="prev" aria-label="이전 메뉴">‹</button><button class="arrow" id="next" aria-label="다음 메뉴">›</button></div>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="신메뉴 카드 목록"></div>
+      <p class="small">메뉴 이름, 브랜드, 숫자는 모두 예시예요. 사진은 참고 이미지예요.</p>
+    </div>
+  </section>
+
+  <section class="band how" id="how" aria-labelledby="how-h">
+    <div class="in">
+      <figure>
+        <img src="images/table.jpg" alt="둥근 식탁에 둘러앉은 사람들의 손과 버거, 감자튀김 접시를 위에서 본 모습" loading="lazy">
+        <figcaption class="credit">사진: Dan Gold / Unsplash</figcaption>
+      </figure>
+      <div>
+        <h2 id="how-h">먹고 와서 10초면 끝나요</h2>
+        <ol class="steps">
+          <li><span class="dot">1</span><div><h3>먹은 메뉴를 골라요</h3><p>브랜드별로 흩어진 후기가 아니라, 메뉴 하나마다 판이 따로 있어요.</p></div></li>
+          <li><span class="dot">2</span><div><h3>판정 하나를 눌러요</h3><p>긴 글은 필요 없어요. 맛 점수나 이유 고르기도 없어요.</p><div class="choice" aria-hidden="true"><span>또 먹을래</span><span>한 번이면 됨</span></div></div></li>
+          <li><span class="dot">3</span><div><h3>순번이 찍힌 리뷰 카드를 받아요</h3><p>"이 메뉴 7번째 평가자" 카드를 저장해 친구나 인스타그램에 공유해요.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band rank" aria-labelledby="rank-h">
+    <img src="images/knife.jpg" alt="어두운 배경, 돌판 위에 칼이 꽂힌 수제 버거 하나">
+    <div class="in">
+      <div class="txt">
+        <h2 id="rank-h">먼저 먹은 만큼, 앞 번호가 남아요</h2>
+        <p>순번은 선착순 경품이 아니에요. 그 메뉴를 몇 번째로 평가했는지 기록만 남겨요. 출시 첫날 달려간 수고가 숫자로 보여요.</p>
+        <div class="facts">
+          <div><b>방향과 상관없이</b><span>"한 번이면 됨"을 눌러도 순번은 똑같이 받아요</span></div>
+          <div><b>판정을 골라야</b><span>판정 없이 둘러보기만 하면 순번이 생기지 않아요</span></div>
+          <div><b>한 번 받으면 그대로</b><span>나중에 판정을 바꿔도 순번은 유지돼요</span></div>
+        </div>
+      </div>
+    </div>
+    <span class="credit">사진: Lidye / Unsplash</span>
+  </section>
+
+  <section class="band faq" id="faq" aria-labelledby="faq-h">
+    <div class="in">
+      <div>
+        <h2 id="faq-h">자주 묻는 질문</h2>
+        <p class="s">처음 여는 작은 판이라 기능을 꼭 필요한 것만 넣었어요.</p>
+      </div>
+      <dl>
+        <dt>가입해야 하나요?</dt>
+        <dd>둘러보기와 맛보기 판정은 가입 없이 돼요. 순번을 내 기록으로 남기려면 카카오로 가입해요. 맛보기로 누른 판정은 가입할 때 이어서 저장돼요.</dd>
+        <dt>왜 별점이 아니라 두 가지뿐인가요?</dt>
+        <dd>먹기 전에 알고 싶은 건 "다시 먹을 만한가" 하나라서요. 둘 중 하나라 남기기도 쉽고, 비율도 바로 읽혀요.</dd>
+        <dt>이유는 어디에 쓰나요?</dt>
+        <dd>이유는 나중에 댓글로 남길 수 있게 할 예정이에요. 첫 판에는 판정과 순번만 있어요.</dd>
+        <dt>브랜드에서 운영하나요?</dt>
+        <dd>아니요. 버거를 좋아하는 사람들이 직접 남기는 곳이고, 어느 브랜드와도 관계없어요.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band end" aria-labelledby="end-h">
+    <div class="in">
+      <div>
+        <h2 id="end-h">다음 신메뉴, 첫 번째 평가자가 되어 보세요</h2>
+        <p>지금은 시험판이에요. 눌러 본 내용은 내 브라우저에만 남아요.</p>
+      </div>
+      <a class="btn" href="https://claude.ai/artifact/5bBDfR7GScHvz91gmKeZUR" target="_blank" rel="noopener">시험판 써 보기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <div>
+      <b>신메뉴 얼리 리뷰 (임시 이름)</b>
+      <p style="margin-top:8px">버거 신메뉴마다 먼저 먹은 사람들의 판정을 모아 보여 주는 서비스의 소개 페이지 시안이에요. 메뉴·숫자는 예시예요. 의견은 시험판 안내를 보내 드린 분께 전해 주세요.</p>
+    </div>
+    <div>
+      <b>사진 출처 (모두 Unsplash)</b>
+      <ul>
+        <li>첫 화면: <a href="https://unsplash.com/photos/uVPV_nV17Tw" target="_blank" rel="noopener">sk</a> · 식탁: <a href="https://unsplash.com/photos/E6HjQaB7UEA" target="_blank" rel="noopener">Dan Gold</a> · 순번: <a href="https://unsplash.com/photos/1Shk_PkNkNw" target="_blank" rel="noopener">Lidye</a></li>
+        <li>메뉴 카드: amirali mirhashemian, Adam Bartoszewicz, Giuliana Catachura, Máté Dudás, Lukas Bee., Stanley Kustamin</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const MENUS = [
+    {n:'예시 해장 버거',b:'브랜드A',st:'판매 중',p:1,a:33,o:13,c:'amirali mirhashemian'},
+    {n:'예시 더블 치즈 버거',b:'브랜드B',st:'일부 한정',p:2,a:2,o:1,c:'Adam Bartoszewicz'},
+    {n:'예시 매운 새우 버거',b:'브랜드C',st:'판매 중',p:3,a:0,o:0,c:'Giuliana Catachura'},
+    {n:'예시 트러플 버거',b:'브랜드D',st:'출시 예정',p:4,a:0,o:0,c:'Máté Dudás'},
+    {n:'예시 숯불 불고기 버거',b:'브랜드A',st:'판매 끝',p:5,a:78,o:42,c:'Lukas Bee.'},
+    {n:'예시 치킨 와플 버거',b:'브랜드E',st:'판매 중',p:6,a:4,o:1,c:'Stanley Kustamin'}
+  ];
+  const track = document.getElementById('track');
+  const card = m => {
+    const t = m.a + m.o, ap = t ? Math.round(m.a / t * 100) : 0;
+    const body = t
+      ? `<div class="split" role="img" aria-label="또 먹을래 ${ap}퍼센트"><b style="width:${ap}%"></b><s style="width:${100 - ap}%"></s></div><div class="lg"><span>또 먹을래 ${ap}%</span><span>${t}명</span></div>`
+      : `<p class="none">${m.st === '출시 예정' ? '출시되면 판이 열려요' : '아직 아무도 안 남겼어요. 첫 번째가 되어 보세요'}</p>`;
+    return `<article class="mc"><img src="images/burger-0${m.p}.jpg" alt="${m.n} 참고 사진" loading="lazy"><span class="ref">참고 이미지 · ${m.c}</span><span class="st">${m.st}</span><div class="body"><p class="br">${m.b}</p><h3>${m.n}</h3>${body}</div></article>`;
+  };
+  track.innerHTML = MENUS.map(card).join('');
+  const cards = [...track.children];
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  let idx = 0;
+  const paint = () => {
+    const r = track.getBoundingClientRect(), mid = r.left + r.width / 2;
+    let best = 0, bd = 1e9;
+    cards.forEach((c, i) => {
+      const cr = c.getBoundingClientRect(), d = Math.abs(cr.left + cr.width / 2 - mid);
+      const k = Math.min(1, d / (cr.width * 1.1));
+      c.style.setProperty('--s', (1.04 - .14 * k).toFixed(3));
+      c.style.setProperty('--b', (1 - .34 * k).toFixed(3));
+      if (d < bd) { bd = d; best = i; }
+    });
+    idx = best;
+    prev.disabled = idx === 0;
+    next.disabled = idx === cards.length - 1;
+  };
+  const goTo = i => {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    const c = cards[i];
+    track.scrollTo({left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  };
+  prev.addEventListener('click', () => goTo(idx - 1));
+  next.addEventListener('click', () => goTo(idx + 1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1); } });
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, {passive: true});
+  const ro = new ResizeObserver(paint);
+  ro.observe(track);
+  requestAnimationFrame(() => { track.scrollLeft = cards[1].offsetLeft - (track.clientWidth - cards[1].offsetWidth) / 2; paint(); });
+}
+</script>
+</body>
+</html>

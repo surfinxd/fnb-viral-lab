@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신메뉴 얼리 리뷰 - 리뷰 쓰기</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
+<style>
+  .write{padding:var(--s) var(--m) var(--l)}
+  #bar .bottombar{margin-top:0;padding:0 var(--m)}
+  .write .menu-name{color:var(--text2);font-size:15px;font-weight:600}
+  .write h1{margin:var(--xs) 0 var(--l)}
+  .need{margin-top:var(--m);font-size:15px;color:var(--text2)}
+  .need.error{color:var(--error-text);font-weight:600}
+  .err-box{display:flex;gap:var(--s);align-items:flex-start;margin-bottom:var(--s);padding:12px var(--m);border-radius:var(--r-btn);background:#FEF2F2;color:var(--error-text);font-size:14px}
+  .bb-msg{text-align:center;font-size:15px;font-weight:600;margin-bottom:var(--s)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-card" id="app">
+  <header id="top"></header>
+  <div class="panel">
+    <main id="main"></main>
+    <div id="bar"></div>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = App.params().id, m = App.menuById(id), main = document.getElementById('main'), bar = document.getElementById('bar');
+  App.renderTopbar(document.getElementById('top'), { title: '', left: 'close', right: 'none', onLeft: function () { App.go('02', { id: id }); } });
+  if (!m) { main.innerHTML = App.stateHTML('찾을 수 없는 메뉴예요', '신메뉴 보러 가기', 'toList'); document.getElementById('toList').addEventListener('click', function () { App.go('01'); }); return; }
+
+  // 열리지 않는 경우: 출시 예정, 이미 리뷰한 메뉴는 02 로 보냄
+  if (m.status === 'soon' || App.myReview(id)) { location.replace(App.url('02', { id: id })); return; }
+  // 맛보기: 이 메뉴에 이미 있으면 05, 다른 메뉴에 이미 썼으면 로그인으로
+  if (!App.isLoggedIn()) {
+    var t = App.store.get('taste', {});
+    if (t[id]) { location.replace(App.url('05', { id: id })); return; }
+    if (Object.keys(t).length) { location.replace(App.url('06', { from: '03', id: id })); return; }
+  }
+  document.title = m.name + ' 리뷰 쓰기 - 신메뉴 얼리 리뷰';
+
+  var member = App.isLoggedIn(), picked = null, busy = false, failNext = App.params().fail === '1';
+  var NEED = '또 먹을래 / 한 번이면 됨 중 하나를 골라야 순번을 받을 수 있어요';
+  main.innerHTML = '<section class="write"><p class="menu-name">' + App.esc(m.name) + '</p><h1 id="q">먹어 보니 어땠어요?</h1>' +
+    App.verdictButtonsHTML(null) + '<p class="need" id="need" role="status">' + NEED + '</p></section>';
+
+  var label = member ? '리뷰 남기고 순번 받기' : '맛보기로 남기기', msg = member ? '지금 남기면 ' + App.fmtRank(m.nextRank) + '번째 평가자예요' : '가입하면 몇 번째인지 볼 수 있어요';
+  bar.innerHTML = '<div class="bottombar"><div id="err"></div><div class="bb-msg">' + msg + '</div><button type="button" class="btn is-disabled" id="submit" aria-disabled="true" aria-describedby="need">' + label + '</button></div>';
+  var btn = document.getElementById('submit'), need = document.getElementById('need'), err = document.getElementById('err');
+
+  App.bindVerdicts(main, function (v) {
+    picked = v; btn.classList.remove('is-disabled'); btn.setAttribute('aria-disabled', 'false');
+    need.textContent = '골랐어요: ' + App.VERDICT_TEXT[v] + '. 아래 버튼을 눌러 주세요';
+    need.classList.remove('error'); err.innerHTML = '';
+  });
+
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    if (!picked) { // 판정 없이 누름: 안내 문구 + 흔들림
+      need.textContent = NEED; need.classList.add('error'); need.classList.remove('shake'); void need.offsetWidth; need.classList.add('shake');
+      var first = main.querySelector('.verdict'); if (first) first.focus();
+      return;
+    }
+    busy = true; btn.classList.add('is-busy'); btn.firstChild.nodeValue = '남기는 중…'; btn.setAttribute('aria-disabled', 'true'); err.innerHTML = '';
+    setTimeout(function () {
+      if (failNext) { // 시험용: ?fail=1 이면 첫 시도 실패, 고른 판정 유지
+        failNext = false; busy = false; btn.classList.remove('is-busy'); btn.firstChild.nodeValue = '다시 남기기'; btn.setAttribute('aria-disabled', 'false');
+        err.innerHTML = '<div class="err-box" role="alert">' + App.icons.alert(20) + '<span>저장하지 못했어요. 고른 판정은 그대로예요</span></div>';
+        return;
+      }
+      var r = App.submitReview(id, picked);
+      if (r.kind === 'member' || r.kind === 'already') App.go('04', { id: id, already: r.kind === 'already' ? 1 : '' });
+      else if (r.kind === 'taste') App.go('05', { id: id });
+      else { busy = false; btn.classList.remove('is-busy'); btn.firstChild.nodeValue = '다시 남기기'; btn.setAttribute('aria-disabled', 'false'); err.innerHTML = '<div class="err-box" role="alert">' + App.icons.alert(20) + '<span>저장하지 못했어요. 고른 판정은 그대로예요</span></div>'; }
+    }, 450);
+  });
+});
+</script>
+</body>
+</html>

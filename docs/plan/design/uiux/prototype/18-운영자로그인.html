@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영자 로그인 - 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  body{background:var(--page)}
+  .login-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:var(--l)}
+  .login-card h1{margin-bottom:var(--s)}
+  .login-card .field+.field{margin-top:var(--m)}
+  .login-card .btn{margin-top:var(--l)}
+  .step[hidden]{display:none}
+  .hint{margin-top:var(--m);padding:var(--m);border-radius:var(--r-input);background:var(--primary-soft);font-size:13px;line-height:1.5;color:var(--text2)}
+  .hint b{color:var(--text)}
+  .toplink{display:inline-block;margin-top:var(--m);font-size:15px;color:var(--text2);min-height:44px;line-height:44px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<main id="main" class="admin-login">
+  <div class="login-card">
+    <h1>운영자 화면</h1>
+    <p class="body2 muted">운영자 팀원만 들어올 수 있어요. 비밀번호와 휴대폰 확인 코드, 두 번 확인해요.</p>
+
+    <form id="step1" class="step" novalidate style="margin-top:24px">
+      <div class="field">
+        <label for="uid">아이디</label>
+        <input class="input" id="uid" name="uid" type="text" autocomplete="username" aria-describedby="msg1">
+      </div>
+      <div class="field">
+        <label for="upw">비밀번호</label>
+        <input class="input" id="upw" name="upw" type="password" autocomplete="current-password" aria-describedby="msg1">
+      </div>
+      <p id="msg1" class="field-msg error" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn" id="next">다음</button>
+    </form>
+
+    <form id="step2" class="step" novalidate hidden style="margin-top:24px">
+      <p class="caption muted" style="margin-bottom:var(--m)">두 번째 확인이에요</p>
+      <div class="field">
+        <label for="code">확인 코드 6자리 <span class="muted3" style="font-weight:400">(휴대폰 확인 앱의 숫자)</span></label>
+        <input class="input" id="code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="msg2">
+      </div>
+      <p id="msg2" class="field-msg error" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn" id="enter">들어가기</button>
+      <button type="button" class="toplink btn-text" id="again" style="width:auto;padding:0">아이디부터 다시 넣기</button>
+    </form>
+
+    <p class="hint"><b>시험용 값이에요</b> (프로토타입, 진짜 계정이 아님)<br>아이디 admin · 비밀번호 admin1234 · 확인 코드 123456</p>
+  </div>
+</main>
+<script>
+(function () {
+  var TEST_CODE = '123456'; // 프로토타입 시험용 확인 코드
+  var $ = function (s) { return document.querySelector(s); };
+  if (App.isAdmin()) { App.go('19'); return; }
+  var pending = false;
+
+  function fail(input, msgEl, text) {
+    msgEl.textContent = text;
+    input.classList.add('is-error'); input.setAttribute('aria-invalid', 'true');
+    input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+    input.focus();
+  }
+  function clear() {
+    ['#uid', '#upw', '#code'].forEach(function (s) { var e = $(s); e.classList.remove('is-error'); e.removeAttribute('aria-invalid'); });
+    $('#msg1').textContent = ''; $('#msg2').textContent = '';
+  }
+
+  $('#step1').addEventListener('submit', function (e) {
+    e.preventDefault(); clear();
+    var id = $('#uid').value.trim(), pw = $('#upw').value;
+    if (!id) { fail($('#uid'), $('#msg1'), '아이디를 넣어 주세요'); return; }
+    if (!pw) { fail($('#upw'), $('#msg1'), '비밀번호를 넣어 주세요'); return; }
+    // 두 번째 확인 전에는 로그인 상태를 만들지 않기 위해 값만 맞는지 본다
+    if (id !== 'admin' || pw !== 'admin1234') {
+      $('#upw').value = '';
+      fail($('#upw'), $('#msg1'), '아이디나 비밀번호가 맞지 않아요. 다시 넣어 주세요');
+      $('#uid').classList.add('is-error');
+      return;
+    }
+    $('#step1').hidden = true; $('#step2').hidden = false; $('#code').focus();
+  });
+
+  $('#step2').addEventListener('submit', function (e) {
+    e.preventDefault(); clear();
+    var code = $('#code').value.trim();
+    if (!/^\d{6}$/.test(code)) { fail($('#code'), $('#msg2'), '숫자 6자리를 넣어 주세요'); return; }
+    if (code !== TEST_CODE) { $('#code').value = ''; fail($('#code'), $('#msg2'), '확인 코드가 맞지 않아요. 앱의 새 숫자를 넣어 주세요'); return; }
+    if (!App.adminLogin($('#uid').value.trim(), $('#upw').value)) { fail($('#code'), $('#msg2'), '다시 처음부터 해 주세요'); return; }
+    var b = $('#enter'); b.classList.add('is-busy'); b.disabled = true;
+    App.go('19');
+  });
+
+  $('#again').addEventListener('click', function () {
+    clear(); $('#code').value = ''; $('#step2').hidden = true; $('#step1').hidden = false; $('#upw').value = ''; $('#uid').focus();
+  });
+})();
+</script>
+</body>
+</html>

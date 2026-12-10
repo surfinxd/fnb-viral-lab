@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 버거 신메뉴 리캡</title>
+<meta name="claude:search" content="2026년 버거 신메뉴 10개를 돌아보는 리캡 시험판. 시작 화면에서 들어가 카드 한 장씩 오른쪽(또 먹을래), 왼쪽(한 번이면 됨), 아래(안 먹어 봄)로 넘기고, 끝나면 내 버거 취향 리포트 카드를 받아 저장하거나 보낼 수 있음. 어두운 바탕에 버거 사진 카드가 겹쳐 쌓인 스와이프 화면과 세로 리포트 카드로 된 연말 결산 페이지.">
+<style>
+/* VOICE everyday: 연말에 친구가 보내 준 링크로 들어와 1분 노는 결산 놀이
+   IDEA 한 장씩 넘기는 사진 카드 더미 → 끝에 받는 세로 결산 카드 한 장 (연말 앱 결산처럼)
+   PICTURE 시작은 부채꼴로 펼친 버거 사진 3장, 평가는 겹쳐 쌓인 카드, 리포트는 9:16 세로 카드
+   COLOUR 프로토타입과 같은 검정 바탕·아래 붉은 빛, 흰 글자, 파랑(또 먹을래) 주황(한 번이면 됨)
+   TYPE 프로토타입과 같은 시스템 고딕(Pretendard 우선)
+   LAYOUT 세 화면 모두 가운데 560 기둥 한 화면. 리포트만 아래로 이어짐 */
+:root{color-scheme:dark;--bg:#0a0a0e;--ink:#fff;--sub:rgba(255,255,255,.72);--dim:rgba(255,255,255,.5);--line:rgba(255,255,255,.14);--panel:rgba(22,22,29,.9);--blue:#2563EB;--blue2:#60A5FA;--orange:#EA580C;--orange2:#FB923C;
+  --font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse 90% 45% at 50% 108%,rgba(150,28,40,.5),transparent 70%),radial-gradient(ellipse 70% 40% at 50% -10%,rgba(60,70,110,.25),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:500 16px/1.5 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+button{font-family:inherit}
+h1,h2,p{margin:0}
+.view{display:none;min-height:100%;max-width:560px;margin:0 auto;padding:0 16px env(safe-area-inset-bottom)}
+.view.on{display:grid}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.head b{font-size:16px;font-weight:800;white-space:nowrap}
+.head b i{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.85)}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;font-size:22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.x:hover{background:rgba(255,255,255,.1)}
+.main{height:56px;width:100%;border-radius:999px;border:0;background:#fff;color:#111;font-size:17px;font-weight:800;cursor:pointer;transition:transform 150ms}
+.main:active{transform:scale(.98)}
+.main:hover{background:#e8e8e8}
+.sub{height:48px;width:100%;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.sub:hover{background:rgba(255,255,255,.16)}
+.txt{height:44px;padding:0 10px;border:0;background:none;color:var(--sub);font-size:15px;font-weight:700;cursor:pointer;border-radius:10px}
+.txt:hover{background:rgba(255,255,255,.08);color:#fff}
+.txt[disabled]{opacity:.35;cursor:default;background:none}
+button:focus-visible,.deck:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.fine{font-size:13px;color:var(--dim)}
+/* 15 시작 */
+#vStart{grid-template-rows:auto minmax(0,1fr) auto}
+.fan{position:relative;height:clamp(220px,38svh,340px);margin:8px auto 0;width:100%}
+.fan img{position:absolute;left:50%;bottom:0;width:clamp(130px,34vw,190px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.1)}
+.fan img:nth-child(1){transform:translateX(-118%) rotate(-12deg);transform-origin:bottom right}
+.fan img:nth-child(2){transform:translateX(18%) rotate(12deg);transform-origin:bottom left}
+.fan img:nth-child(3){transform:translateX(-50%) translateY(-14px);z-index:2}
+.start{align-self:center;padding:24px 0}
+.start .k{font-size:15px;font-weight:800;color:var(--blue2)}
+.start h1{margin-top:8px;font-size:clamp(30px,8vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+.start p.d{margin-top:12px;color:var(--sub);font-size:17px}
+.go{margin-top:28px;display:grid;gap:8px}
+.resume{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:700;margin-bottom:4px}
+.resume span{color:var(--sub);font-weight:600;font-size:14px;display:block}
+.foot{padding:16px 0 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px}
+/* 16 평가 */
+#vSwipe{grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.count{font-weight:800;font-size:15px;color:var(--sub);white-space:nowrap}
+.bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.bar span{height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:background 250ms}
+.bar span.on{background:#fff}
+.q{margin-top:12px;font-size:clamp(20px,5vw,24px);font-weight:800;line-height:1.3}
+.deck{position:relative;margin:12px auto 0;width:min(100%,calc((100svh - 340px) * .75),400px);aspect-ratio:3/4;align-self:center;touch-action:none}
+.card{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#1b1b22;box-shadow:0 10px 30px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;will-change:transform;transition:transform 300ms cubic-bezier(.2,.8,.2,1),opacity 300ms}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 28%,rgba(0,0,0,0) 55%)}
+.card .ref{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.66)}
+.card .info{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.card h2{font-size:clamp(22px,5.4vw,28px);line-height:1.25;font-weight:800}
+.card .info p{margin-top:4px;color:var(--sub);font-size:15px}
+.card.top{cursor:grab}
+.card.drag{transition:none;cursor:grabbing}
+.stamp{position:absolute;top:56px;z-index:3;padding:6px 14px;border-radius:10px;border:3px solid;font-size:24px;font-weight:900;opacity:0;pointer-events:none;background:rgba(0,0,0,.35)}
+.stamp.again{left:20px;color:var(--blue2);border-color:var(--blue2);transform:rotate(-12deg)}
+.stamp.once{right:20px;color:var(--orange2);border-color:var(--orange2);transform:rotate(12deg)}
+.stamp.skip{left:50%;top:auto;bottom:120px;color:#fff;border-color:#fff;transform:translateX(-50%);font-size:20px}
+.acts{padding:14px 0 16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pick{height:56px;border-radius:14px;border:0;font-size:17px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 150ms}
+.pick:active{transform:scale(.97)}
+.pick.once{background:var(--orange)}
+.pick.again{background:var(--blue)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.hint{text-align:center;margin-top:2px}
+/* 17 리포트 */
+#vReport{grid-template-rows:auto auto auto auto;align-content:start;padding-bottom:32px}
+.rtitle{font-size:24px;font-weight:800;margin:4px 0 14px}
+.poster{position:relative;width:min(100%,400px);margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#1a1d2b 0%,#101016 45%,#3a1018 100%);border:1px solid var(--line);display:flex;flex-direction:column;padding:clamp(18px,5vw,28px)}
+.poster .pk{font-size:13px;font-weight:800;color:var(--sub)}
+.poster h2{font-size:clamp(24px,6.6vw,32px);line-height:1.15;margin-top:6px;letter-spacing:-.02em}
+.poster .big{display:flex;align-items:baseline;gap:6px;margin-top:14px}
+.poster .big b{font-size:clamp(56px,16vw,76px);line-height:1;font-weight:900;letter-spacing:-.03em}
+.poster .big span{font-size:18px;font-weight:800;color:var(--sub)}
+.poster .split{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.1);margin-top:12px}
+.poster .split i{background:var(--blue)}.poster .split s{background:var(--orange)}
+.poster .lg{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;font-weight:800}
+.poster .lg span:first-child{color:var(--blue2)}.poster .lg span:last-child{color:var(--orange2)}
+.poster ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;font-size:clamp(14px,3.8vw,16px);line-height:1.45}
+.poster li{padding-left:14px;position:relative}
+.poster li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blue2)}
+.poster li.o::before{background:var(--orange2)}
+.poster li.n::before{background:rgba(255,255,255,.5)}
+.poster .pf{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.share{width:min(100%,400px);margin:14px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.share button{height:52px;border-radius:14px;border:0;font-size:16px;font-weight:800;cursor:pointer}
+.share .save{background:#fff;color:#111}
+.share .kakao{background:#FEE500;color:#191919}
+.short{width:min(100%,400px);margin:14px auto 0}
+.toSvc{width:min(100%,400px);margin:22px auto 0;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.toSvc h3{margin:0 0 4px;font-size:18px}
+.toSvc p{color:var(--sub);font-size:15px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+a.main{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--blue);color:#fff}
+a.main:hover{background:#1D4ED8}
+.restart{display:block;margin:10px auto 0}
+/* 알림 창 */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#111;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;max-width:calc(100% - 32px);transition:opacity 200ms,transform 200ms;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}
+.sheet.on{display:flex}
+.sheet .box{width:min(100%,420px);max-height:100%;overflow:auto;background:#16161d;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.sheet img{width:100%;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.card,.bar span,.toast{transition:none}}
+@media (max-height:640px){.q{display:none}}
+</style>
+</head>
+<body>
+
+<!-- 15 리캡시작 -->
+<section class="view" id="vStart" aria-labelledby="sTitle">
+  <div class="head"><b>신메뉴 얼리 리뷰<i>임시 이름</i></b></div>
+  <div>
+    <div class="fan" aria-hidden="true">
+      <img src="images/burger-02.jpg" alt=""><img src="images/burger-06.jpg" alt=""><img src="images/burger-01.jpg" alt="">
+    </div>
+    <div class="start">
+      <p class="k">2026 버거 신메뉴 돌아보기</p>
+      <h1 id="sTitle">올해 버거 신메뉴, 몇 개나 먹어 봤어요?</h1>
+      <p class="d">10개를 한 장씩 넘기며 골라요. 가입 없이 1분이면 끝나요.</p>
+      <div class="go" id="go"></div>
+    </div>
+  </div>
+  <div class="foot fine"><span>브랜드와 관계없는 팬 제작</span><span>권리 침해 신고</span><span>개인정보 처리방침</span><span>사진은 Unsplash 참고 이미지</span></div>
+</section>
+
+<!-- 16 리캡평가 -->
+<section class="view" id="vSwipe" aria-label="리캡 평가">
+  <div>
+    <div class="head"><button class="x" id="sClose" aria-label="리캡 시작 화면으로">✕</button><span class="count" id="count">1 / 10</span></div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <p class="q">올해 먹어 본 버거, 또 먹을래요?</p>
+  </div>
+  <div class="deck" id="deck" tabindex="0" aria-label="메뉴 카드. 오른쪽 화살표는 또 먹을래, 왼쪽 화살표는 한 번이면 됨, 아래 화살표는 안 먹어 봤어요"></div>
+  <div class="acts">
+    <div class="two">
+      <button class="pick once" id="bOnce"><span aria-hidden="true">←</span>한 번이면 됨</button>
+      <button class="pick again" id="bAgain">또 먹을래<span aria-hidden="true">→</span></button>
+    </div>
+    <div class="row">
+      <button class="txt" id="bUndo">↶ 되돌리기</button>
+      <button class="txt" id="bSkip">안 먹어 봤어요 · 넘기기 ↓</button>
+    </div>
+    <p class="hint fine">카드를 옆으로 밀어도 돼요. 메뉴·브랜드는 예시예요.</p>
+  </div>
+</section>
+
+<!-- 17 리캡리포트 -->
+<section class="view" id="vReport" aria-labelledby="rTitle">
+  <div class="head"><button class="x" id="rClose" aria-label="리캡 시작 화면으로">✕</button><span class="fine">결과는 이 기기에만 남아요</span></div>
+  <h1 class="rtitle" id="rTitle">리포트가 나왔어요</h1>
+  <div>
+    <article class="poster" id="poster" aria-label="나의 2026 버거 신메뉴 리포트"></article>
+    <div class="share" id="share">
+      <button class="save" id="bSave">사진으로 저장하기</button>
+      <button class="kakao" id="bKakao">카카오톡으로 보내기</button>
+    </div>
+    <div class="short" id="short"></div>
+  </div>
+  <div>
+    <div class="toSvc" id="toSvc"></div>
+    <button class="txt restart" id="bRestart">처음부터 다시 하기</button>
+    <p class="fine" style="text-align:center;margin-top:6px">비교 숫자는 시험용 예시 참여자 기준이에요.</p>
+  </div>
+</section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="box">
+    <h2 id="shTitle" style="font-size:18px">리포트 그림</h2>
+    <p class="fine" id="shMsg">그림을 길게 누르거나 오른쪽 클릭해서 저장해 주세요.</p>
+    <img id="shImg" alt="저장용 리포트 그림">
+    <button class="sub" id="shClose">닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  /* 운영자가 고른 리캡 메뉴 10개 (예시). pa = 리캡 참여자 중 또 먹을래 비율, pn = 그 메뉴에 판정한 리캡 참여자 수 (모두 예시) */
+  const MENUS = [
+    {n:'예시 해장 버거',b:'브랜드A',m:12,c:'amirali mirhashemian',pa:68,pn:412},
+    {n:'예시 더블 치즈 버거',b:'브랜드B',m:12,c:'Adam Bartoszewicz',pa:74,pn:388},
+    {n:'예시 매운 새우 버거',b:'브랜드C',m:11,c:'Giuliana Catachura',pa:41,pn:256},
+    {n:'예시 트러플 버거',b:'브랜드D',m:10,c:'Máté Dudás',pa:55,pn:18},
+    {n:'예시 숯불 불고기 버거',b:'브랜드A',m:9,c:'Lukas Bee.',pa:63,pn:530},
+    {n:'예시 치킨 와플 버거',b:'브랜드E',m:7,c:'Stanley Kustamin',pa:47,pn:301},
+    {n:'예시 베이컨 에그 버거',b:'브랜드B',m:6,c:'LOGAN WEAVER',pa:39,pn:274},
+    {n:'예시 체다 머쉬룸 버거',b:'브랜드C',m:4,c:'Robert Euro Djojoseputro',pa:58,pn:197},
+    {n:'예시 크리스피 치킨 버거',b:'브랜드E',m:3,c:'sk',pa:71,pn:466},
+    {n:'예시 블랙 페퍼 비프 버거',b:'브랜드D',m:1,c:'Lidye',pa:36,pn:22}
+  ];
+  const N = MENUS.length, MIN_CMP = 30, MIN_FULL = 3;
+  const SERVICE = 'https://claude.ai/artifact/5bBDfR7GScHvz91gmKeZUR';
+  const LABEL = {again:'또 먹을래', once:'한 번이면 됨', skip:'안 먹어 봄'};
+  const KEY = 'elr_recap_v2';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 상태: picks[i] = null | again | once | skip, hist = 고른 순서(되돌리기용) */
+  let st = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.picks) && s.picks.length === N) return s; } catch (e) {} return {picks: Array(N).fill(null), hist: []}; })();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const queue = () => st.picks.map((p, i) => p === null ? i : -1).filter(i => i >= 0);
+  const filled = () => st.picks.filter(p => p !== null).length;
+  const cnt = v => st.picks.filter(p => p === v).length;
+
+  const toastEl = $('toast');
+  let tt = 0;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2400); };
+
+  const show = v => {
+    ['vStart', 'vSwipe', 'vReport'].forEach(id => $(id).classList.toggle('on', id === v));
+    document.body.classList.toggle('lock', v === 'vSwipe');
+    window.scrollTo(0, 0);
+    if (v === 'vStart') drawStart();
+    if (v === 'vSwipe') { renderDeck(); $('deck').focus({preventScroll: true}); }
+    if (v === 'vReport') drawReport();
+  };
+
+  /* ---------- 15 시작 ---------- */
+  const drawStart = () => {
+    const f = filled(), go = $('go');
+    if (f === 0) {
+      go.innerHTML = '<button class="main" id="gStart">리캡 시작하기</button>';
+      $('gStart').onclick = () => show('vSwipe');
+    } else if (queue().length === 0) {
+      go.innerHTML = '<div class="resume">10개를 모두 골랐어요<span>지난번 리포트를 다시 볼 수 있어요</span></div><button class="main" id="gRep">내 리포트 보기</button><button class="txt" id="gNew">처음부터</button>';
+      $('gRep').onclick = () => show('vReport');
+      $('gNew').onclick = reset;
+    } else {
+      const next = N - queue().length + 1;
+      go.innerHTML = `<div class="resume">${f}개까지 골랐어요<span>고른 판정은 이 기기에 남아 있어요</span></div><button class="main" id="gCont">${next}번째부터 이어 하기</button><button class="txt" id="gNew">처음부터</button>`;
+      $('gCont').onclick = () => show('vSwipe');
+      $('gNew').onclick = reset;
+    }
+  };
+  const reset = () => { st = {picks: Array(N).fill(null), hist: []}; save(); show('vSwipe'); };
+
+  /* ---------- 16 평가 ---------- */
+  const deck = $('deck'), bar = $('bar');
+  bar.innerHTML = MENUS.map(() => '<span></span>').join('');
+  const cardHTML = (m, i) => `<img src="images/burger-${String(i + 1).padStart(2, '0')}.jpg" alt="${esc(m.n)} 참고 사진" draggable="false"><span class="ref">참고 이미지 · ${esc(m.c)}</span><span class="stamp again">또 먹을래</span><span class="stamp once">한 번이면 됨</span><span class="stamp skip">안 먹어 봤어요</span><div class="info"><h2>${esc(m.n)}</h2><p>${esc(m.b)} · 2026년 ${m.m}월</p></div>`;
+  let cards = [];
+  const stack = () => cards.forEach((c, d) => {
+    c.classList.toggle('top', d === 0);
+    c.style.zIndex = 10 - d;
+    c.style.transform = `translateY(${d * 14}px) scale(${1 - d * .05})`;
+    c.style.opacity = d > 1 ? 0 : 1;
+    c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+  });
+  const renderDeck = () => {
+    deck.innerHTML = '';
+    const q = queue();
+    cards = q.slice(0, 3).map(i => { const el = document.createElement('article'); el.className = 'card'; el.dataset.i = i; el.innerHTML = cardHTML(MENUS[i], i); return el; });
+    [...cards].reverse().forEach(el => deck.appendChild(el));
+    stack();
+    const f = filled();
+    [...bar.children].forEach((s, i) => s.classList.toggle('on', i < f));
+    $('count').textContent = `${Math.min(f + 1, N)} / ${N}`;
+    $('bUndo').disabled = st.hist.length === 0;
+  };
+  let busy = false;
+  const decide = v => {
+    if (busy || !$('vSwipe').classList.contains('on')) return;
+    const c = cards[0];
+    if (!c) return;
+    busy = true;
+    const i = +c.dataset.i, w = deck.clientWidth;
+    c.querySelector('.stamp.' + v).style.opacity = 1;
+    c.style.transition = reduce ? 'none' : '';
+    c.style.transform = v === 'again' ? `translate(${w * 1.4}px,-30px) rotate(18deg)` : v === 'once' ? `translate(${-w * 1.4}px,-30px) rotate(-18deg)` : `translateY(${deck.clientHeight * 1.2}px)`;
+    c.style.opacity = 0;
+    st.picks[i] = v; st.hist.push(i); save();
+    cards.shift(); stack();
+    setTimeout(() => { busy = false; if (queue().length) renderDeck(); else show('vReport'); }, reduce ? 0 : 260);
+  };
+  const undo = () => { if (busy || !st.hist.length) return; st.picks[st.hist.pop()] = null; save(); renderDeck(); };
+
+  let sx = 0, sy = 0, dx = 0, dy = 0, t0 = 0, dragging = false, cur = null;
+  deck.addEventListener('pointerdown', e => {
+    const c = cards[0];
+    if (busy || !c || !c.contains(e.target)) return;
+    dragging = true; cur = c; sx = e.clientX; sy = e.clientY; dx = dy = 0; t0 = performance.now();
+    c.classList.add('drag'); c.setPointerCapture(e.pointerId);
+  });
+  deck.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    dx = e.clientX - sx; dy = e.clientY - sy;
+    cur.style.transform = `translate(${dx}px,${dy * .4}px) rotate(${dx / 18}deg)`;
+    const k = Math.min(1, Math.abs(dx) / 110);
+    cur.querySelector('.stamp.again').style.opacity = dx > 0 ? k : 0;
+    cur.querySelector('.stamp.once').style.opacity = dx < 0 ? k : 0;
+    cur.querySelector('.stamp.skip').style.opacity = dy > 40 && Math.abs(dx) < 60 ? Math.min(1, (dy - 40) / 80) : 0;
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false; cur.classList.remove('drag');
+    const v = Math.abs(dx) / Math.max(1, performance.now() - t0);
+    if (dx > 110 || (dx > 40 && v > .6)) decide('again');
+    else if (dx < -110 || (dx < -40 && v > .6)) decide('once');
+    else if (dy > 140 && Math.abs(dx) < 80) decide('skip');
+    else { cur.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0); stack(); }
+  };
+  deck.addEventListener('pointerup', endDrag);
+  deck.addEventListener('pointercancel', endDrag);
+  $('bAgain').onclick = () => decide('again');
+  $('bOnce').onclick = () => decide('once');
+  $('bSkip').onclick = () => decide('skip');
+  $('bUndo').onclick = undo;
+  $('sClose').onclick = () => show('vStart');
+  document.addEventListener('keydown', e => {
+    if ($('sheet').classList.contains('on')) { if (e.key === 'Escape') closeSheet(); return; }
+    if (!$('vSwipe').classList.contains('on')) return;
+    if (e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); decide('again'); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); decide('once'); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); decide('skip'); }
+    else if (e.key === 'Backspace' || (e.key === 'z' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); undo(); }
+  });
+
+  /* ---------- 17 리포트: 문장 틀에 숫자 넣기 ---------- */
+  const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 44032; return c >= 0 && c <= 11171 && c % 28 ? a : b; };
+  const lines = () => {
+    const eaten = MENUS.map((m, i) => ({m, i, p: st.picks[i]})).filter(x => x.p === 'again' || x.p === 'once');
+    const a = cnt('again'), o = cnt('once'), out = [];
+    if (!eaten.length) return out;
+    const months = eaten.map(x => x.m.m);
+    const lo = Math.min(...months), hi = Math.max(...months);
+    out.push({t: lo === hi ? `${lo}월에 나온 신메뉴를 챙겨 먹었어요` : `${lo}월부터 ${hi}월까지 신메뉴를 따라다녔어요`, k: 'n'});
+    if (a) {
+      const best = eaten.filter(x => x.p === 'again').sort((x, y) => y.m.pn - x.m.pn)[0];
+      out.push(best.m.pn >= MIN_CMP
+        ? {t: `${best.m.n}${josa(best.m.n, '을', '를')} 또 먹을래 고른 리캡 참여자 ${best.m.pn}명 중 ${best.m.pa}%와 같은 쪽이에요`, k: 'a'}
+        : {t: `${best.m.n}, 나는 또 먹고 싶어요`, k: 'a'});
+    }
+    if (o) {
+      const ones = eaten.filter(x => x.p === 'once'), one = ones.find(x => x.m.pa <= 50) || ones[0];
+      out.push({t: `${one.m.n}${josa(one.m.n, '은', '는')} 나에겐 한 번이면 충분했어요`, k: 'o'});
+    }
+    const used = out.map(l => l.t);
+    const rare = eaten.find(x => x.m.pn >= MIN_CMP && (x.p === 'again' ? x.m.pa < 50 : x.m.pa > 50) && !used.some(t => t.startsWith(x.m.n)));
+    if (rare) {
+      const share = rare.p === 'again' ? rare.m.pa : 100 - rare.m.pa, lb = LABEL[rare.p];
+      out.push({t: `${rare.m.n}${josa(rare.m.n, '은', '는')} 참여자 ${share}%만 고른 '${lb}'${josa(lb, '을', '를')} 골랐어요. 나만의 입맛이에요`, k: rare.p === 'again' ? 'a' : 'o'});
+    }
+    const r = a / eaten.length;
+    out.push({t: r >= .7 ? '먹어 본 메뉴 대부분을 또 먹고 싶어 하는 너그러운 입맛이에요' : r <= .3 ? '또 먹을 메뉴는 아껴 고르는 꼼꼼한 입맛이에요' : '또 먹을래와 한 번이면 됨이 반반쯤으로 나뉘었어요', k: 'n'});
+    const top = eaten.filter(x => x.m.m === hi && x.p === 'again')[0];
+    if (top) out.push({t: `가장 최근에 반한 버거는 ${top.m.m}월의 ${top.m.n}`, k: 'a'});
+    return out.slice(0, 6);
+  };
+  const posterData = () => {
+    const a = cnt('again'), o = cnt('once'), e = a + o;
+    return {a, o, e, ap: e ? Math.round(a / e * 100) : 0, ls: lines()};
+  };
+  const drawReport = () => {
+    const d = posterData(), full = d.e >= MIN_FULL, skipped = st.picks.map((p, i) => p === 'skip' ? i : -1).filter(i => i >= 0);
+    $('poster').innerHTML = `<p class="pk">나의 2026 버거 신메뉴</p><h2>${full ? '올해 이만큼 먹어 봤어요' : '올해는 살짝 맛만 봤어요'}</h2>
+      <div class="big"><b>${d.e}</b><span>/ ${N}개 먹어 봄</span></div>
+      ${d.e ? `<div class="split" role="img" aria-label="또 먹을래 ${d.a}개, 한 번이면 됨 ${d.o}개"><i style="width:${d.ap}%"></i><s style="width:${100 - d.ap}%"></s></div><div class="lg"><span>또 먹을래 ${d.a}개</span><span>한 번이면 됨 ${d.o}개</span></div>` : ''}
+      <ul>${(full ? d.ls : d.ls.slice(0, 2)).map(l => `<li class="${l.k}">${esc(l.t)}</li>`).join('') || '<li class="n">먹어 본 메뉴가 생기면 더 자세한 리포트가 나와요</li>'}</ul>
+      <div class="pf"><span>내 입맛 기준 개인 의견 · 팬 제작 · 브랜드와 관계없음</span><span>리캡 주소 (시험판)</span></div>`;
+    $('short').innerHTML = full ? '' : `<p class="fine" style="margin-bottom:8px">먹어 본 메뉴를 ${MIN_FULL}개 이상 고르면 문장이 더 많은 리포트가 나와요.</p>${skipped.length ? '<button class="sub" id="bRe">건너뛴 메뉴 다시 보기</button>' : ''}`;
+    if ($('bRe')) $('bRe').onclick = () => { skipped.forEach(i => { st.picks[i] = null; }); st.hist = st.hist.filter(i => st.picks[i] !== null); save(); show('vSwipe'); };
+    $('toSvc').innerHTML = skipped.length
+      ? `<h3>아직 못 먹어 본 신메뉴가 ${skipped.length}개 있어요</h3><p>먼저 먹은 사람들의 판정을 보고 다음 한 끼를 골라 보세요.</p><div class="chips">${skipped.map(i => `<span>${esc(MENUS[i].n)}</span>`).join('')}</div><a class="main" href="${SERVICE}" target="_blank" rel="noopener">서비스로 이동하기</a>`
+      : `<h3>다음 신메뉴는 먼저 먹어 볼까요?</h3><p>새로 나온 메뉴마다 먼저 먹은 사람들의 판정이 모여 있어요.</p><a class="main" href="${SERVICE}" target="_blank" rel="noopener">서비스로 이동하기</a>`;
+  };
+  $('rClose').onclick = () => show('vStart');
+  $('bRestart').onclick = reset;
+
+  /* 리포트 그림 만들기 (세로 1080 x 1920) */
+  const wrap = (ctx, text, maxW) => {
+    const out = []; let line = '';
+    text.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+    if (line) out.push(line);
+    return out;
+  };
+  const makeImage = () => {
+    const d = posterData(), full = d.e >= MIN_FULL, W = 1080, H = 1920, P = 96;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'), F = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    const g = x.createLinearGradient(0, 0, W * .5, H); g.addColorStop(0, '#1a1d2b'); g.addColorStop(.45, '#101016'); g.addColorStop(1, '#3a1018');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(255,255,255,.72)'; x.font = `800 36px ${F}`; x.fillText('나의 2026 버거 신메뉴', P, 170);
+    x.fillStyle = '#fff'; x.font = `800 80px ${F}`; x.fillText(full ? '올해 이만큼' : '올해는 살짝', P, 280); x.fillText(full ? '먹어 봤어요' : '맛만 봤어요', P, 380);
+    x.font = `900 220px ${F}`; x.fillText(String(d.e), P, 640);
+    const nw = x.measureText(String(d.e)).width;
+    x.fillStyle = 'rgba(255,255,255,.72)'; x.font = `800 52px ${F}`; x.fillText(`/ ${N}개 먹어 봄`, P + nw + 20, 640);
+    let y = 700;
+    if (d.e) {
+      const bw = W - P * 2;
+      x.fillStyle = '#2563EB'; x.fillRect(P, y, bw * d.ap / 100, 28);
+      x.fillStyle = '#EA580C'; x.fillRect(P + bw * d.ap / 100, y, bw * (100 - d.ap) / 100, 28);
+      x.font = `800 40px ${F}`; x.fillStyle = '#60A5FA'; x.fillText(`또 먹을래 ${d.a}개`, P, y + 90);
+      x.fillStyle = '#FB923C'; x.textAlign = 'right'; x.fillText(`한 번이면 됨 ${d.o}개`, W - P, y + 90); x.textAlign = 'left';
+      y += 190;
+    }
+    x.font = `600 44px ${F}`;
+    (full ? d.ls : d.ls.slice(0, 2)).forEach(l => {
+      x.fillStyle = l.k === 'a' ? '#60A5FA' : l.k === 'o' ? '#FB923C' : 'rgba(255,255,255,.5)';
+      x.beginPath(); x.arc(P + 8, y - 14, 8, 0, 7); x.fill();
+      x.fillStyle = '#fff';
+      wrap(x, l.t, W - P * 2 - 40).forEach(t => { x.fillText(t, P + 40, y); y += 62; });
+      y += 26;
+    });
+    x.fillStyle = 'rgba(255,255,255,.14)'; x.fillRect(P, H - 210, W - P * 2, 2);
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `600 32px ${F}`;
+    x.fillText('내 입맛 기준 개인 의견 · 팬 제작 · 브랜드와 관계없음', P, H - 140);
+    x.fillText('리캡 주소 (시험판)', P, H - 90);
+    return cv.toDataURL('image/png');
+  };
+  const sheet = $('sheet');
+  const closeSheet = () => { sheet.classList.remove('on'); $('bSave').focus(); };
+  $('shClose').onclick = closeSheet;
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  const FNAME = '나의-2026-버거-리캡.png';
+  let dlP = null;
+  const getDl = () => { if (!dlP && window.claude && window.claude.use) dlP = window.claude.use('downloads').catch(() => null); return dlP || Promise.resolve(null); };
+  setTimeout(getDl, 0);
+  const showSheet = url => {
+    $('shImg').src = url;
+    $('shMsg').textContent = '그림을 길게 누르거나 오른쪽 클릭해서 저장해 주세요.';
+    sheet.classList.add('on'); $('shClose').focus();
+  };
+  $('bSave').onclick = async () => {
+    let url;
+    try { url = makeImage(); } catch (e) { toast('그림을 만들지 못했어요. 화면을 캡처해 주세요'); return; }
+    const dl = window.claude ? await Promise.race([getDl(), new Promise(r => setTimeout(() => r(null), 3000))]) : null;
+    if (dl) {
+      try {
+        const blob = await (await fetch(url)).blob();
+        await dl.save({filename: FNAME, data: blob});
+        toast('리포트 그림을 저장했어요');
+        return;
+      } catch (e) {
+        if (e && e.code === 'declined') { toast('저장을 취소했어요'); return; }
+        if (e && e.code === 'rate_limited') { toast('잠시 뒤 다시 눌러 주세요'); return; }
+      }
+    } else if (!window.claude) {
+      try { const a = document.createElement('a'); a.href = url; a.download = FNAME; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+    }
+    showSheet(url);
+  };
+  $('bKakao').onclick = () => toast('시험판이라 카카오톡으로 실제로 보내지는 않아요');
+
+  show('vStart');
+}
+</script>
+</body>
+</html>

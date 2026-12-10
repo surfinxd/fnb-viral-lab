@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신메뉴 얼리 리뷰 - 신메뉴 상세</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
+<style>
+  .hero{padding:var(--s) var(--m) var(--m)}
+  .hero .credit{text-align:center;margin-top:var(--s)}
+  .hero h1{margin-top:var(--xs)}
+  .hero .brand{color:var(--text3);font-size:15px;margin-top:var(--xs)}
+  .block{padding:0 var(--m) var(--l)}
+  .block h2{font-size:18px;margin-bottom:var(--s)}
+  .help-row{display:flex;gap:var(--s);margin-top:var(--s)}
+  .help-row .btn{height:48px;font-size:15px}
+  .mine{background:var(--primary-soft);border-radius:var(--r-card);padding:20px}
+  .mine .big{font-size:20px;font-weight:700;margin:var(--xs) 0 var(--m)}
+  .bb-msg{text-align:center;font-size:15px;font-weight:600;margin-bottom:var(--s)}
+  .bb-msg.plain{margin:0;padding:var(--s) 0;color:var(--text2)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-wide" id="app">
+  <header id="top"></header>
+  <main id="main"></main>
+  <div id="foot"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = App.params().id, m = App.menuById(id), app = document.getElementById('app');
+  App.renderTopbar(document.getElementById('top'), { title: '', left: 'back', right: 'none', fallback: '01' });
+  var main = document.getElementById('main');
+  if (!m) {
+    main.innerHTML = App.stateHTML('찾을 수 없는 메뉴예요', '신메뉴 보러 가기', 'toList');
+    document.getElementById('toList').addEventListener('click', function () { App.go('01'); });
+    return;
+  }
+  document.title = m.name + ' - 신메뉴 얼리 리뷰';
+  var mine = App.myReview(m.id), taste = App.taste(m.id), nick = App.user() ? App.user().nickname : '';
+  var next = m.nextRank;
+
+  var left = '<div class="d-photo">' + App.photoHTML(m, 'big') + '<p class="caption muted3 credit">' + App.photoCredit(m) + '</p></div>';
+  var html = '<section class="hero" aria-label="메뉴 소개">' +
+    '<div>' + App.statusHTML(m) + '</div>' +
+    '<h1>' + App.esc(m.name) + '</h1><p class="brand">' + App.esc(m.brand) + ' · ' + App.fmtDate(m.releaseDate) + (m.status === 'soon' ? ' 출시 예정' : ' 출시') + (m.relaunch ? ' · 재출시' : '') + '</p></section>';
+
+  // 먼저 먹은 사람들 (출시 예정이면 판 없음)
+  if (m.status === 'soon') {
+    html += '<section class="block"><div class="review-board"><h2>먼저 먹은 사람들</h2><p class="body2 muted">아직 출시 전이라 리뷰가 없어요. ' + App.fmtDate(m.releaseDate) + '에 출시돼요</p></div></section>';
+  } else {
+    html += '<section class="block" aria-labelledby="boardT"><div class="review-board"><h2 id="boardT">먼저 먹은 사람들</h2>' +
+      '<p class="caption muted" style="margin-bottom:var(--s)">' + (m.total ? '먼저 먹은 ' + m.total + '명의 판정' : '먼저 먹은 사람의 판정') + '</p>' +
+      App.ratioHTML(m, 'lg') + '<p class="caption muted3" style="margin-top:var(--xs)">10분마다 새로 세요</p></div></section>';
+    // 도움 문항
+    html += '<section class="block" id="helpBox" aria-labelledby="helpT"><h2 id="helpT">먹을지 정하는 데 도움이 됐나요?</h2><div id="helpBody"></div></section>';
+  }
+
+  // 내 리뷰 칸
+  if (mine) {
+    html += '<section class="block" aria-labelledby="mineT"><div class="mine"><h2 id="mineT">내 리뷰</h2>' +
+      '<p class="big">' + App.fmtRank(mine.rank) + '번째 평가자 · <span class="verdict-chip ' + mine.verdict + '">' + App.VERDICT_TEXT[mine.verdict] + '</span> · ' + App.fmtDate(mine.at.slice(0, 10)) + '</p>' +
+      '<a class="btn" href="' + App.url('04', { id: m.id, again: 1 }) + '">내 카드 보기 · 사진 저장</a></div></section>';
+  } else if (taste) {
+    html += '<section class="block" aria-labelledby="tasteT"><div class="mine"><h2 id="tasteT">맛보기로 남겼어요</h2><p class="body2 muted" style="margin:var(--xs) 0 var(--m)">' +
+      App.VERDICT_TEXT[taste.verdict] + ' · 가입하면 몇 번째인지 볼 수 있어요</p><a class="btn btn-sub" href="' + App.url('05', { id: m.id }) + '">맛보기 결과 보기</a></div></section>';
+  }
+  // 카드 안 버튼 칸 (판매 상태·리뷰 여부별, 웹에서는 오른쪽 정보 맨 아래)
+  var b = '';
+  if (mine) b = '';
+  else if (m.status === 'soon') b = '<div class="bb-msg plain">' + App.fmtDate(m.releaseDate) + ' 출시 예정</div>';
+  else if (taste) b = '<a class="btn" href="' + App.url('06', { from: '05', id: m.id }) + '">가입하고 몇 번째인지 확인하기</a>';
+  else if (m.status === 'ended') b = '<a class="btn" href="' + App.url('03', { id: m.id }) + '">먹어 봤다면 남기기</a>';
+  else b = '<div class="bb-msg">지금 남기면 ' + App.fmtRank(next) + '번째 평가자예요</div><a class="btn" href="' + App.url('03', { id: m.id }) + '">리뷰하기</a>';
+  if (b) html += '<div class="bottombar">' + b + '</div>';
+  main.innerHTML = '<div class="detail-grid">' + left + '<div class="d-info">' + html + '</div></div>';
+
+  // 도움 문항: 한 번만
+  var hb = document.getElementById('helpBody');
+  if (hb) {
+    var key = 'helpful_' + m.id;
+    (function drawHelp() {
+      var v = App.store.get(key, null);
+      if (v) { hb.innerHTML = '<p class="body2 muted" role="status">알려 줘서 고마워요</p>'; return; }
+      hb.innerHTML = '<div class="help-row"><button type="button" class="btn btn-sub" data-h="yes">예</button><button type="button" class="btn btn-sub" data-h="no">아니요</button></div>';
+      hb.addEventListener('click', function once(e) {
+        var h = e.target.closest('[data-h]'); if (!h) return;
+        App.store.set(key, h.getAttribute('data-h')); hb.removeEventListener('click', once); drawHelp();
+      });
+    })();
+  }
+
+  document.getElementById('foot').innerHTML = App.footerHTML(m);
+
+});
+</script>
+</body>
+</html>

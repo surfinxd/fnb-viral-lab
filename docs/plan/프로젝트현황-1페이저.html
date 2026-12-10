@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>얼리 리뷰판 현황</title>
+<meta name="claude:search" content="버거 신메뉴 얼리 리뷰판 프로젝트의 현황을 한 장에 정리한 1페이저. 무엇을 만드는지, 기획 단계 중 어디까지 왔는지, 주요 숫자와 성공 기준, 남은 위험과 다음 할 일을 보여 줌. 주문표처럼 생긴 상태 보고서이자 프로젝트 요약 카드.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: 팀과 함께 보는 현황 보고, 차분하고 촘촘하게
+   IDEA 버거 가게 주방의 주문표(티켓): 무엇을 만드는지, 어느 칸까지 조리됐는지
+   PICTURE 7칸 진행 노선. 지나온 단계는 채우고, 지금 위치(6단계 프로토타입)에 빨간 표시
+   COLOUR 흰 바탕, 짙은 갈색 글, 번 색 노랑 띠, 케첩 빨강은 현재 위치·위험에만
+   TYPE Black Han Sans 제목 + Noto Sans KR 본문
+   LAYOUT 노랑 띠 안에 제목·요약·노선, 아래 2단(무엇/숫자) → 기준·결정 → 위험·다음. 600px 아래 한 줄로 쌓음 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100b);--ink:light-dark(#2a1a10,#f6ece0);--mute:light-dark(#6e5a4a,#bfae9c);--bun:light-dark(#f6c04a,#5a3f12);--bunInk:light-dark(#2a1a10,#fbe7bd);--red:light-dark(#d7261e,#ff6a5c);--line:light-dark(#eadfd2,#3a2c20);--card:light-dark(#fffaf1,#211810);--green:light-dark(#3f7d2a,#8fcf6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--bun);color:var(--bunInk)}
+h1,h2{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:14px}
+.meta{font-size:14px;margin:0 0 10px;opacity:.85}
+.lead{font-size:18px;max-width:62ch;margin:14px 0 0}
+.lead b{background:var(--bg);color:var(--ink);padding:0 6px;border-radius:4px}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:32px;position:relative}
+.st{position:relative;padding:44px 8px 0 0}
+.st::before{content:"";position:absolute;top:15px;left:0;right:0;height:6px;background:var(--bunInk);opacity:.85}
+.st:last-child::before{right:50%;background:repeating-linear-gradient(90deg,var(--bunInk) 0 8px,transparent 8px 14px)}
+.st.todo::before{background:repeating-linear-gradient(90deg,var(--bunInk) 0 8px,transparent 8px 14px);opacity:.5}
+.dot{position:absolute;top:4px;left:0;width:28px;height:28px;border-radius:50%;background:var(--bunInk);border:4px solid var(--bun);display:grid;place-items:center;color:var(--bun);font-size:13px;font-weight:900}
+.st.todo .dot{background:var(--bun);border:3px dashed var(--bunInk);color:var(--bunInk)}
+.st.now .dot{background:var(--red);border-color:var(--bg);width:34px;height:34px;top:1px;color:#fff;box-shadow:0 0 0 4px var(--red)}
+.st b{display:block;font-size:15px;line-height:1.3}
+.st span{display:block;font-size:13px;line-height:1.4;opacity:.85;margin-top:3px}
+.st.now b{color:var(--red);background:var(--bg);display:inline-block;padding:1px 6px;border-radius:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:1px 10px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:2px solid var(--ink)}
+dt,dd{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+dt{font-weight:700;font-size:15px}
+dd{font-size:15.5px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.n{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+.n strong{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.1;white-space:nowrap}
+.n span{font-size:14px;color:var(--mute);display:block}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.soft{background:var(--card);border-block:1px solid var(--line)}
+.kpi{display:grid;gap:10px}
+.k{display:grid;grid-template-columns:3em minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.k em{font-style:normal;font-weight:900;color:var(--mute);font-size:14px}
+.k .t{font-size:15px;line-height:1.35}
+.k .t small{display:block;color:var(--mute);font-size:13px}
+.bar{grid-column:2/4;height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:-4px}
+.bar i{display:block;height:100%;background:var(--bunInk);border-radius:99px}
+.k.main .bar i{background:var(--red)}
+.k b{text-align:right;font-size:18px;white-space:nowrap}
+.k.main b,.k.main em{color:var(--red)}
+ul{margin:0;padding-left:1.1em}
+li{margin:0 0 8px}
+.risk li::marker{color:var(--red)}
+.next{counter-reset:s;list-style:none;padding:0}
+.next li{counter-increment:s;padding-left:2.2em;position:relative}
+.next li::before{content:counter(s);position:absolute;left:0;top:1px;width:1.6em;height:1.6em;border-radius:50%;background:var(--bun);color:var(--bunInk);font-weight:900;font-size:13px;display:grid;place-items:center}
+.lvl{font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px;white-space:nowrap;border:1px solid currentColor}
+.hi{color:var(--red)}
+.mid{color:var(--mute)}
+.time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:4px}
+.time div{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.time b{display:block;font-size:16px;white-space:nowrap}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .route{grid-template-columns:minmax(0,1fr);margin-top:24px}
+ .st{padding:0 0 18px 48px;min-height:56px}
+ .st::before{top:0;bottom:0;left:13px;right:auto;width:6px;height:auto}
+ .st:last-child::before{bottom:50%;right:auto;background:repeating-linear-gradient(180deg,var(--bunInk) 0 8px,transparent 8px 14px)}
+ .st.todo::before{background:repeating-linear-gradient(180deg,var(--bunInk) 0 8px,transparent 8px 14px)}
+ .st.now .dot{left:-3px}
+ .time{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{border-bottom:0;padding-bottom:0}.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <p class="meta">프로젝트 현황 1페이저 · 2026년 12월 9일 기준 · 정리: 클로니(오케스트레이터)</p>
+  <h1>신메뉴 얼리 리뷰판, 기획을 마치고 프로토타입까지 왔음</h1>
+  <p class="lead">버거 신메뉴마다 먼저 먹은 사람들의 "또 먹을래 / 한 번이면 됨" 비율을 보여 주는 판. 전체 7단계 중 6번째, <b>프로토타입(1차 화면 14개) 완료</b>, 실제 서비스 개발은 아직 시작 전임.</p>
+  <div class="route" aria-label="진행 단계">
+   <div class="st"><div class="dot">1</div><b>문제 정의</b><span>MVP 13번째 정의, 고객 분석</span></div>
+   <div class="st"><div class="dot">2</div><b>문제 검증</b><span>인터뷰 P1·P2·P3, 킹핀 문제 3</span></div>
+   <div class="st"><div class="dot">3</div><b>솔루션 선정</b><span>후보 25개, 11명 투표</span></div>
+   <div class="st"><div class="dot">4</div><b>사업 모델·기획서</b><span>린 캔버스, 제안서 슬라이드</span></div>
+   <div class="st"><div class="dot">5</div><b>설계</b><span>이벤트 스토밍, PRD, 유저스토리, 화면 설계</span></div>
+   <div class="st now"><div class="dot">6</div><b>프로토타입</b><span>1차 화면 14개, 흐름 발표자료</span><em class="tag">지금 여기</em></div>
+   <div class="st todo"><div class="dot">7</div><b>개발·공개</b><span>만들기, 배포, 12월 말 공개(참고 일정)</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>무엇을 만드나</h2>
+   <dl>
+    <dt>누구를 위해</dt><dd>버거 신메뉴가 나오면 출시 첫날 달려가는 음식 얼리어답터. 그중 먹고 인스타그램에 인증하는 <b>인증형</b>이 첫 손님</dd>
+    <dt>해결할 문제</dt><dd>먼저 먹고 남긴 평가가 여기저기 흩어져 내 이야기로 이어지지 않고, 나눠도 묻힘. 후기 자리가 가게나 지인 중심이라 메뉴 중심으로 모이는 곳이 없음</dd>
+    <dt>해결 방법</dt><dd>메뉴 하나마다 판정을 모아 보여 주는 판. 판정 한 번만 누르면 리뷰가 되고 "이 메뉴 7번째 평가자" 순번을 받음. 결과는 리뷰 카드로 공유</dd>
+    <dt>정해진 규칙</dt><dd>선착순 인원이 아니라 순번 표시 · 판정을 골라야 순번 · 좋든 나쁘든 같은 대우 · 이유는 댓글로 (감상 버튼은 뺌)</dd>
+    <dt>MVP 밖</dt><dd>메일 알림 전부, 도감, "먹을까 말까" 판정 서비스(2단계 확장 과제)</dd>
+   </dl>
+  </div>
+  <div>
+   <h2>지금까지 만든 것</h2>
+   <div class="nums">
+    <div class="n"><strong>84개</strong><span>기능 요구(PRD v1.3) · 꼭 45</span></div>
+    <div class="n"><strong>310점</strong><span>유저스토리 v0.4 · 1차 200점</span></div>
+    <div class="n"><strong>24개</strong><span>설계한 화면 (1차 14개)</span></div>
+    <div class="n"><strong>14개</strong><span>프로토타입 화면 · 콘솔 에러 0</span></div>
+    <div class="n"><strong>31 / 37</strong><span>기능 시험 통과 · 미통과 0</span></div>
+    <div class="n"><strong>32장</strong><span>흐름 5개 발표자료 스크린샷</span></div>
+   </div>
+   <p class="note">기능 시험 6건은 미시험: 사파리, 실제 휴대폰, 화면 읽기, 키보드 전체 흐름 등.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band soft">
+ <div class="wrap grid2">
+  <div>
+   <h2>무엇으로 성공을 판단하나</h2>
+   <div class="kpi">
+    <div class="k main"><em>M1</em><span class="t">1월 신메뉴 때 다시 리뷰한 비율 (중심)<small>12월 리뷰한 회원 중 2개 이상이 된 비율</small></span><b>15%↑</b><div class="bar"><i style="width:15%"></i></div></div>
+    <div class="k"><em>M2</em><span class="t">들어온 사람 중 리뷰한 비율<small>1명당 평균 2개 함께 봄</small></span><b>40%↑</b><div class="bar"><i style="width:40%"></i></div></div>
+    <div class="k"><em>M3</em><span class="t">"고르는 데 도움 됐다" 비율 (보조)</span><b>30%↑</b><div class="bar"><i style="width:30%"></i></div></div>
+    <div class="k"><em>M10</em><span class="t">"한 번이면 됨" 비율 (솔직함)<small>10% 아래면 경고</small></span><b>20%↑</b><div class="bar"><i style="width:20%"></i></div></div>
+   </div>
+   <p class="note">기준 숫자는 모두 가정값. 첫 판 결과를 보고 다시 잡음 (PRD 10장).</p>
+  </div>
+  <div>
+   <h2>확인 일정 (참고)</h2>
+   <div class="time">
+    <div><b>12월 말</b>작은 판 공개</div>
+    <div><b>12월</b>리뷰를 남기나, 판을 보러 오나</div>
+    <div><b>1월</b>다음 신메뉴 때 다시 와서 남기나</div>
+    <div><b>2027년 2월 첫 주</b>성공 여부 판단, 낮으면 방향 전환</div>
+   </div>
+   <p class="note">사용자 결정(12월 9일): 일정은 참고용. 개발 시작 전이라 12월 20일 공개는 확정이 아님.</p>
+   <h2 style="margin-top:28px">최근 큰 결정</h2>
+   <ul>
+    <li>감상 요소(맛·든든함·가격)를 완전히 뺌. 리뷰 = 판정 하나</li>
+    <li>메일 알림을 모두 MVP 밖으로. 가입은 카카오 식별값·닉네임만</li>
+    <li>리캡은 손님을 데려오는 독립 랜딩 흐름으로 분리</li>
+    <li>프로토타입을 웹사이트 모양 + 가운데 강조 카드 캐러셀로</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>남은 위험과 열린 질문</h2>
+   <ul class="risk">
+    <li><b>1월에 다시 데려올 길이 서비스 안에 없음</b> <span class="lvl hi">R-14 높음</span><br>메일 알림을 뺐기 때문. 중심 지표 M1이 낮게 나올 수 있음</li>
+    <li><b>카카오 로그인 심사가 늦어질 수 있음</b> <span class="lvl hi">R-01</span><br>늦으면 가입 없는 맛보기로 먼저 엶</li>
+    <li><b>첫 판을 누가 채우나</b> <span class="lvl mid">미정</span><br>빈 판이면 보러 올 이유가 없음. 내부 시험·이미 먹은 메뉴로 미리 채우는 안 검토 중</li>
+    <li><b>1차 200점을 팀 2명이 감당할지 근거 없음</b> <span class="lvl mid">C-01</span></li>
+    <li><b>PRD 팀 검토(2-2) 미실행</b>, 일부 문서에 "인증 카드" 옛 용어가 남아 있음</li>
+   </ul>
+  </div>
+  <div>
+   <h2>다음에 할 일</h2>
+   <ol class="next">
+    <li>흐름 발표자료(6단계 Step 2) 마무리와 기획 완료 보고</li>
+    <li>솔루션 검증 인터뷰 진행 (인터뷰지 준비됨, 대상 조건·연령대 결정 필요)</li>
+    <li>PRD 팀 검토, 문서 용어를 "리뷰 카드"로 통일</li>
+    <li>R-14 대응: 1월에 다시 오게 할 방법을 서비스 밖에서라도 정함</li>
+    <li>개발 단계로: 구조 설계 → 만들기 → 배포</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+ <div class="wrap">출처: AGENTS.md 진행 기록, docs/plan/define/MVP정의.md, docs/plan/design/PRD.md(10장), userstory.md, uiux/prototype/테스트결과.md. 숫자는 문서에 적힌 그대로이며 실제 손님 반응 데이터는 아직 없음.</div>
+</footer>
+</body>
+</html>
