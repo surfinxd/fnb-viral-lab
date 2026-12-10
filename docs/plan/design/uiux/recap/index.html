@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026 버거 신메뉴 리캡</title>
-<meta name="claude:search" content="2026년 버거 신메뉴 10개를 돌아보는 리캡 시험판. 시작 화면에서 들어가 카드 한 장씩 왼쪽(또 먹을래), 오른쪽(한 번이면 됨), 아래(안 먹어 봄)로 넘기고, 끝나면 내 버거 취향 리포트 카드를 받아 저장하거나 보낼 수 있음. 어두운 바탕에 버거 사진 카드가 겹쳐 쌓인 스와이프 화면과 세로 리포트 카드로 된 연말 결산 페이지.">
+<meta name="claude:search" content="2026년 버거 신메뉴 7개를 돌아보는 리캡 시험판. 시작 화면에서 들어가 카드 한 장씩 왼쪽(또 먹을래), 오른쪽(한 번이면 됨), 아래(안 먹어 봄)로 넘기고, 끝나면 내 버거 취향 리포트 카드를 받아 저장하거나 보낼 수 있음. 어두운 바탕에 버거 사진 카드가 겹쳐 쌓인 스와이프 화면과 세로 리포트 카드로 된 연말 결산 페이지.">
 <style>
 /* VOICE everyday: 연말에 친구가 보내 준 링크로 들어와 1분 노는 결산 놀이
    IDEA 한 장씩 넘기는 사진 카드 더미 → 끝에 받는 세로 결산 카드 한 장 (연말 앱 결산처럼)
@@ -39,8 +39,8 @@ button:focus-visible,.deck:focus-visible,a:focus-visible{outline:3px solid var(-
 .fine{font-size:13px;color:var(--dim)}
 /* 15 시작 */
 #vStart{grid-template-rows:auto minmax(0,1fr) auto}
-.fan{position:relative;height:clamp(220px,38svh,340px);margin:8px auto 0;width:100%}
-.fan img{position:absolute;left:50%;bottom:0;width:clamp(130px,34vw,190px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.1)}
+.fan{position:relative;height:clamp(220px,38svh,340px);margin:8px auto 0;width:100%;overflow:hidden;padding-top:24px}
+.fan img{position:absolute;left:50%;bottom:0;width:clamp(110px,31vw,190px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.1)}
 .fan img:nth-child(1){transform:translateX(-118%) rotate(-12deg);transform-origin:bottom right}
 .fan img:nth-child(2){transform:translateX(18%) rotate(12deg);transform-origin:bottom left}
 .fan img:nth-child(3){transform:translateX(-50%) translateY(-14px);z-index:2}
@@ -55,7 +55,9 @@ button:focus-visible,.deck:focus-visible,a:focus-visible{outline:3px solid var(-
 /* 16 평가 */
 #vSwipe{grid-template-rows:auto minmax(0,1fr) auto;height:100%}
 .count{font-weight:800;font-size:15px;color:var(--sub);white-space:nowrap}
-.bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#vSwipe .head .x{margin-left:-12px}
+#vSwipe > div:first-child{width:min(100%,calc((100svh - 340px) * .75),400px);margin:0 auto}
 .bar span{height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:background 250ms}
 .bar span.on{background:#fff}
 .q{margin-top:12px;font-size:clamp(20px,5vw,24px);font-weight:800;line-height:1.3}
@@ -99,34 +101,39 @@ body.lock .legal{display:none}
 /* 17 리포트 */
 #vReport{grid-template-rows:auto auto auto auto;align-content:start;padding-bottom:32px}
 .rtitle{font-size:24px;font-weight:800;margin:4px 0 14px}
-.poster{position:relative;width:min(100%,400px);margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#1a1d2b 0%,#101016 45%,#3a1018 100%);border:1px solid var(--line);display:flex;flex-direction:column;padding:clamp(18px,5vw,28px)}
-.poster .pk{font-size:13px;font-weight:800;color:var(--sub)}
-.poster h2{font-size:clamp(24px,6.6vw,32px);line-height:1.15;margin-top:6px;letter-spacing:-.02em}
-.poster .big{display:flex;align-items:baseline;gap:6px;margin-top:14px}
-.poster .big b{font-size:clamp(56px,16vw,76px);line-height:1;font-weight:900;letter-spacing:-.03em}
-.poster .big span{font-size:18px;font-weight:800;color:var(--sub)}
-.poster .split{display:flex;height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.1);margin-top:12px}
+.poster{--pbg:#A9A7F8;container-type:inline-size;position:relative;width:min(100%,400px);margin:0 auto;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:var(--pbg);color:#17171C;display:flex;flex-direction:column;padding:6.5cqw 7cqw 6cqw;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.poster .ptop{display:flex;justify-content:space-between;align-items:center;font-size:3.3cqw;font-weight:800;letter-spacing:-.01em}
+.poster .ptop b{font-weight:900;padding:.6cqw 2.6cqw;border-radius:999px;background:rgba(23,23,28,.9);color:#fff}
+.poster .hero{position:relative;width:74cqw;height:62cqw;margin:3cqw auto 1cqw;flex:none}
+.poster .hero .blob{position:absolute;inset:0;width:100%;height:100%}
+.poster .hero .b3d{position:absolute;left:8%;right:8%;top:6%;bottom:2%;filter:drop-shadow(0 3cqw 3cqw rgba(0,0,0,.22))}
+.poster .hero .b3d svg{width:100%;height:100%;display:block}
+.poster .who{font-size:10cqw;line-height:1.05;font-weight:900;letter-spacing:-.04em;margin-top:2cqw}
+.poster .lbl{margin-top:1.8cqw;font-size:2.9cqw;font-weight:800;letter-spacing:.03em;color:rgba(23,23,28,.6)}
+.poster .rows{list-style:none;margin:2.4cqw 0 0;padding:0}
+.poster .rows li{padding:2.3cqw 0;border-bottom:.3cqw solid rgba(23,23,28,.22);font-size:3.7cqw;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+.poster .rows li:last-child{border-bottom:0}
+.poster .rows .m{font-size:5cqw;font-weight:800;letter-spacing:-.04em}
+.poster .rows .n{font-size:4.4cqw;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster .rows .r{font-size:2.6cqw;line-height:1.3;text-align:right;color:rgba(23,23,28,.6)}
+.poster .rows .r b{display:block;font-weight:800}
+.poster .rows .r b.a{color:#5B21B6}.poster .rows .r b.o{color:#0F766E}
+.poster .rows li.none{display:block;font-size:3.6cqw;color:rgba(23,23,28,.6)}
+.poster .desc{margin-top:2.2cqw;font-size:3.5cqw;line-height:1.5;font-weight:500;color:rgba(23,23,28,.62)}
+.poster .tags{display:flex;flex-wrap:wrap;gap:1.6cqw;margin-top:2.6cqw}
+.poster .tags span{font-size:3.4cqw;font-weight:800;padding:1.1cqw 2.8cqw;border-radius:999px;border:.45cqw solid #17171C;background:rgba(255,255,255,.35)}
+.poster .one+.one{margin-top:1.6cqw}
+.poster .one{text-align:center;margin-top:3cqw;font-size:3.9cqw;line-height:1.45;font-weight:600;color:rgba(23,23,28,.82)}
+.poster .split{display:flex;height:4.6cqw;border-radius:999px;overflow:hidden;background:rgba(23,23,28,.12);margin-top:3.4cqw}
 .poster .split i{background:var(--blue)}.poster .split s{background:var(--orange)}
-.poster .lg{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;font-weight:800}
-.poster .lg span:first-child{color:var(--blue2)}.poster .lg span:last-child{color:var(--orange2)}
-.poster ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;font-size:clamp(14px,3.8vw,16px);line-height:1.45}
-.poster li{padding-left:14px;position:relative}
-.poster li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blue2)}
-.poster li.o::before{background:var(--orange2)}
-.poster li.n::before{background:rgba(255,255,255,.5)}
-.poster .who{font-size:clamp(30px,8.6vw,40px);line-height:1.12;margin-top:8px;font-weight:900;letter-spacing:-.03em}
-.poster .desc{margin-top:8px;font-size:clamp(15px,4vw,17px);line-height:1.45;color:var(--sub);font-weight:700}
-.poster .meta{margin-top:6px;font-size:13px;color:var(--dim)}
-.poster .taste{margin-top:12px;font-size:14px;line-height:1.45}
-.poster .taste b{color:#6EE7B7;font-weight:900;margin-right:4px}
-.poster .alt{margin-top:14px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:14px;line-height:1.45}
-.poster .alt b{display:block;font-size:13px;font-weight:900;color:#FCD34D;margin-bottom:2px}
-.poster .alt+.split{margin-top:16px}
-.poster .pf{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.share{width:min(100%,400px);margin:14px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.poster .lg{display:flex;justify-content:space-between;margin-top:1.4cqw;font-size:3.4cqw;font-weight:800}
+.poster .lg span:first-child{color:#5B21B6}.poster .lg span:last-child{color:#0F766E}
+.poster .pf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:2cqw;padding-top:3cqw}
+.poster .pf .pill{font-size:3.3cqw;font-weight:800;padding:2cqw 5cqw;border-radius:999px;border:.5cqw solid #17171C;white-space:nowrap}
+.poster .pf small{font-size:2.5cqw;line-height:1.35;color:rgba(23,23,28,.6);text-align:right}
+.share{width:min(100%,400px);margin:14px auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .share button{height:52px;border-radius:14px;border:0;font-size:16px;font-weight:800;cursor:pointer}
 .share .save{background:#fff;color:#111}
-.share .kakao{background:#FEE500;color:#191919}
 .short{width:min(100%,400px);margin:14px auto 0}
 .toSvc{width:min(100%,400px);margin:22px auto 0;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
 .toSvc h3{margin:0 0 4px;font-size:18px}
@@ -146,11 +153,25 @@ body.lock .legal{display:none}
 .toSvc .svc{display:block;text-align:center;margin-top:8px;text-decoration:none;line-height:44px}
 .toSvc .sub+.svc{margin-top:4px}
 a.main{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--blue);color:#fff}
-a.main:hover{background:#1D4ED8}
+a.main:hover{background:#6D28D9}
 .restart{display:block;margin:10px auto 0}
 /* 알림 창 */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#111;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;max-width:calc(100% - 32px);transition:opacity 200ms,transform 200ms;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.lk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+dialog.doc{width:min(100% - 24px,560px);max-height:min(100% - 24px,760px);padding:0 20px 24px;border:1px solid var(--line);border-radius:18px;background:#16161d;color:#fff;overflow:auto}
+dialog.doc::backdrop{background:rgba(0,0,0,.7)}
+dialog.doc .dhead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px;background:#16161d}
+dialog.doc .dhead .x{margin-right:-12px}
+dialog.doc h2{font-size:20px}
+dialog.doc h3{font-size:15px;margin:18px 0 6px}
+dialog.doc p,dialog.doc li{font-size:14px;line-height:1.6;color:var(--sub)}
+dialog.doc ul,dialog.doc ol{padding-left:20px;margin:0}
+dialog.doc table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;margin-top:4px}
+dialog.doc th,dialog.doc td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;color:var(--sub)}
+dialog.doc th{color:#fff;font-weight:800}
+dialog.doc a{color:#C4B5FD}
+dialog.doc code{font-size:12px;word-break:break-all;color:#fff}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}
 .sheet.on{display:flex}
 .sheet .box{width:min(100%,420px);max-height:100%;overflow:auto;background:#16161d;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
@@ -163,7 +184,7 @@ a.main:hover{background:#1D4ED8}
 
 <!-- 15 리캡시작 -->
 <section class="view" id="vStart" aria-labelledby="sTitle">
-  <div class="head"><b>신메뉴 얼리 리뷰<i>임시 이름</i></b></div>
+  <div class="head"><b>2026 버거 신메뉴 리캡<i>Beta</i></b></div>
   <div>
     <div class="fan" aria-hidden="true">
       <img src="images/burger-02.jpg" alt=""><img src="images/burger-06.jpg" alt=""><img src="images/burger-01.jpg" alt="">
@@ -171,17 +192,17 @@ a.main:hover{background:#1D4ED8}
     <div class="start">
       <p class="k">2026 버거 신메뉴 돌아보기</p>
       <h1 id="sTitle">올해 버거 신메뉴, 몇 개나 먹어 봤어요?</h1>
-      <p class="d">10개를 한 장씩 넘기며 골라요. 가입 없이 1분이면 끝나요.</p>
+      <p class="d">7개를 한 장씩 넘기며 골라요. 가입 없이 1분이면 끝나요.</p>
       <div class="go" id="go"></div>
     </div>
   </div>
-  <div class="foot fine"><span>브랜드와 관계없는 팬 제작</span><span>권리 침해 신고</span><span>개인정보 처리방침</span><span>시작 화면 사진은 Unsplash 참고 이미지 · 카드 사진은 브랜드 공개 이미지</span></div>
+  <div class="foot fine"><span>브랜드와 관계없는 팬 제작</span><button class="lk" data-doc="dRights">권리 침해 신고</button><button class="lk" data-doc="dPrivacy">개인정보 처리방침</button><span>시작 화면 사진은 Unsplash 참고 이미지 · 카드 사진은 브랜드 공개 이미지</span></div>
 </section>
 
 <!-- 16 리캡평가 -->
 <section class="view" id="vSwipe" aria-label="리캡 평가">
   <div>
-    <div class="head"><button class="x" id="sClose" aria-label="리캡 시작 화면으로">✕</button><span class="count" id="count">1 / 10</span></div>
+    <div class="head"><button class="x" id="sClose" aria-label="리캡 시작 화면으로">✕</button><span class="count" id="count">1 / 7</span></div>
     <div class="bar" id="bar" aria-hidden="true"></div>
     <p class="q">올해 먹어 본 버거, 또 먹을래요?</p>
   </div>
@@ -201,20 +222,19 @@ a.main:hover{background:#1D4ED8}
 
 <!-- 17 리캡리포트 -->
 <section class="view" id="vReport" aria-labelledby="rTitle">
-  <div class="head"><button class="x" id="rClose" aria-label="리캡 시작 화면으로">✕</button><span class="fine">결과는 이 기기에만 남아요</span></div>
+  <div class="head"><button class="x" id="rClose" aria-label="리캡 시작 화면으로">✕</button><span class="fine">결과는 이름 없이 통계로 모여요</span></div>
   <h1 class="rtitle" id="rTitle">리포트가 나왔어요</h1>
   <div>
     <article class="poster" id="poster" aria-label="나의 2026 버거 신메뉴 리포트"></article>
     <div class="share" id="share">
       <button class="save" id="bSave">사진으로 저장하기</button>
-      <button class="kakao" id="bKakao">카카오톡으로 보내기</button>
     </div>
     <div class="short" id="short"></div>
   </div>
   <div>
     <div class="toSvc" id="toSvc"></div>
     <button class="txt restart" id="bRestart">처음부터 다시 하기</button>
-    <p class="fine" style="text-align:center;margin-top:6px">참여자 비교 숫자는 시험용 예시예요. 참여자가 적은 메뉴는 판매량 기사·후기로 정한 기준값을 함께 써요.</p>
+    <p class="fine" id="statNote" style="text-align:center;margin-top:6px">참여자 통계를 불러오는 중이에요. 불러오지 못하면 판매량 기사·후기로 정한 기준값으로만 계산해요.</p>
   </div>
 </section>
 
@@ -223,8 +243,61 @@ a.main:hover{background:#1D4ED8}
   <p>메뉴 이름, 브랜드 이름, 상표는 각 권리자의 것이며 어떤 메뉴인지 알아볼 수 있게 하려는 목적으로만 적었습니다.</p>
   <p>카드 사진은 각 브랜드가 공식 페이지·보도자료로 공개한 이미지를 이 페이지에 저장하지 않고 원래 주소에서 그대로 불러와 보여 줍니다. 내려받거나 고치지 않았고, 사진마다 출처를 적었습니다. 공식 페이지를 찾지 못한 3개는 브랜드가 언론에 제공한 사진을 기사 주소에서 불러옵니다. 사진을 불러오지 못하면 Unsplash 참고 이미지가 대신 보입니다.</p>
   <p>판매량과 후기 내용은 출처를 밝힌 기사와 공개 글을 짧게 요약한 것이며, 리포트의 판정은 이용자 개인 의견입니다.</p>
+  <p>7개를 모두 고르면 판정과 캐릭터 이름이 이름·연락처 없이 통계로 저장됩니다. 같은 기기를 알아보는 무작위 번호와, 너무 많은 제출을 막기 위한 접속 주소의 암호화 값만 함께 저장합니다.</p>
+  <p><button class="lk" data-doc="dPrivacy">개인정보 처리방침</button> · <button class="lk" data-doc="dRights">권리 침해 신고</button></p>
   <p>권리자께서 수정이나 삭제를 원하시면 알려 주세요. 확인하는 대로 고치거나 내리겠습니다. 문의: <a href="mailto:bankharjude@gmail.com" style="color:inherit">bankharjude@gmail.com</a></p>
 </footer>
+<dialog class="doc" id="dPrivacy" aria-labelledby="dPrivacyT">
+  <div class="dhead"><h2 id="dPrivacyT">개인정보 처리방침</h2><button class="x" data-close aria-label="닫기">✕</button></div>
+  <p class="fine">2026 버거 신메뉴 리캡(Beta) · 시행일 2026년 12월 10일</p>
+  <h3>1. 어떤 정보를 왜 모으나요</h3>
+  <table><thead><tr><th>모으는 정보</th><th>언제</th><th>왜</th></tr></thead><tbody>
+    <tr><td>메뉴 7개 판정(또 먹을래·한 번이면 됨·안 먹어 봄), 나온 캐릭터 이름</td><td>7개를 모두 골랐을 때 1번</td><td>메뉴별 통계, 리포트의 "남들과 같은 선택" 계산</td></tr>
+    <tr><td>기기 구분 번호(이 기기에서 만든 무작위 번호를 서버에서 암호화한 값)</td><td>위와 같음</td><td>같은 기기의 중복 제출 구분</td></tr>
+    <tr><td>접속 주소(IP)를 암호화한 값</td><td>위와 같음</td><td>같은 곳에서 너무 많이 보내는 것 막기</td></tr>
+    <tr><td>이메일 주소, 동의 여부(수집·이용, 광고성 정보 수신), 기기 구분 번호·접속 주소의 암호화 값</td><td>알림을 신청할 때</td><td>신메뉴 출시 소식 메일 보내기, 너무 많은 신청 막기</td></tr>
+  </tbody></table>
+  <p>이름, 전화번호, 로그인 정보는 모으지 않습니다.</p>
+  <h3>2. 이 기기에 남는 것</h3>
+  <p>진행 중인 판정, 기기 구분 번호, 알림 신청 이메일과 취소용 번호는 브라우저 저장 공간(localStorage)에도 남습니다. 브라우저의 사이트 데이터를 지우면 함께 지워집니다.</p>
+  <h3>3. 얼마나 보관하나요</h3>
+  <p>알림 이메일은 "알림 그만 받기"를 누르면 바로 지웁니다. 그 밖의 정보와 남은 이메일은 시험판이 끝나면 지웁니다. 그 전이라도 요청하면 지웁니다.</p>
+  <h3>4. 누구에게 맡기거나 주나요</h3>
+  <p>다른 회사나 사람에게 주지 않습니다. 저장은 Supabase(Supabase Inc., 미국 회사)에 맡기며, 저장 위치는 서울 지역입니다.</p>
+  <p>카드 사진은 각 브랜드·언론사 주소에서 불러오기 때문에, 사진을 불러올 때 그 사이트에 이 기기의 접속 정보가 전달될 수 있습니다.</p>
+  <h3>5. 지우거나 보고 싶을 때</h3>
+  <p>아래 메일로 "이 기기 번호"와 함께 요청해 주세요. 이 번호로 저장된 판정을 찾아 지웁니다.</p>
+  <p class="dev">이 기기 번호: <code id="devId">-</code></p>
+  <h3>6. 만 14세 미만</h3>
+  <p>만 14세 미만은 알림 이메일을 신청할 수 없습니다.</p>
+  <h3>7. 문의</h3>
+  <p><a href="mailto:bankharjude@gmail.com">bankharjude@gmail.com</a></p>
+</dialog>
+<dialog class="doc" id="dRights" aria-labelledby="dRightsT">
+  <div class="dhead"><h2 id="dRightsT">권리 침해 신고</h2><button class="x" data-close aria-label="닫기">✕</button></div>
+  <p class="fine">상표·사진·글 등 권리를 가진 분을 위한 안내입니다.</p>
+  <h3>1. 이 페이지가 쓰는 것</h3>
+  <ul>
+    <li>메뉴 이름과 브랜드 이름: 어떤 메뉴인지 알아보게 하려는 목적으로만 씀</li>
+    <li>카드 사진: 브랜드 공식 페이지·보도자료 이미지를 저장하지 않고 원래 주소에서 불러옴. 사진마다 출처 표시</li>
+    <li>판매량·후기: 출처가 있는 기사와 공개 글을 짧게 요약</li>
+  </ul>
+  <h3>2. 신고하는 법</h3>
+  <p>아래 메일로 다음 내용을 보내 주세요.</p>
+  <ul>
+    <li>문제가 된 부분(메뉴 이름, 사진, 문구 등)</li>
+    <li>권리를 가진 근거(권리자 이름 또는 대리 관계)</li>
+    <li>원하는 조치(내리기, 고치기, 출처 바꾸기)와 답장 받을 연락처</li>
+  </ul>
+  <h3>3. 처리 순서</h3>
+  <ol>
+    <li>메일을 받으면 해당 사진·문구를 먼저 내립니다(임시 조치).</li>
+    <li>내용을 확인한 뒤 고치거나 계속 내린 상태로 둡니다.</li>
+    <li>처리 결과를 메일로 알려 드립니다.</li>
+  </ol>
+  <h3>4. 신고 메일</h3>
+  <p><a href="mailto:bankharjude@gmail.com?subject=%5B%EA%B6%8C%EB%A6%AC%20%EC%B9%A8%ED%95%B4%20%EC%8B%A0%EA%B3%A0%5D%202026%20%EB%B2%84%EA%B1%B0%20%EC%8B%A0%EB%A9%94%EB%89%B4%20%EB%A6%AC%EC%BA%A1">bankharjude@gmail.com</a></p>
+</dialog>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
   <div class="box">
     <h2 id="shTitle" style="font-size:18px">리포트 그림</h2>
@@ -237,26 +310,29 @@ a.main:hover{background:#1D4ED8}
 
 <script>
 {
-  /* 운영자가 고른 리캡 메뉴 10개: 2026년 실제 신메뉴. 사진은 실제 메뉴 사진이 아닌 일반 버거 참고 이미지.
-     pa·pn = 리캡 참여자 판정(시험용 예시 숫자). base = 판매량 기사·후기로 미리 정한 기준값(또 먹을래 %),
+  /* 운영자가 고른 리캡 메뉴 7개(2026-12-10 사용자 결정, 10개에서 고추장 버터·통다리·고스트페퍼 뺌): 2026년 실제 신메뉴. 사진은 실제 메뉴 사진이 아닌 일반 버거 참고 이미지.
+     pa·pn = 리캡 참여자 판정(처음엔 0, 페이지를 열 때 Supabase 실제 합계로 바뀜). base = 판매량 기사·후기로 미리 정한 기준값(또 먹을래 %),
      근거는 메뉴근거.md. t = 맛 종류 (후기·출시 기사 기준).
      u = 공식 이미지를 볼 수 있는 브랜드 공식 페이지(uk:'off'), 못 찾으면 출시 기사(uk:'news'). 공식 이미지는 내려받지 않고 연결만 함.
      kw = 카드에 붙는 맛 키워드 (공식 설명·출시 기사·후기에서 뽑음, 메뉴근거.md 8장).
      img = 카드 사진: 브랜드가 공개한 이미지를 원래 주소에서 그대로 불러옴(저장·수정 없음), ic = 사진 출처. 못 불러오면 참고 이미지로 바뀜 */
   const MENUS = [
-    {n:'둠징거',b:'KFC',m:11,c:'amirali mirhashemian',pa:63,pn:19,base:58,t:['치킨','이색'],u:'https://www.kfckorea.com/promotion/newMenu/detail/1135',uk:'off',img:'https://www.kfckorea.com/nas/event/2026/11/04/SRTzLnqmgoHg.jpg',ic:'KFC 공식 신메뉴 안내',kw:['블랙 번','치킨 필렛','할라피뇨 소스','스모키 바비큐']},
-    {n:'빅아치',b:'맥도날드',m:10,c:'Adam Bartoszewicz',pa:55,pn:274,base:60,t:['소고기'],u:'https://www.mcdonalds.co.kr/kor/press/detail/656/2',uk:'off',img:'https://www.mcdonalds.co.kr/upload/2026/11/11.5_%EB%B3%B4%EB%8F%84%EC%82%AC%EC%A7%84.jpg',ic:'맥도날드 공식 보도사진',kw:['더블 패티','화이트 체다 3장','크리스피 어니언','빅 사이즈']},
-    {n:'맥스파이시 고추장 버터',b:'맥도날드',m:9,c:'Giuliana Catachura',pa:46,pn:256,base:50,t:['치킨','매운맛'],u:'https://www.mcdonalds.co.kr/kor/promotion/detail/9EDB98',uk:'off',img:'https://www.mcdonalds.co.kr/upload/2026/11/promo_1.jpg',ic:'맥도날드 공식 프로모션',kw:['닭가슴살 패티','고추장 버터 소스','매콤 고소']},
-    {n:'리아 두툼새우',b:'롯데리아',m:9,c:'Máté Dudás',pa:57,pn:412,base:60,t:['해산물'],u:'https://www.lotteeatz.com/event/main/selectEvent/17780',uk:'off',img:'https://img.lotteeatz.com/upload/product/2026/07/15/20260715141202435_8.png',ic:'롯데이츠 공식 메뉴 이미지',kw:['두툼 새우 패티','탱글한 식감','새우 풍미']},
-    {n:'리아 불고기 레드',b:'롯데리아',m:9,c:'Lukas Bee.',pa:58,pn:12,base:58,t:['매운맛'],u:'https://www.lotteeatz.com/event/main/selectEvent/18102',uk:'off',img:'https://img.lotteeatz.com/upload/event/CONTENT_IMG/2026/09/02/20260902151325260_8.jpg',ic:'롯데이츠 공식 출시 이벤트',kw:['불고기 패티','청양고추 매운맛','감자채전 토핑','매콤달콤']},
-    {n:'충주 찰옥수수 치즈 크로켓 버거',b:'맥도날드',m:7,c:'Stanley Kustamin',pa:52,pn:530,base:60,t:['이색'],u:'https://www.yna.co.kr/view/AKR20260708119900030',uk:'news',img:'https://img1.yna.co.kr/etc/inner/KR/2026/07/08/AKR20260708119900030_01_i_P4.jpg',ic:'한국맥도날드 제공 · 연합뉴스',kw:['충주 찰옥수수','치즈 크로켓','단짠']},
-    {n:'보일링 씨푸드 버거',b:'버거킹',m:7,c:'LOGAN WEAVER',pa:61,pn:301,base:65,t:['해산물'],u:'https://mobile.newsis.com/view/NISX20260727_0003724599',uk:'news',img:'https://img1.newsis.com/2026/07/27/NISI20260727_0002196690_web.jpg',ic:'버거킹 제공 · 뉴시스',kw:['씨푸드 패티','통새우','직화 소고기 패티','버터갈릭·디아블로']},
-    {n:'스모크 비프립 와퍼',b:'버거킹',m:4,c:'Robert Euro Djojoseputro',pa:64,pn:388,base:65,t:['소고기'],u:'https://www.foodbank.co.kr/news/articleView.html?idxno=67874',uk:'news',img:'https://www.foodbank.co.kr/news/photo/202604/67874_28973_1212.jpg',ic:'버거킹 제공 · 식품외식경제',kw:['훈연 비프립','직화 패티','스모크 바비큐 소스']},
-    {n:'통다리 크리스피치킨버거',b:'롯데리아',m:1,c:'sk',pa:69,pn:466,base:70,t:['치킨','매운맛'],u:'https://www.lotteeatz.com/event/main/selectEvent/6768',uk:'off',img:'https://img.lotteeatz.com/upload/product/2026/10/27/20261027134726413_7.png',ic:'롯데이츠 공식 메뉴 이미지',kw:['통다리살','버터밀크 바삭','그릭랜치·파이어핫']},
-    {n:'고스트페퍼 살사 버거',b:'노브랜드 버거',m:1,c:'Lidye',pa:42,pn:24,base:48,t:['매운맛'],u:'https://www.shinsegaefood.com/company/pr/news_detail.sf?newsId=1395',uk:'off',img:'https://www.shinsegaefood.com/uimages/2025/12/30/01_%EC%8B%A0%EC%84%B8%EA%B3%84%ED%91%B8%EB%93%9C_NBB_%EA%B3%A0%EC%8A%A4%ED%8A%B8%ED%8E%98%ED%8D%BC_%EB%B2%84%EA%B1%B0_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg',ic:'신세계푸드 공식 보도자료 포스터',kw:['고스트페퍼 살사','스코빌 5203','더블 패티·치킨 2종']}
+    {key:'doom_zinger',n:'둠징거',f:1,b:'KFC',m:11,c:'amirali mirhashemian',pa:58,pn:0,base:58,t:['치킨','이색'],u:'https://www.kfckorea.com/promotion/newMenu/detail/1135',uk:'off',img:'https://www.kfckorea.com/nas/event/2026/11/04/SRTzLnqmgoHg.jpg',ic:'KFC 공식 신메뉴 안내',kw:['블랙 번','치킨 필렛','할라피뇨 소스','스모키 바비큐']},
+    {key:'big_arch',n:'빅아치',f:2,b:'맥도날드',m:10,c:'Adam Bartoszewicz',pa:60,pn:0,base:60,t:['소고기'],u:'https://www.mcdonalds.co.kr/kor/press/detail/656/2',uk:'off',img:'https://www.mcdonalds.co.kr/upload/2026/11/11.5_%EB%B3%B4%EB%8F%84%EC%82%AC%EC%A7%84.jpg',ic:'맥도날드 공식 보도사진',kw:['더블 패티','화이트 체다 3장','크리스피 어니언','빅 사이즈']},
+    {key:'ria_shrimp',n:'리아 두툼새우',f:4,b:'롯데리아',m:9,c:'Máté Dudás',pa:60,pn:0,base:60,t:['해산물'],u:'https://www.lotteeatz.com/event/main/selectEvent/17780',uk:'off',img:'https://img.lotteeatz.com/upload/product/2026/07/15/20260715141202435_8.png',ic:'롯데이츠 공식 메뉴 이미지',kw:['두툼 새우 패티','탱글한 식감','새우 풍미']},
+    {key:'ria_bulgogi_red',n:'리아 불고기 레드',f:5,b:'롯데리아',m:9,c:'Lukas Bee.',pa:58,pn:0,base:58,t:['매운맛'],u:'https://www.lotteeatz.com/event/main/selectEvent/18102',uk:'off',img:'https://img.lotteeatz.com/upload/event/CONTENT_IMG/2026/09/02/20260902151325260_8.jpg',ic:'롯데이츠 공식 출시 이벤트',kw:['불고기 패티','청양고추 매운맛','감자채전 토핑','매콤달콤']},
+    {key:'chungju_corn',n:'충주 찰옥수수 치즈 크로켓 버거',f:6,b:'맥도날드',m:7,c:'Stanley Kustamin',pa:60,pn:0,base:60,t:['이색'],u:'https://www.yna.co.kr/view/AKR20260708119900030',uk:'news',img:'https://img1.yna.co.kr/etc/inner/KR/2026/07/08/AKR20260708119900030_01_i_P4.jpg',ic:'한국맥도날드 제공 · 연합뉴스',kw:['충주 찰옥수수','치즈 크로켓','단짠']},
+    {key:'boiling_seafood',n:'보일링 씨푸드 버거',f:7,b:'버거킹',m:7,c:'LOGAN WEAVER',pa:65,pn:0,base:65,t:['해산물'],u:'https://mobile.newsis.com/view/NISX20260727_0003724599',uk:'news',img:'https://img1.newsis.com/2026/07/27/NISI20260727_0002196690_web.jpg',ic:'버거킹 제공 · 뉴시스',kw:['씨푸드 패티','통새우','직화 소고기 패티','버터갈릭·디아블로']},
+    {key:'smoke_beefrib',n:'스모크 비프립 와퍼',f:8,b:'버거킹',m:4,c:'Robert Euro Djojoseputro',pa:65,pn:0,base:65,t:['소고기'],u:'https://www.foodbank.co.kr/news/articleView.html?idxno=67874',uk:'news',img:'https://www.foodbank.co.kr/news/photo/202604/67874_28973_1212.jpg',ic:'버거킹 제공 · 식품외식경제',kw:['훈연 비프립','직화 패티','스모크 바비큐 소스']}
   ];
   const N = MENUS.length, MIN_CMP = 30, MIN_FULL = 3;
   const SERVICE = 'https://claude.ai/artifact/5bBDfR7GScHvz91gmKeZUR';
+  /* 통계 저장: Supabase (프로젝트 fnb-viral-lab). 공개용 키라 페이지에 넣어도 됨. 낱개 판정은 읽을 수 없고, 메뉴별 합계만 받음 */
+  const SUPA = 'https://xbsoyplrrqaukdchrhye.supabase.co', SUPA_KEY = 'sb_publishable_2Km8H-9GGMVELMK3afyXbA_6AhEGs3e';
+  const rpc = (fn, body) => fetch(`${SUPA}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {apikey: SUPA_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body || {})})
+    .then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const DEVICE = (() => { try { let d = localStorage.getItem('elr_device'); if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)); localStorage.setItem('elr_device', d); } return d; } catch (e) { return 'nostore-' + Date.now(); } })();
+  let LIVE = false;
   const LABEL = {again:'또 먹을래', once:'한 번이면 됨', skip:'안 먹어 봄'};
   const KEY = 'elr_recap_v2';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -264,7 +340,8 @@ a.main:hover{background:#1D4ED8}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 상태: picks[i] = null | again | once | skip, hist = 고른 순서(되돌리기용) */
-  let st = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.picks) && s.picks.length === N) return s; } catch (e) {} return {picks: Array(N).fill(null), hist: []}; })();
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+  let st = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.picks) && s.picks.length === N) { if (!s.run) s.run = uid(); return s; } } catch (e) {} return {picks: Array(N).fill(null), hist: [], run: uid()}; })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const queue = () => st.picks.map((p, i) => p === null ? i : -1).filter(i => i >= 0);
   const filled = () => st.picks.filter(p => p !== null).length;
@@ -290,7 +367,7 @@ a.main:hover{background:#1D4ED8}
       go.innerHTML = '<button class="main" id="gStart">리캡 시작하기</button>';
       $('gStart').onclick = () => show('vSwipe');
     } else if (queue().length === 0) {
-      go.innerHTML = '<div class="resume">10개를 모두 골랐어요<span>지난번 리포트를 다시 볼 수 있어요</span></div><button class="main" id="gRep">내 리포트 보기</button><button class="txt" id="gNew">처음부터</button>';
+      go.innerHTML = `<div class="resume">${N}개를 모두 골랐어요<span>지난번 리포트를 다시 볼 수 있어요</span></div><button class="main" id="gRep">내 리포트 보기</button><button class="txt" id="gNew">처음부터</button>`;
       $('gRep').onclick = () => show('vReport');
       $('gNew').onclick = reset;
     } else {
@@ -300,12 +377,13 @@ a.main:hover{background:#1D4ED8}
       $('gNew').onclick = reset;
     }
   };
-  const reset = () => { st = {picks: Array(N).fill(null), hist: []}; save(); show('vSwipe'); };
+  const reset = () => { st = {picks: Array(N).fill(null), hist: [], run: uid()}; save(); show('vSwipe'); };
 
   /* ---------- 16 평가 ---------- */
   const deck = $('deck'), bar = $('bar');
   bar.innerHTML = MENUS.map(() => '<span></span>').join('');
-  const fb = i => `images/burger-${String(i + 1).padStart(2, '0')}.jpg`;
+  bar.style.gridTemplateColumns = `repeat(${N},minmax(0,1fr))`;
+  const fb = i => `images/burger-${String(MENUS[i].f).padStart(2, '0')}.jpg`;
   const cardHTML = (m, i) => `<img class="bg" src="${esc(m.img)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" draggable="false" onerror="this.remove()"><img class="fit" src="${esc(m.img)}" alt="${esc(m.n)} 공식 이미지" referrerpolicy="no-referrer" draggable="false" onerror="this.onerror=null;this.className='';this.src='${fb(i)}';this.alt='참고 이미지';this.parentNode.querySelector('.ref').textContent='참고 이미지 · ${esc(m.c)}'"><span class="ref">사진 · ${esc(m.ic)}</span><span class="stamp again">또 먹을래</span><span class="stamp once">한 번이면 됨</span><span class="stamp skip">안 먹어 봤어요</span><div class="info"><h2>${esc(m.n)}</h2><p>${esc(m.b)} · 2026년 ${m.m}월</p><ul class="kw" aria-label="맛 키워드">${m.kw.map(k => `<li>${esc(k)}</li>`).join('')}</ul><a class="off" href="${esc(m.u)}" target="_blank" rel="noopener">${m.uk === 'off' ? '공식 이미지 보기' : '출시 기사 보기'} ↗</a></div>`;
   let cards = [];
   const stack = () => cards.forEach((c, d) => {
@@ -355,17 +433,18 @@ a.main:hover{background:#1D4ED8}
     dx = e.clientX - sx; dy = e.clientY - sy;
     cur.style.transform = `translate(${dx}px,${dy * .4}px) rotate(${dx / 18}deg)`;
     const k = Math.min(1, Math.abs(dx) / 110);
-    cur.querySelector('.stamp.again').style.opacity = dx < 0 ? k : 0;
-    cur.querySelector('.stamp.once').style.opacity = dx > 0 ? k : 0;
-    cur.querySelector('.stamp.skip').style.opacity = dy > 40 && Math.abs(dx) < 60 ? Math.min(1, (dy - 40) / 80) : 0;
+    cur.querySelector('.stamp.again').style.opacity = dx < 0 && Math.abs(dx) > Math.abs(dy) ? k : 0;
+    cur.querySelector('.stamp.once').style.opacity = dx > 0 && Math.abs(dx) > Math.abs(dy) ? k : 0;
+    cur.querySelector('.stamp.skip').style.opacity = dy > 40 && dy > Math.abs(dx) * 1.2 ? Math.min(1, (dy - 40) / 80) : 0;
   });
   const endDrag = () => {
     if (!dragging) return;
     dragging = false; cur.classList.remove('drag');
     const v = Math.abs(dx) / Math.max(1, performance.now() - t0);
-    if (dx < -110 || (dx < -40 && v > .6)) decide('again');
-    else if (dx > 110 || (dx > 40 && v > .6)) decide('once');
-    else if (dy > 140 && Math.abs(dx) < 80) decide('skip');
+    const ax = Math.abs(dx), ay = Math.abs(dy);
+    if (dy > 140 && dy > ax * 1.2) decide('skip');
+    else if (ax > ay && (dx < -110 || (dx < -40 && v > .6))) decide('again');
+    else if (ax > ay && (dx > 110 || (dx > 40 && v > .6))) decide('once');
     else { cur.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0); stack(); }
   };
   deck.addEventListener('pointerup', endDrag);
@@ -413,7 +492,19 @@ a.main:hover{background:#1D4ED8}
     if (eaten.length < MIN_FULL) out.push({t: r >= .7 ? '먹어 본 메뉴 대부분을 또 먹고 싶어 하는 너그러운 입맛이에요' : r <= .3 ? '또 먹을 메뉴는 아껴 고르는 꼼꼼한 입맛이에요' : '또 먹을래와 한 번이면 됨이 반반쯤으로 나뉘었어요', k: 'n'});
     const top = eaten.filter(x => x.m.m === hi && x.p === 'again')[0];
     if (top) out.push({t: `가장 최근에 반한 버거는 ${top.m.m}월의 ${top.m.n}`, k: 'a'});
-    return out.slice(0, 6);
+    eaten.forEach(x => {
+      const c = crowdOf(x.m), nm = x.m.n;
+      if (c === 'split' && x.p === 'again') out.push({t: `${nm}${josa(nm, '은', '는')} 의견이 갈린 메뉴인데, 나는 또 먹을래`, k: 'a'});
+      else if (c === 'again' && x.p === 'once') out.push({t: `${nm}${josa(nm, '은', '는')} 대세가 또 먹을래인데, 나는 한 번이면 충분`, k: 'o'});
+      else if (c === 'again' && x.p === 'again') out.push({t: `${nm}${josa(nm, '은', '는')} 남들도 나도 또 먹을래`, k: 'a'});
+      else if (c === 'split' && x.p === 'once') out.push({t: `${nm}${josa(nm, '은', '는')} 의견이 갈린 메뉴, 나는 한 번이면 충분`, k: 'o'});
+    });
+    const sk = MENUS.filter((m, i) => st.picks[i] === 'skip').sort((x, y) => eff(y) - eff(x))[0];
+    if (sk) out.push({t: `안 먹어 본 메뉴 중 평이 가장 좋은 건 ${sk.n}`, k: 'n'});
+    const tags = {}; eaten.forEach(x => x.m.t.forEach(t => { tags[t] = (tags[t] || 0) + 1; }));
+    const tg = Object.entries(tags).sort((x, y) => y[1] - x[1])[0];
+    if (tg && tg[1] >= 2) out.push({t: `먹어 본 신메뉴 중 ${tg[0]} 메뉴가 ${tg[1]}개로 가장 많아요`, k: 'n'});
+    return out;
   };
   /* 대세 판단: 참여자 판정과 기준값(base, 참여자 30명 몫)을 섞은 값. 55% 이상 = 또 먹을래 대세, 45% 이하 = 한 번이면 됨 대세, 사이 = 의견이 갈린 메뉴 */
   const BASE_W = 30;
@@ -446,12 +537,12 @@ a.main:hover{background:#1D4ED8}
     const same = cmp.filter(x => crowdOf(x.m) === x.p).length;
     const crowd = cmp.length < 2 || same / cmp.length >= .6;
     const main = MAIN[(up ? 'a' : 'o') + (crowd ? 's' : 'd')];
-    const meta = cmp.length >= 2 ? `대세가 있는 메뉴 ${cmp.length}개 중 ${same}개가 같은 쪽` : '';
+    const meta = cmp.length >= 2 ? `${cmp.length}개 중 ${same}개는 남들과 같은 선택` : '';
 
     let taste = null, best = 0;
     TASTE.forEach(([k, n, t]) => {
       const inK = eaten.filter(x => x.m.t.includes(k)), a = inK.filter(x => x.p === 'again').length;
-      if (a >= 2 && a * 2 >= inK.length && a > best) { best = a; taste = {n, t}; }
+      if (a >= 2 && a * 2 >= inK.length && a > best) { best = a; taste = {k, n, t}; }
     });
 
     const avgAll = avg(MENUS.map(eff));
@@ -468,57 +559,149 @@ a.main:hover{background:#1D4ED8}
     for (const f of subs) { sub = f(); if (sub) break; }
     return {main, sub: sub || null, taste, meta, keep: false};
   };
+  /* 실제 참여자 통계로 pa·pn을 바꿈. 못 불러오면 예시 숫자 그대로 */
+  const applyStats = data => {
+    if (!data || !Array.isArray(data.menus)) return;
+    data.menus.forEach(r => { const m = MENUS.find(x => x.key === r.key); if (!m) return;
+      const n = (r.again || 0) + (r.once || 0); m.pn = n; m.pa = n ? Math.round(r.again / n * 100) : m.base; });
+    LIVE = true; $('statNote').textContent = `참여자 숫자는 리캡 참여자 ${data.runs}명의 실제 집계예요. 참여자가 적은 메뉴는 판매량 기사·후기로 정한 기준값을 함께 써요.`;
+    if ($('vReport').classList.contains('on')) drawReport();
+  };
+  const loadStats = () => rpc('get_recap_stats').then(applyStats).catch(() => { if (!LIVE) $('statNote').textContent = '참여자 통계를 불러오지 못해 판매량 기사·후기로 정한 기준값으로만 계산했어요.'; });
+  let sending = null;
+  const submitRun = () => {
+    if (queue().length || st.sent === st.run || sending === st.run) return;
+    sending = st.run;
+    const picks = {}; MENUS.forEach((m, i) => { picks[m.key] = st.picks[i]; });
+    const ch = character(), result = {main: ch.main.n, sub: ch.sub ? ch.sub.n : null, taste: ch.taste ? ch.taste.n : null};
+    const run = st.run;
+    rpc('submit_recap', {p_run: run, p_device: DEVICE, p_picks: picks, p_result: result})
+      .then(() => { sending = null; if (st.run === run) { st.sent = run; save(); } loadStats(); })
+      .catch(() => { sending = null; });
+  };
   const posterData = () => {
     const a = cnt('again'), o = cnt('once'), e = a + o;
     return {a, o, e, ap: e ? Math.round(a / e * 100) : 0, ls: lines(), ch: character()};
   };
+  /* 결과 카드: 캐릭터마다 바탕색과 물결 틀, 입맛마다 입체 버거 */
+  const LOOK = {
+    '대세 탑승러': {bg: '#A9A7F8', k: 8, a: .055},
+    '비주류 맛잘알': {bg: '#F6A8DD', k: 5, a: .09},
+    '냉철한 맛 평론러': {bg: '#D4EF7A', k: 6, a: .04},
+    '마이웨이 미식러': {bg: '#F3EA5F', k: 12, a: .035},
+    '아는 맛 원툴': {bg: '#F9A36B', k: 4, a: .06}
+  };
+  const blobPath = (k, a, cx, cy, rx, ry) => {
+    let d = '';
+    for (let i = 0; i <= 240; i++) {
+      const t = i / 240 * Math.PI * 2, r = 1 + a * Math.sin(k * t);
+      d += (i ? 'L' : 'M') + (cx + Math.cos(t) * rx * r).toFixed(1) + ' ' + (cy + Math.sin(t) * ry * r).toFixed(1);
+    }
+    return d + 'Z';
+  };
+  const burgerSVG = v => {
+    const bun = v === '이색' ? ['#5B5B66', '#2B2B33', '#15151A'] : ['#FFD08A', '#F29A45', '#C9702A'];
+    const pat = v === '치킨' ? ['#F6C25A', '#C97F22'] : v === '해산물' ? ['#FFAE7E', '#E1643C'] : ['#8C4E2C', '#4E2612'];
+    let lettuce = 'M16 104';
+    for (let i = 0; i <= 14; i++) lettuce += ` Q${23 + i * 14.4} ${i % 2 ? 96 : 120} ${30 + i * 14.4} 106`;
+    const seeds = [[78, 40, -20], [104, 30, 10], [132, 32, -8], [158, 42, 22], [92, 58, 15], [122, 52, -12], [150, 62, 8], [70, 64, -30], [176, 66, 25]]
+      .map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="5.5" ry="3" transform="rotate(${r} ${x} ${y})" fill="${v === '이색' ? '#E9E9EF' : '#FFF3D2'}"/>`).join('');
+    const sauce = v === '매운맛' ? '<path d="M44 150 q7 22 14 0Z M104 152 q8 26 16 0Z M158 150 q7 20 14 0Z M192 148 q5 14 10 0Z" fill="#E2312A"/>' : '';
+    return `<svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+      <radialGradient id="gb" cx=".38" cy=".25" r=".85"><stop offset="0" stop-color="${bun[0]}"/><stop offset=".55" stop-color="${bun[1]}"/><stop offset="1" stop-color="${bun[2]}"/></radialGradient>
+      <linearGradient id="gbb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bun[1]}"/><stop offset="1" stop-color="${bun[2]}"/></linearGradient>
+      <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pat[0]}"/><stop offset="1" stop-color="${pat[1]}"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8BDB5E"/><stop offset="1" stop-color="#3E9B2F"/></linearGradient>
+      <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#F5B323"/></linearGradient>
+      <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B57"/><stop offset="1" stop-color="#C8322A"/></linearGradient></defs>
+      <path d="M30 166 H210 Q219 166 216 178 Q208 200 178 202 H62 Q32 200 24 178 Q21 166 30 166Z" fill="url(#gbb)"/>
+      <rect x="18" y="132" width="204" height="38" rx="19" fill="url(#gp)"/>
+      <ellipse cx="96" cy="141" rx="60" ry="4" fill="#fff" opacity=".18"/>
+      <path d="M24 122 H216 L212 138 H190 L178 160 L166 138 H92 L78 164 L64 138 H28Z" fill="url(#gc)"/>
+      ${sauce}
+      <rect x="24" y="108" width="192" height="18" rx="9" fill="url(#gt)"/>
+      <path d="${lettuce} L224 116 H16Z" fill="url(#gl)"/>
+      <path d="M22 94 Q20 16 120 14 Q220 16 218 94 Q218 104 206 104 H34 Q22 104 22 94Z" fill="url(#gb)"/>
+      ${seeds}
+      <ellipse cx="84" cy="42" rx="30" ry="11" fill="#fff" opacity=".28" transform="rotate(-18 84 42)"/>
+    </svg>`;
+  };
+  /* 결과 카드 아래 목록: 인사이트 문장 3줄 (부캐 설명 → 리포트 문장 순, 겹치면 뺌) */
+  const insightsOf = (d, ch) => {
+    const all = [ch.sub && ch.sub.t, ...d.ls.map(l => l.t)].filter(Boolean), out = [], used = new Set();
+    all.forEach(t => { const ms = MENUS.filter(m => t.includes(m.n)).map(m => m.n); if (ms.some(n => used.has(n)) || out.includes(t)) return; ms.forEach(n => used.add(n)); out.push(t); });
+    return out.slice(0, 3);
+  };
+  const labelOf = ch => [ch.sub && '부캐 ' + ch.sub.n, ch.taste && '입맛 ' + ch.taste.n].filter(Boolean).join('   /   ');
+  const posterLook = ch => LOOK[ch.main.n] || LOOK['대세 탑승러'];
+  const oneLine = (d, ch) => ch.sub ? ch.sub.t : ch.taste ? ch.taste.t : (d.ls[0] ? d.ls[0].t : '신메뉴를 먹어 보면 더 자세한 리포트가 나와요');
+  const twoLine = (d, ch) => { const f = oneLine(d, ch); const l = d.ls.find(x => x.t !== f); return l ? l.t : ''; };
   const drawReport = () => {
+    submitRun();
     const d = posterData(), full = d.e >= MIN_FULL, skipped = st.picks.map((p, i) => p === 'skip' ? i : -1).filter(i => i >= 0);
     const split = d.e ? `<div class="split" role="img" aria-label="또 먹을래 ${d.a}개, 한 번이면 됨 ${d.o}개"><i style="width:${d.ap}%"></i><s style="width:${100 - d.ap}%"></s></div><div class="lg"><span>또 먹을래 ${d.a}개</span><span>한 번이면 됨 ${d.o}개</span></div>` : '';
-    const ch = d.ch, nl = ch.sub && ch.taste ? 2 : 3;
-    $('poster').innerHTML = `<p class="pk">나의 2026 버거 캐릭터</p><h2 class="who">${esc(ch.main.n)}</h2><p class="desc">${esc(ch.main.t)}</p>${ch.meta ? `<p class="meta">${esc(ch.meta)}</p>` : ''}
-      ${ch.taste ? `<p class="taste"><b>입맛 · ${esc(ch.taste.n)}</b> ${esc(ch.taste.t)}</p>` : ''}
-      ${ch.sub ? `<div class="alt"><b>부캐 · ${esc(ch.sub.n)}</b>${esc(ch.sub.t)}</div>` : ''}${split}
-      <ul>${d.ls.slice(0, ch.keep ? 2 : nl).map(l => `<li class="${l.k}">${esc(l.t)}</li>`).join('') || '<li class="n">신메뉴를 먹어 보면 더 자세한 리포트가 나와요</li>'}</ul>
-      <div class="pf"><span>내 입맛 기준 개인 의견 · 팬 제작 · 브랜드와 관계없음</span><span>리캡 주소 (시험판)</span></div>`;
+    const ch = d.ch, lk = posterLook(ch), po = $('poster');
+    po.style.setProperty('--pbg', lk.bg);
+    po.innerHTML = `<div class="ptop"><span>나의 2026 버거 캐릭터</span><b>RECAP</b></div>
+      <div class="hero"><svg class="blob" viewBox="0 0 300 270" aria-hidden="true"><path d="${blobPath(lk.k, lk.a, 150, 135, 128, 118)}" fill="#FFFBF1"/></svg><div class="b3d">${burgerSVG(ch.taste ? ch.taste.k : '')}</div></div>
+      <h2 class="who">${esc(ch.main.n)}</h2>
+      ${ch.taste || ch.sub ? `<div class="tags">${ch.sub ? `<span>부캐 · ${esc(ch.sub.n)}</span>` : ''}${ch.taste ? `<span>입맛 · ${esc(ch.taste.n)}</span>` : ''}</div>` : ''}
+      <p class="desc">${esc(ch.main.t)}${ch.meta ? `<br>${esc(ch.meta)}` : ''}</p>
+      <ul class="rows">${insightsOf(d, ch).map(t => `<li>${esc(t)}</li>`).join('') || '<li class="none">신메뉴를 먹어 보면 더 자세한 리포트가 나와요</li>'}</ul>${split}
+      <div class="pf"><span class="pill">2026 버거 리캡</span><small>내 입맛 기준 개인 의견<br>팬 제작 · 브랜드와 관계없음</small></div>`;
     $('short').innerHTML = full ? '' : `<p class="fine" style="margin-bottom:8px">먹어 본 신메뉴를 ${MIN_FULL}개 이상 고르면 신메뉴 캐릭터가 나와요.</p>${skipped.length ? '<button class="sub" id="bRe">건너뛴 메뉴 다시 보기</button>' : ''}`;
-    if ($('bRe')) $('bRe').onclick = () => { skipped.forEach(i => { st.picks[i] = null; }); st.hist = st.hist.filter(i => st.picks[i] !== null); save(); show('vSwipe'); };
+    if ($('bRe')) $('bRe').onclick = () => { st.sent = null; skipped.forEach(i => { st.picks[i] = null; }); st.hist = st.hist.filter(i => st.picks[i] !== null); save(); show('vSwipe'); };
     $('toSvc').innerHTML = skipped.length
       ? `<h3>아직 못 먹어 본 신메뉴가 ${skipped.length}개 있어요</h3><p>먼저 먹은 사람들의 판정을 보고 다음 한 끼를 골라 보세요.</p><div class="chips">${skipped.map(i => `<span>${esc(MENUS[i].n)}</span>`).join('')}</div><a class="main" href="${SERVICE}" target="_blank" rel="noopener">서비스로 이동하기</a>`
       : notifyHTML();
     if (!skipped.length) bindNotify();
   };
-  /* 신메뉴 알림 이메일 받기 (시험판: 이 기기에만 저장, 실제 메일은 보내지 않음) */
+  /* 신메뉴 알림 이메일 받기: Supabase subscribe_notify로 저장, 취소는 신청 때 받은 번호(token)로 cancel_notify. 실제 메일 발송은 아직 없음 */
   const NKEY = 'elr_recap_notify';
   const getN = () => { try { return JSON.parse(localStorage.getItem(NKEY)); } catch (e) { return null; } };
   const mask = e => { const [u, d] = e.split('@'); return (u.length <= 2 ? u[0] + '*' : u.slice(0, 2) + '*'.repeat(Math.min(4, u.length - 2))) + '@' + d; };
   const notifyHTML = () => {
     const n = getN();
-    if (n && n.email) return `<h3>신메뉴 알림을 신청했어요</h3><p>${esc(mask(n.email))}로 다음 신메뉴 소식을 알려 드릴게요.</p><button class="sub" id="nCancel">알림 그만 받기</button><a class="txt svc" href="${SERVICE}" target="_blank" rel="noopener">서비스 둘러보기 ↗</a>`;
+    if (n && n.email && n.token) return `<h3>신메뉴 알림을 신청했어요</h3><p>${esc(mask(n.email))}로 다음 신메뉴 소식을 출시 전에 알려 드릴게요.</p><button class="sub" id="nCancel">알림 그만 받기</button><a class="txt svc" href="${SERVICE}" target="_blank" rel="noopener">서비스 둘러보기 ↗</a>`;
     return `<h3>다음 신메뉴가 나오면 알려드릴게요</h3><p>새 버거가 나오면 출시 전에 소식을 메일로 전해 드릴게요.</p>
       <form id="fNotify" novalidate>
         <label class="sr" for="nEmail">이메일 주소</label>
-        <input class="email" id="nEmail" type="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" required>
-        <label class="agree"><input type="checkbox" id="nAgree"> <span>(필수) 신메뉴 알림을 위한 이메일 수집·이용과 광고성 정보 수신에 동의해요</span></label>
-        <details class="terms"><summary>자세히 보기</summary><p>수집 항목: 이메일 주소<br>이용 목적: 신메뉴 출시 소식 메일 보내기<br>보관 기간: 알림을 그만 받거나 서비스가 끝나면 바로 삭제<br>동의하지 않을 수 있지만, 그러면 알림을 받을 수 없어요.</p></details>
+        <input class="email" id="nEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="이메일 주소" required>
+        <label class="agree"><input type="checkbox" id="nAgree"> <span>(필수) 만 14세 이상이며, 알림을 위한 이메일 수집·이용에 동의해요</span></label>
+        <label class="agree"><input type="checkbox" id="nAd"> <span>(필수) 신메뉴 소식 메일(광고성 정보) 수신에 동의해요</span></label>
+        <details class="terms"><summary>자세히 보기</summary><p>수집 항목: 이메일 주소<br>이용 목적: 신메뉴 출시 소식 메일 보내기<br>보관 기간: 알림을 그만 받으면 바로 삭제, 서비스가 끝나면 삭제<br>동의하지 않을 수 있지만, 그러면 알림을 받을 수 없어요. <button type="button" class="lk" data-doc="dPrivacy">개인정보 처리방침</button></p></details>
         <p class="nmsg" id="nMsg" role="alert"></p>
         <button class="main notify" type="submit">알림 받기</button>
       </form>
       <a class="txt svc" href="${SERVICE}" target="_blank" rel="noopener">서비스 둘러보기 ↗</a>`;
   };
+  const openDoc = id => { const d = $(id); if (!d) return; if (id === 'dPrivacy') $('devId').textContent = DEVICE; if (d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+  const bindDocs = root => root.querySelectorAll('[data-doc]').forEach(b => { if (b.dataset.bound) return; b.dataset.bound = 1; b.addEventListener('click', () => openDoc(b.dataset.doc)); });
   const bindNotify = () => {
+    bindDocs($('toSvc'));
     const f = $('fNotify');
     if (f) f.onsubmit = e => {
       e.preventDefault();
-      const v = $('nEmail').value.trim(), msg = $('nMsg');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { msg.textContent = '이메일 주소를 다시 확인해 주세요'; $('nEmail').focus(); return; }
-      if (!$('nAgree').checked) { msg.textContent = '알림을 받으려면 동의가 필요해요'; $('nAgree').focus(); return; }
-      try { localStorage.setItem(NKEY, JSON.stringify({email: v, at: new Date().toISOString()})); } catch (err) {}
-      $('toSvc').innerHTML = notifyHTML(); bindNotify();
-      toast('신청했어요. 시험판이라 실제 메일은 보내지 않아요');
+      const v = $('nEmail').value.trim(), msg = $('nMsg'), btn = f.querySelector('button[type=submit]');
+      if (v.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { msg.textContent = '이메일 주소를 다시 확인해 주세요'; $('nEmail').focus(); return; }
+      if (!$('nAgree').checked || !$('nAd').checked) { msg.textContent = '알림을 받으려면 두 가지 모두 동의가 필요해요'; (!$('nAgree').checked ? $('nAgree') : $('nAd')).focus(); return; }
+      const token = uid() + uid();
+      btn.disabled = true; msg.textContent = '';
+      rpc('subscribe_notify', {p_email: v, p_device: DEVICE, p_token: token.slice(0, 64), p_agree_collect: true, p_agree_ad: true})
+        .then(() => {
+          try { localStorage.setItem(NKEY, JSON.stringify({email: v, token: token.slice(0, 64), at: new Date().toISOString()})); } catch (err) {}
+          $('toSvc').innerHTML = notifyHTML(); bindNotify();
+          toast('신청했어요. 새 버거가 나오면 알려 드릴게요');
+        })
+        .catch(() => { btn.disabled = false; msg.textContent = '지금은 신청하지 못했어요. 잠시 뒤 다시 눌러 주세요'; });
     };
     const c = $('nCancel');
-    if (c) c.onclick = () => { try { localStorage.removeItem(NKEY); } catch (err) {} $('toSvc').innerHTML = notifyHTML(); bindNotify(); toast('알림 신청을 취소하고 이메일을 지웠어요'); };
+    if (c) c.onclick = () => {
+      const n = getN(); c.disabled = true;
+      rpc('cancel_notify', {p_email: n ? n.email : '', p_token: n ? n.token : ''})
+        .then(() => { try { localStorage.removeItem(NKEY); } catch (err) {} $('toSvc').innerHTML = notifyHTML(); bindNotify(); toast('알림 신청을 취소하고 이메일을 지웠어요'); })
+        .catch(() => { c.disabled = false; toast('지금은 취소하지 못했어요. 잠시 뒤 다시 눌러 주세요'); });
+    };
   };
   $('rClose').onclick = () => show('vStart');
   $('bRestart').onclick = reset;
@@ -530,61 +713,65 @@ a.main:hover{background:#1D4ED8}
     if (line) out.push(line);
     return out;
   };
-  const makeImage = () => {
-    const d = posterData(), W = 1080, H = 1920, P = 96;
+  const loadImg = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  const makeImage = async () => {
+    const d = posterData(), ch = d.ch, lk = posterLook(ch), W = 1080, H = 1920, u = W / 100;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const x = cv.getContext('2d'), F = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
-    const g = x.createLinearGradient(0, 0, W * .5, H); g.addColorStop(0, '#1a1d2b'); g.addColorStop(.45, '#101016'); g.addColorStop(1, '#3a1018');
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    const ch = d.ch, maxW = W - P * 2;
-    const nl = ch.sub && ch.taste ? 2 : 3;
-    let y;
-    x.fillStyle = 'rgba(255,255,255,.72)'; x.font = `800 36px ${F}`; x.fillText('나의 2026 버거 캐릭터', P, 170);
-    x.fillStyle = '#fff'; x.font = `900 104px ${F}`; y = 300;
-    wrap(x, ch.main.n, maxW).forEach(t => { x.fillText(t, P, y); y += 118; });
-    x.fillStyle = 'rgba(255,255,255,.72)'; x.font = `700 44px ${F}`; y += 4;
-    wrap(x, ch.main.t, maxW).forEach(t => { x.fillText(t, P, y); y += 62; });
-    if (ch.meta) { x.fillStyle = 'rgba(255,255,255,.5)'; x.font = `600 34px ${F}`; x.fillText(ch.meta, P, y + 6); y += 56; }
-    if (ch.taste) {
-      y += 40;
-      x.fillStyle = '#6EE7B7'; x.font = `900 36px ${F}`; x.fillText('입맛 · ' + ch.taste.n, P, y);
-      x.fillStyle = '#fff'; x.font = `600 40px ${F}`; y += 58;
-      wrap(x, ch.taste.t, maxW).forEach(t => { x.fillText(t, P, y); y += 56; });
-      y -= 30;
+    const x = cv.getContext('2d'), F = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif', INK = '#17171C', L = 7 * u, R = W - 7 * u, maxW = R - L;
+    x.fillStyle = lk.bg; x.fillRect(0, 0, W, H);
+    let y = 6.5 * u + 3.3 * u;
+    x.fillStyle = INK; x.font = `800 ${3.3 * u}px ${F}`; x.textBaseline = 'alphabetic'; x.fillText('나의 2026 버거 캐릭터', L, y);
+    x.font = `900 ${3.3 * u}px ${F}`; const rw = x.measureText('RECAP').width + 5.2 * u;
+    x.fillStyle = 'rgba(23,23,28,.9)'; x.beginPath(); x.roundRect(R - rw, y - 3.6 * u, rw, 4.8 * u, 2.4 * u); x.fill();
+    x.fillStyle = '#fff'; x.fillText('RECAP', R - rw + 2.6 * u, y);
+    const hx = (W - 74 * u) / 2, hy = y + 3 * u, hw = 74 * u, hh = 62 * u;
+    x.save(); x.translate(hx, hy); x.scale(hw / 300, hh / 270); x.fillStyle = '#FFFBF1'; x.fill(new Path2D(blobPath(lk.k, lk.a, 150, 135, 128, 118))); x.restore();
+    try {
+      const im = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(burgerSVG(ch.taste ? ch.taste.k : '')));
+      const bx = hx + hw * .08, by = hy + hh * .06, bw = hw * .84, bh = hh * .92, s2 = Math.min(bw / 240, bh / 210), dw = 240 * s2, dh = 210 * s2;
+      x.save(); x.shadowColor = 'rgba(0,0,0,.22)'; x.shadowBlur = 3 * u; x.shadowOffsetY = 3 * u;
+      x.drawImage(im, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh); x.restore();
+    } catch (e) {}
+    y = hy + hh + 1 * u + 2 * u;
+    x.fillStyle = INK; x.font = `900 ${10 * u}px ${F}`;
+    wrap(x, ch.main.n, maxW).forEach(t => { y += 9.4 * u; x.fillText(t, L, y); y += .6 * u; });
+    const tags = [ch.sub && '부캐 · ' + ch.sub.n, ch.taste && '입맛 · ' + ch.taste.n].filter(Boolean);
+    if (tags.length) {
+      y += 2.6 * u; let tx = L; x.font = `800 ${3.4 * u}px ${F}`; const th = 5.8 * u;
+      tags.forEach(t => { const tw = x.measureText(t).width + 5.6 * u;
+        if (tx + tw > R) { tx = L; y += th + 1.6 * u; }
+        x.fillStyle = 'rgba(255,255,255,.35)'; x.strokeStyle = INK; x.lineWidth = .45 * u;
+        x.beginPath(); x.roundRect(tx, y, tw, th, th / 2); x.fill(); x.stroke();
+        x.fillStyle = INK; x.fillText(t, tx + 2.8 * u, y + 4.1 * u); tx += tw + 1.6 * u; });
+      y += th;
     }
-    if (ch.sub) {
-      y += 30;
-      x.font = `600 40px ${F}`;
-      const sl = wrap(x, ch.sub.t, maxW - 72), bh = 48 + 60 + sl.length * 56 + 20;
-      x.fillStyle = 'rgba(255,255,255,.07)'; x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 2;
-      x.beginPath(); x.roundRect ? x.roundRect(P, y, maxW, bh, 32) : x.rect(P, y, maxW, bh); x.fill(); x.stroke();
-      x.fillStyle = '#FCD34D'; x.font = `900 36px ${F}`; x.fillText('부캐 · ' + ch.sub.n, P + 36, y + 70);
-      x.fillStyle = '#fff'; x.font = `600 40px ${F}`;
-      sl.forEach((t, k) => x.fillText(t, P + 36, y + 130 + k * 56));
-      y += bh;
-    }
-    y += 50;
-    if (d.e) {
-      x.fillStyle = '#7C3AED'; x.fillRect(P, y, maxW * d.ap / 100, 28);
-      x.fillStyle = '#0D9488'; x.fillRect(P + maxW * d.ap / 100, y, maxW * (100 - d.ap) / 100, 28);
-      x.font = `800 40px ${F}`; x.fillStyle = '#A78BFA'; x.fillText(`또 먹을래 ${d.a}개`, P, y + 90);
-      x.fillStyle = '#2DD4BF'; x.textAlign = 'right'; x.fillText(`한 번이면 됨 ${d.o}개`, W - P, y + 90); x.textAlign = 'left';
-      y += 190;
-    }
-    x.font = `600 44px ${F}`;
-    d.ls.slice(0, ch.keep ? 2 : nl).forEach(l => {
-      const tl = wrap(x, l.t, maxW - 40);
-      if (y + (tl.length - 1) * 62 > H - 250) return;
-      x.fillStyle = l.k === 'a' ? '#A78BFA' : l.k === 'o' ? '#2DD4BF' : 'rgba(255,255,255,.5)';
-      x.beginPath(); x.arc(P + 8, y - 14, 8, 0, 7); x.fill();
-      x.fillStyle = '#fff';
-      tl.forEach(t => { x.fillText(t, P + 40, y); y += 62; });
-      y += 26;
+    x.fillStyle = 'rgba(23,23,28,.62)'; x.font = `500 ${3.5 * u}px ${F}`; y += 2.2 * u;
+    [ch.main.t, ch.meta].filter(Boolean).forEach(line => wrap(x, line, maxW).forEach(t => { y += 3.6 * u; x.fillText(t, L, y); y += 1.65 * u; }));
+    const ins = insightsOf(d, ch), limit = H - 6 * u - 7.3 * u - 4 * u - (d.e ? 13.5 * u : 0); y += 2.4 * u;
+    x.font = `700 ${3.7 * u}px ${F}`;
+    if (!ins.length) ins.push('신메뉴를 먹어 보면 더 자세한 리포트가 나와요');
+    ins.forEach((t, i) => {
+      const tl = wrap(x, t, maxW), rh = 4.6 * u + tl.length * 5.2 * u;
+      if (y + rh > limit) return;
+      x.fillStyle = INK; let ty = y + 2.3 * u;
+      tl.forEach(line => { ty += 3.9 * u; x.fillText(line, L, ty); ty += 1.3 * u; });
+      y += rh;
+      if (i < ins.length - 1) { x.fillStyle = 'rgba(23,23,28,.22)'; x.fillRect(L, y, maxW, .3 * u); }
     });
-    x.fillStyle = 'rgba(255,255,255,.14)'; x.fillRect(P, H - 210, W - P * 2, 2);
-    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `600 32px ${F}`;
-    x.fillText('내 입맛 기준 개인 의견 · 팬 제작 · 브랜드와 관계없음', P, H - 140);
-    x.fillText('리캡 주소 (시험판)', P, H - 90);
+    if (d.e) {
+      y += 3.4 * u; const bw = maxW, bh = 4.6 * u;
+      x.save(); x.beginPath(); x.roundRect(L, y, bw, bh, bh / 2); x.clip();
+      x.fillStyle = '#7C3AED'; x.fillRect(L, y, bw * d.ap / 100, bh); x.fillStyle = '#0D9488'; x.fillRect(L + bw * d.ap / 100, y, bw * (100 - d.ap) / 100, bh); x.restore();
+      y += bh + 1.4 * u + 3.4 * u; x.font = `800 ${3.4 * u}px ${F}`;
+      x.fillStyle = '#5B21B6'; x.fillText(`또 먹을래 ${d.a}개`, L, y);
+      x.fillStyle = '#0F766E'; x.textAlign = 'right'; x.fillText(`한 번이면 됨 ${d.o}개`, R, y); x.textAlign = 'left';
+    }
+    const fy = H - 6 * u; x.font = `800 ${3.3 * u}px ${F}`;
+    const pw = x.measureText('2026 버거 리캡').width + 10 * u, ph = 3.3 * u + 4 * u;
+    x.strokeStyle = INK; x.lineWidth = .5 * u; x.beginPath(); x.roundRect(L, fy - ph, pw, ph, ph / 2); x.stroke();
+    x.fillStyle = INK; x.fillText('2026 버거 리캡', L + 5 * u, fy - ph / 2 + 1.2 * u);
+    x.fillStyle = 'rgba(23,23,28,.6)'; x.font = `600 ${2.5 * u}px ${F}`; x.textAlign = 'right';
+    x.fillText('내 입맛 기준 개인 의견', R, fy - ph / 2 - .6 * u); x.fillText('팬 제작 · 브랜드와 관계없음', R, fy - ph / 2 + 2.8 * u); x.textAlign = 'left';
     return cv.toDataURL('image/png');
   };
   const sheet = $('sheet');
@@ -602,7 +789,7 @@ a.main:hover{background:#1D4ED8}
   };
   $('bSave').onclick = async () => {
     let url;
-    try { url = makeImage(); } catch (e) { toast('그림을 만들지 못했어요. 화면을 캡처해 주세요'); return; }
+    try { url = await makeImage(); } catch (e) { toast('그림을 만들지 못했어요. 화면을 캡처해 주세요'); return; }
     const dl = window.claude ? await Promise.race([getDl(), new Promise(r => setTimeout(() => r(null), 3000))]) : null;
     if (dl) {
       try {
@@ -619,8 +806,12 @@ a.main:hover{background:#1D4ED8}
     }
     showSheet(url);
   };
-  $('bKakao').onclick = () => toast('시험판이라 카카오톡으로 실제로 보내지는 않아요');
 
+  /* 처리방침·권리 침해 신고 창 */
+  bindDocs(document);
+  document.querySelectorAll('dialog.doc [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+  document.querySelectorAll('dialog.doc').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  loadStats();
   show('vStart');
 }
 </script>
