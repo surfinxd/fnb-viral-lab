@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카카오로 시작하기 · 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  .login-head{padding-top:var(--l)}
+  .login-head h1{font-size:28px;line-height:1.35}
+  .lead{margin-top:var(--m);color:var(--text2);font-size:16px}
+  .info-box{margin-top:var(--m);padding:12px var(--m);border-radius:var(--r-btn);background:var(--page);font-size:15px;color:var(--text)}
+  .info-box b{font-weight:700}
+  .info-box .gloss{display:block;margin-top:var(--xs);font-size:13px;color:var(--text2);font-weight:500}
+  .actions{margin-top:var(--l)}
+  .actions>*+*{margin-top:var(--s)}
+  .notice{margin-top:var(--l);padding:var(--m);border-radius:var(--r-card);background:var(--secondary-soft);border:1px solid var(--secondary)}
+  .notice h2{font-size:18px;color:var(--secondary-text)}
+  .notice p{margin-top:var(--xs);font-size:15px}
+  .notice .btn{margin-top:var(--m)}
+  .fail-box{margin-top:var(--xxl);text-align:center}
+  .fail-box h1{font-size:22px}
+  .fail-box .icon{color:var(--warning);margin-bottom:var(--s)}
+  .fail-box .actions{margin-top:var(--l)}
+  .proto-note{margin-top:var(--m);font-size:13px;color:var(--text3);text-align:center}
+  .dev{margin:var(--xl) 0 0;padding:12px;border:1px dashed var(--text-dis);border-radius:var(--r-btn);font-size:13px;color:var(--text2)}
+  .dev summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+  .dev .btn{margin-top:var(--s);height:44px;font-size:14px}
+  .btn.is-busy{opacity:.8}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-card">
+  <header id="topbar"></header>
+  <main id="main" class="page-pad">
+
+    <!-- 이미 로그인한 경우 -->
+    <section id="already" hidden class="login-head">
+      <h1>이미 로그인했어요</h1>
+      <p class="lead" id="alreadyNick"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="alreadyBack">보던 화면으로 돌아가기</button>
+        <a class="btn btn-sub" id="alreadyAccount" href="#">내 계정 보기</a>
+      </div>
+    </section>
+
+    <!-- 처음 화면 -->
+    <section id="intro" class="login-head" aria-labelledby="introTitle">
+      <h1 id="introTitle">몇 번째 평가자인지<br>카카오로 바로 확인해요</h1>
+      <p class="lead">비밀번호 없이 카카오 계정 하나로 시작해요</p>
+      <p class="info-box"><b>받는 정보:</b> 카카오 회원 구분 번호, 닉네임
+        <span class="gloss">회원 구분 번호는 카카오가 사람마다 붙여 둔 번호예요. 이름·전화번호·이메일은 받지 않아요</span></p>
+
+      <!-- 인스타그램·카카오톡 앱 안 창 -->
+      <div id="inapp" class="notice" role="region" aria-labelledby="inappTitle" hidden>
+        <h2 id="inappTitle">이 창에서는 로그인이 안 될 수 있어요</h2>
+        <p>휴대폰 기본 브라우저로 열어 주세요</p>
+        <button type="button" class="btn" id="openExt">기본 브라우저로 열기</button>
+        <p class="caption muted" style="margin-top:12px">고른 판정과 보던 화면은 그대로 옮겨져요</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-kakao" id="kakaoBtn">카카오로 시작하기</button>
+        <button type="button" class="btn btn-text" id="browseBtn">둘러보기로 돌아가기</button>
+      </div>
+      <p class="proto-note">프로토타입이라 실제 카카오와 연결되지 않아요</p>
+    </section>
+
+    <!-- 카카오 확인 실패·취소 -->
+    <section id="fail" class="fail-box" role="alert" hidden>
+      <div class="icon" aria-hidden="true"></div>
+      <h1 id="failTitle" tabindex="-1">카카오 확인이 끝나지 않았어요</h1>
+      <p class="lead">잠시 뒤 다시 시도하거나, 하던 구경으로 돌아갈 수 있어요</p>
+      <div class="actions">
+        <button type="button" class="btn btn-sub" id="retryBtn">다시 시도</button>
+        <button type="button" class="btn btn-sub" id="failBrowse">둘러보기로 돌아가기</button>
+      </div>
+    </section>
+
+    <details class="dev" id="dev">
+      <summary>시험용 도구 (프로토타입에서만 보여요)</summary>
+      <button type="button" class="btn btn-sub" id="simFail">다음 카카오 확인을 실패시키기</button>
+      <button type="button" class="btn btn-sub" id="simInapp">앱 안 창(인스타그램)으로 보기</button>
+      <button type="button" class="btn btn-sub" id="simReset">시험 상태 모두 지우기</button>
+    </details>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var A = App, P = A.params();
+  var from = /^(01|02|03|04|05|09)$/.test(P.from || '') ? P.from : '01';
+  var menuId = P.id && A.menuById(P.id) ? P.id : null;
+  var $ = A.$;
+
+  function returnTo() { A.go(from, menuId ? { id: menuId } : undefined); }
+  A.renderTopbar($('#topbar'), { left: 'close', right: 'none', onLeft: returnTo });
+  $('#fail .icon').innerHTML = A.icons.alert(40);
+
+  /* 다른 앱 안 창 → 기본 브라우저로 옮겨 온 경우: 주소에 실린 판정을 맛보기로 담음 */
+  if (P.ext === '1' && P.v && menuId && !A.isLoggedIn() && !A.taste(menuId) && !A.myReview(menuId) && (P.v === 'again' || P.v === 'once')) {
+    A.submitReview(menuId, P.v);
+    A.toast('고른 판정을 그대로 옮겨 왔어요');
+  }
+
+  /* 로그인 뒤 갈 곳 (uiux.md 3-2). pre: 로그인 전 상태 */
+  function afterLogin(pre, moved) {
+    if (from === '03') return returnTo();
+    if (menuId) {
+      if (pre.mine[menuId]) return A.go('04', { id: menuId, notice: 'already' });
+      if (moved.indexOf(menuId) >= 0) return A.go('04', { id: menuId, notice: 'taste' });
+      if (from === '05') return A.go('04', { id: menuId, state: 'retake' });
+      return returnTo();
+    }
+    if (moved.length) return A.go('04', { id: moved[0], notice: 'taste' });
+    return returnTo();
+  }
+  function snapshot() { return { mine: A.store.get('myReviews', {}) }; }
+
+  var kakaoBtn = $('#kakaoBtn'), busy = false;
+  function showFail() {
+    $('#intro').hidden = true; $('#fail').hidden = false; $('#failTitle').focus();
+  }
+  function showIntro() { $('#fail').hidden = true; $('#intro').hidden = false; }
+  function startKakao() { // 가짜 카카오 확인
+    if (busy) return; busy = true;
+    kakaoBtn.classList.add('is-busy'); kakaoBtn.textContent = '카카오 확인 중'; kakaoBtn.setAttribute('aria-disabled', 'true');
+    setTimeout(function () {
+      busy = false; kakaoBtn.classList.remove('is-busy'); kakaoBtn.textContent = '카카오로 시작하기'; kakaoBtn.removeAttribute('aria-disabled');
+      if (A.store.get('simFail', false)) { A.store.del('simFail'); showFail(); return; }
+      if (A.isJoined()) { // 이미 회원: 바로 로그인
+        var pre = snapshot(), moved = A.login(A.joinedNickname());
+        afterLogin(pre, moved);
+      } else { // 처음: 가입 동의로
+        A.go('07', menuId ? { from: from, id: menuId } : { from: from });
+      }
+    }, 700);
+  }
+  kakaoBtn.addEventListener('click', startKakao);
+  $('#retryBtn').addEventListener('click', function () { showIntro(); startKakao(); });
+  $('#browseBtn').addEventListener('click', returnTo);
+  $('#failBrowse').addEventListener('click', returnTo);
+
+  /* 이미 로그인 */
+  if (A.isLoggedIn()) {
+    $('#intro').hidden = true; $('#already').hidden = false;
+    $('#alreadyNick').textContent = A.user().nickname + ' 님으로 로그인되어 있어요';
+    $('#alreadyAccount').href = A.url('09');
+    $('#alreadyBack').addEventListener('click', returnTo);
+  } else if (P.fail === '1') { showFail(); }
+
+  /* 앱 안 브라우저 안내 */
+  var inapp = P.ext !== '1' && (/Instagram|KAKAOTALK|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) || P.inapp === '1');
+  if (inapp && !A.isLoggedIn()) $('#inapp').hidden = false;
+  $('#openExt').addEventListener('click', function () {
+    var taste = A.store.get('taste', {}), id = menuId || Object.keys(taste)[0], q = { from: from, ext: '1' };
+    if (id) { q.id = id; if (taste[id] && taste[id].verdict) q.v = taste[id].verdict; }
+    A.toast('기본 브라우저로 옮기는 중이에요');
+    setTimeout(function () { A.go('06', q); }, 600);
+  });
+
+  /* 시험용 */
+  $('#simFail').addEventListener('click', function () { A.store.set('simFail', true); A.toast('다음 카카오 확인이 실패해요'); });
+  $('#simInapp').addEventListener('click', function () {
+    var q = { from: from, inapp: '1' }; if (menuId) q.id = menuId; A.go('06', q);
+  });
+  $('#simReset').addEventListener('click', function () { A.resetAll(); A.toast('모두 지웠어요'); setTimeout(function () { location.href = location.pathname; }, 600); });
+})();
+</script>
+</body>
+</html>

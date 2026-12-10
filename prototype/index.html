@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신메뉴 얼리 리뷰 프로토타입</title>
+<meta name="claude:search" content="버거 신메뉴를 먼저 먹은 사람들의 판정을 메뉴마다 모아 보여 주는 웹 서비스의 1차 시험용 화면 묶음. 시작 페이지에서 흐름 발표자료, 직접 눌러 보는 화면, 운영자 화면으로 들어가 사용해 볼 수 있음. 어두운 바탕에 버거 사진 카드가 옆으로 넘어가는 캐러셀이 첫 화면임.">
+<style>
+/* VOICE: 시험해 볼 사람을 위한 짧고 친절한 안내판
+   IDEA: 극장 입구 안내판 — 어디로 들어갈지 세 갈래만
+   PICTURE: 첫 화면 캐러셀 스크린샷이 그림 역할
+   COLOUR and TYPE: 프로토타입과 같은 어두운 바탕, 흰 글자, 파란 강조 / 시스템 고딕
+   LAYOUT: 제목·그림 위, 들어가는 길 카드 3개, 아래 시험 요령 */
+:root{color-scheme:dark;--bg:#0b0d10;--ink:#f4f5f7;--sub:#a7adb7;--card:#151a21;--line:#262d37;--acc:#60a5fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% 110%,#3a1214 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--sub);margin:0 0 28px;max-width:62ch}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:6px;background:#232a34;color:var(--sub);margin-bottom:14px}
+.hero{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1280/800;background:#000}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.go a{display:block;padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px}
+.go a:hover,.go a:focus-visible{border-color:var(--acc);outline:none}
+.go b{display:block;font-size:19px;margin-bottom:6px}.go span{color:var(--sub);font-size:15px}
+.go .main{background:#1d4ed8;border-color:#1d4ed8}.go .main span{color:#dbe6ff}
+h2{font-size:22px;margin:36px 0 12px}
+ul{margin:0;padding-left:20px;color:#d7dbe2}li{margin:6px 0}
+code{background:#232a34;padding:1px 6px;border-radius:4px;font-size:15px}
+.note{margin-top:32px;font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:760px){.go{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag">시험용 화면 · 1차 범위</span>
+  <h1>신메뉴 얼리 리뷰 프로토타입</h1>
+  <p class="lead">버거 신메뉴를 먼저 먹은 사람들이 "또 먹을래 / 한 번이면 됨"을 하나 누르면, 메뉴마다 몇 번째 평가자인지 순번을 받는 서비스예요. 실제처럼 눌러 볼 수 있지만 진짜로 저장되지는 않아요.</p>
+
+  <div class="hero"><img src="screenshots/01-신메뉴펼쳐보기.png" alt="첫 화면: 어두운 바탕에 버거 사진 카드가 옆으로 늘어서고 가운데 카드가 크게 강조된 모습" onerror="this.parentNode.style.display='none'"></div>
+
+  <nav class="go" aria-label="들어가는 길">
+    <a class="main" href="01-신메뉴리스트.html"><b>직접 눌러 보기</b><span>첫 화면(펼쳐보기)부터 리뷰하고 리뷰 카드를 받아 보세요</span></a>
+    <a href="flow-script.html"><b>흐름 발표자료</b><span>5가지 흐름, 32단계를 ← → 키로 넘겨 봐요</span></a>
+    <a href="18-운영자로그인.html"><b>운영자 화면</b><span>메뉴를 올리고 공개하거나 리뷰를 숨겨 봐요</span></a>
+  </nav>
+
+  <h2>이렇게 시험해 주세요</h2>
+  <ul>
+    <li><b>회원 리뷰</b>: 카드를 옆으로 넘겨 메뉴 고르기 → 리뷰 보기 → 리뷰하기 → 판정 하나 → 리뷰 카드</li>
+    <li><b>비회원 맛보기</b>: 로그인하지 않고 리뷰 → 맛보기 결과 → 카카오로 가입(시험용 가짜 버튼) → 순번이 이어서 저장되는지</li>
+    <li><b>운영자</b>: 아이디 <code>admin</code>, 비밀번호 <code>admin1234</code>, 확인 코드 <code>123456</code> (모두 시험용 가짜 값)</li>
+    <li>처음 상태로 돌리려면 로그인 화면 맨 아래 "시험용 도구"의 상태 지우기를 눌러요</li>
+  </ul>
+
+  <h2>알아 두실 점</h2>
+  <ul>
+    <li>누른 내용(로그인, 내 리뷰, 순번)은 내 브라우저에만 남아요. 다른 사람에게는 보이지 않아요</li>
+    <li>1차 화면 14개만 있어요. 돌아보기(리캡), 마이페이지, 댓글은 "준비 중이에요"로 떠요</li>
+    <li>이 공유 화면에서는 "사진으로 저장하기"가 막혀 있을 수 있어요(보는 창의 보안 규칙)</li>
+    <li>버거 사진은 Unsplash의 참고 이미지이고, 메뉴·브랜드 이름은 모두 예시예요</li>
+  </ul>
+  <p class="note">브랜드와 관계없는 팬 제작 시험 화면 · 화면 설계: 신메뉴 얼리 리뷰 팀</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신메뉴 얼리 리뷰 - 내 리뷰 카드</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
+<style>
+  .got{padding:var(--s) var(--m) var(--m);text-align:center}
+  .got h1{font-size:24px}
+  .got p{margin-top:var(--xs)}
+  .card-wrap{padding:0 var(--m)}
+  .card-wrap .proof-card{animation:rise 300ms ease-out;gap:4px;padding:18px}
+  .card-wrap .proof-card .photo{width:52%}
+  .card-wrap .pc-rank{animation:grow 400ms ease-out}
+  @keyframes grow{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  .card-fallback{max-width:280px;margin:0 auto;padding:var(--l);border-radius:var(--r-big);background:var(--dark);color:#fff}
+  .card-fallback .r{font-size:40px;font-weight:800;color:var(--accent)}
+  .actions{padding:var(--l) var(--m) 0}
+  .actions .hint{margin-top:var(--m);padding:12px var(--m);border-radius:var(--r-btn);background:var(--primary-soft);font-size:15px}
+  .actions .btn-text{margin-top:var(--s)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-card">
+  <header id="top"></header>
+  <main id="main"></main>
+  <div id="foot"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var P = App.params(), id = P.id, m = App.menuById(id), main = document.getElementById('main');
+  App.renderTopbar(document.getElementById('top'), { title: '내 리뷰 카드', left: 'close', right: 'none', onLeft: function () { App.go('01'); } });
+  if (!m) { main.innerHTML = App.stateHTML('찾을 수 없는 메뉴예요', '신메뉴 보러 가기', 'toList'); document.getElementById('toList').addEventListener('click', function () { App.go('01'); }); return; }
+  document.title = m.name + ' 내 리뷰 카드 - 신메뉴 얼리 리뷰';
+  document.getElementById('foot').innerHTML = App.footerHTML(m);
+
+  var mine = App.myReview(id), user = App.user();
+  if (!mine) {
+    if (App.taste(id)) { location.replace(App.url('05', { id: id })); return; }
+    // 맛보기가 사라진 경우: 다시 고르기
+    main.innerHTML = '<div class="state" role="status">' + App.icons.empty() + '<h1 style="font-size:22px">' + App.esc(m.name) + '</h1><p>10초면 다시 고를 수 있어요</p><button type="button" class="btn" id="redo" style="width:auto;padding:0 var(--xl)">다시 고르기</button></div>';
+    document.getElementById('redo').addEventListener('click', function () { App.go(m.status === 'soon' ? '02' : '03', { id: id }); });
+    return;
+  }
+  var view = P.again === '1', already = P.already === '1', nick = user ? user.nickname : '';
+  var html = '';
+  if (already) html += '<div class="got"><h1>이 메뉴는 이미 남겼어요</h1><p class="body2 muted">처음 받은 카드 그대로예요</p></div>';
+  else if (!view) html += '<div class="got"><h1>' + App.fmtRank(mine.rank) + '번째로 남겼어요!</h1></div>';
+  else html += '<div class="got"><h1>내 카드</h1></div>';
+
+  var cardHTML;
+  try { cardHTML = App.proofCardHTML(m, mine, nick); }
+  catch (e) { cardHTML = null; }
+  if (cardHTML) html += '<div class="card-wrap">' + cardHTML + '</div>';
+  else html += '<div class="card-wrap"><div class="card-fallback"><p>' + App.esc(m.name) + '</p><p class="r">' + App.fmtRank(mine.rank) + '번째 평가자</p><p>' + App.VERDICT_TEXT[mine.verdict] + '</p><p>' + App.esc(nick) + '</p><p class="caption">내 입맛 기준 개인 의견 · 브랜드와 관계없는 팬 제작 · 순번은 기록일 뿐 혜택·경품 없음</p></div><p class="caption muted" style="text-align:center;margin-top:var(--s)">화면 캡처로 저장해 주세요</p></div>';
+  html += '<p class="sr-only">' + App.esc(m.name) + ' ' + App.fmtRank(mine.rank) + '번째 평가자, ' + App.VERDICT_TEXT[mine.verdict] + '. 내 입맛 기준 개인 의견이에요. 브랜드와 관계없는 팬 제작이에요. 순번은 기록일 뿐 혜택·경품이 없어요.</p>';
+  if (mine.fromTaste) html += '<p class="caption muted" style="text-align:center;margin-top:var(--m)">순번은 가입해 저장한 순서예요</p>';
+
+  html += '<div class="actions"><button type="button" class="btn" id="save">사진으로 저장하기</button><div id="hint" aria-live="polite"></div>' +
+    '<a class="btn btn-text" href="' + App.url('01') + '">다른 신메뉴 보기</a></div>';
+  main.innerHTML = html;
+
+  var save = document.getElementById('save'), hint = document.getElementById('hint');
+  save.addEventListener('click', function () {
+    if (save.classList.contains('is-busy')) return;
+    save.classList.add('is-busy');
+    App.saveCardImage(m, mine, nick).then(function (r) {
+      save.classList.remove('is-busy');
+      if (!r.ok) { hint.innerHTML = '<p class="hint">저장하지 못했어요. 화면 캡처로 저장해 주세요</p>'; return; }
+      save.textContent = '저장했어요'; setTimeout(function () { save.textContent = '사진으로 저장하기'; }, 1500);
+      hint.innerHTML = '<p class="hint">스토리에서 방금 저장한 사진을 골라 올려 주세요' + (r.withPhoto ? '' : '<br><span class="caption muted">(시험용: 파일로 열어 사진 없이 저장됐어요)</span>') + '</p>';
+    });
+  });
+});
+</script>
+</body>
+</html>

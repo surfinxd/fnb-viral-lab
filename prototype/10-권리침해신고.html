@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>권리 침해 신고 · 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  .rep-head{padding:var(--s) var(--m) 0}
+  .rep-head p{color:var(--text2);font-size:16px}
+  .rep-head p.strong{margin-top:var(--s);color:var(--text);font-weight:700}
+  form{padding:var(--l) var(--m) 0}
+  .field+.field{margin-top:var(--l)}
+  .field-msg.error{display:flex;gap:6px;align-items:flex-start}
+  .field-msg.error svg{flex:none;margin-top:1px}
+  .choice{display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;color:var(--text-dis);background:#fff}
+  .choice.has-value{color:var(--text)}
+  .choice .chev{font-size:13px;color:var(--text3)}
+  .contact-line{margin-top:var(--l);font-size:14px;color:var(--text2);padding:12px var(--m);background:var(--page);border-radius:var(--r-btn)}
+  .count{text-align:right}
+  .done{padding-top:var(--xl)}
+  .done .state{padding-top:var(--l)}
+  .done .acts{padding:0 var(--m);display:flex;flex-direction:column;gap:var(--s)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-read" id="appRoot">
+  <header id="topbar"></header>
+  <main id="main">
+    <div id="formView">
+      <div class="rep-head">
+        <p>리뷰나 댓글이 권리를 침해했다면 알려 주세요.</p>
+        <p class="strong">받은 즉시 가리는 것을 목표로 하고, 늦어도 24시간 안에 가려요</p>
+      </div>
+      <form id="repForm" novalidate>
+        <div class="field">
+          <label for="target">어떤 글인가요? (주소 또는 메뉴 이름)</label>
+          <input class="input" id="target" type="text" autocomplete="off" maxlength="200" aria-describedby="targetMsg" required>
+          <p class="field-msg" id="targetMsg"></p>
+        </div>
+        <div class="field">
+          <span class="label" id="rightLabel">어떤 권리인가요?</span>
+          <button type="button" class="input choice" id="rightBtn" aria-haspopup="dialog" aria-labelledby="rightLabel rightBtn" aria-describedby="rightMsg"><span id="rightVal">골라 주세요</span><span class="chev" aria-hidden="true">▼</span></button>
+          <p class="field-msg" id="rightMsg"></p>
+        </div>
+        <div class="field">
+          <label for="detail">어떻게 침해했나요?</label>
+          <textarea class="input" id="detail" rows="4" maxlength="500" aria-describedby="detailMsg" required></textarea>
+          <p class="field-msg count" id="detailMsg">0 / 500자</p>
+        </div>
+        <div class="field">
+          <label for="contact">결과를 받을 연락처</label>
+          <input class="input" id="contact" type="text" autocomplete="off" maxlength="100" aria-describedby="contactMsg" required>
+          <p class="field-msg" id="contactMsg">이메일 또는 전화번호. 프로토타입이라 실제로 보내지지 않고 저장되지도 않아요</p>
+        </div>
+        <p class="contact-line">연락처: 운영 메일 주소는 공개 전에 이곳에 넣어요</p>
+        <div class="bottombar"><button type="submit" class="btn" id="sendBtn">신고 보내기</button></div>
+      </form>
+    </div>
+
+    <div id="doneView" class="done" hidden>
+      <div id="doneState"></div>
+      <div class="acts">
+        <a class="btn" id="doneHome" href="#">신메뉴 보러 가기</a>
+        <button type="button" class="btn btn-sub" id="again">다른 신고 하기</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var A = App, P = A.params(), $ = A.$;
+  A.renderTopbar($('#topbar'), { title: '권리 침해 신고', left: 'back', right: 'none', fallback: '01' });
+
+  var target = $('#target'), detail = $('#detail'), contact = $('#contact'), rightBtn = $('#rightBtn'), rightVal = $('#rightVal');
+  var reason = '', sending = false;
+  var menu = P.menu ? A.menuById(P.menu) : null;
+  if (menu) target.value = menu.name;
+
+  detail.addEventListener('input', function () { $('#detailMsg').textContent = detail.value.length + ' / 500자'; clearErr('detail'); });
+  target.addEventListener('input', function () { clearErr('target'); });
+  contact.addEventListener('input', function () { clearErr('contact'); });
+
+  rightBtn.addEventListener('click', function () {
+    A.sheet('어떤 권리인가요?', A.REPORT_REASONS).then(function (i) {
+      if (i >= 0) { reason = A.REPORT_REASONS[i]; rightVal.textContent = reason; rightBtn.classList.add('has-value'); clearErr('right'); }
+      rightBtn.focus();
+    });
+  });
+
+  var DEFAULTS = { detail: null, contact: '이메일 또는 전화번호. 프로토타입이라 실제로 보내지지 않고 저장되지도 않아요', target: '', right: '' };
+  function field(k) { return k === 'right' ? rightBtn : k === 'detail' ? detail : k === 'contact' ? contact : target; }
+  function setErr(k, msg) {
+    var el = field(k), m = $('#' + k + 'Msg');
+    el.setAttribute('aria-invalid', 'true'); el.classList.add('is-error');
+    m.className = 'field-msg error' + (k === 'detail' ? ' count' : ''); m.innerHTML = A.icons.alert(16) + '<span></span>'; m.lastChild.textContent = msg;
+  }
+  function clearErr(k) {
+    var el = field(k), m = $('#' + k + 'Msg'); if (!el.classList.contains('is-error')) return;
+    el.classList.remove('is-error'); el.removeAttribute('aria-invalid');
+    m.className = 'field-msg' + (k === 'detail' ? ' count' : '');
+    m.textContent = k === 'detail' ? detail.value.length + ' / 500자' : DEFAULTS[k];
+  }
+
+  $('#repForm').addEventListener('submit', function (e) {
+    e.preventDefault(); if (sending) return;
+    var errs = [];
+    if (!target.value.trim()) errs.push(['target', '어떤 글인지 주소나 메뉴 이름을 적어 주세요']);
+    if (!reason) errs.push(['right', '어떤 권리인지 골라 주세요']);
+    if (detail.value.trim().length < 5) errs.push(['detail', '어떻게 침해했는지 5자 이상 적어 주세요']);
+    if (!contact.value.trim()) errs.push(['contact', '결과를 받을 연락처를 적어 주세요']);
+    ['target', 'right', 'detail', 'contact'].forEach(clearErr);
+    errs.forEach(function (x) { setErr(x[0], x[1]); });
+    if (errs.length) { var f = field(errs[0][0]); f.focus(); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); return; }
+
+    sending = true; var b = $('#sendBtn'); b.classList.add('is-busy'); b.textContent = '보내는 중';
+    setTimeout(function () {
+      var t = target.value.trim(), match = A.getMenus().filter(function (m) { return t.indexOf(m.name) >= 0 || t.indexOf('id=' + m.id) >= 0; })[0];
+      // 연락처는 프로토타입이라 저장하지 않음
+      A.addReport({ menuId: match ? match.id : (menu ? menu.id : ''), reason: reason, detail: detail.value.trim(), target: t });
+      $('#formView').hidden = true; $('#doneView').hidden = false;
+      $('#appRoot').classList.remove('has-bottombar');
+      $('#doneState').innerHTML = A.stateHTML('접수됐어요. 받은 즉시 가리는 것을 목표로 하고, 늦어도 24시간 안에 가려요. 결과는 남겨 주신 연락처로 알려 드려요');
+      var p = $('#doneState p'); p.setAttribute('tabindex', '-1'); p.focus();
+      $('#doneHome').href = A.url('01');
+      A.toast('접수됐어요');
+    }, 500);
+  });
+  $('#again').addEventListener('click', function () { location.reload(); });
+})();
+</script>
+</body>
+</html>

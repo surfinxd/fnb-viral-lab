@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>신메뉴 얼리 리뷰 - 사용자 플로우</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#0f1115;color:#e8eaee;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;flex-direction:column;height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #6ea8ff;outline-offset:2px}
+.top{display:flex;align-items:center;gap:16px;padding:10px 16px;background:#171a21;border-bottom:1px solid #2a2f3a}
+.top h1{font-size:16px;margin:0;white-space:nowrap}
+.flow-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.flow-tab{background:#222733;border:1px solid #333a49;border-radius:18px;padding:6px 14px;font-size:14px}
+.flow-tab.active{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
+.progress{height:4px;background:#222733}
+.progress i{display:block;height:100%;width:0;background:#FF3B30;transition:width .2s}
+.layout{flex:1;display:grid;grid-template-columns:250px 1fr 300px;min-height:0}
+.step-list{overflow:auto;background:#141720;border-right:1px solid #2a2f3a;padding:12px}
+.step-list h2{font-size:13px;color:#9aa3b2;margin:0 0 10px;font-weight:600}
+.step-list ol{list-style:none;margin:0;padding:0}
+.step-list li button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#c4cad6}
+.step-list li button:hover{background:#1d2230}
+.step-list li.active button{background:#22304f;color:#fff;font-weight:700}
+.step-list .no{flex:none;width:22px;height:22px;border-radius:50%;background:#2a2f3a;font-size:12px;display:flex;align-items:center;justify-content:center}
+.step-list li.visited .no{background:#1f8f4e;color:#fff}
+.step-list li.visited .no::before{content:"\2713"}
+.step-list li.visited .no span{display:none}
+.stage{display:flex;align-items:center;justify-content:center;padding:16px;min-height:0;min-width:0}
+.browser{display:flex;flex-direction:column;background:#1b1f29;border:1px solid #3a4152;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);overflow:hidden;width:min(100%,calc((100vh - 116px) * 1280 / 904));aspect-ratio:1280/904}
+.browser .bar{flex:none;height:36px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#2a2f3c;border-bottom:1px solid #3a4152}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#555c6c}
+.browser .bar i:nth-child(1){background:#ff5f57}.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
+.browser .addr{flex:1;margin-left:10px;height:22px;border-radius:11px;background:#171a21;color:#9aa3b2;font-size:12px;line-height:22px;padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser img{display:block;flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+.phone{background:#000;border:10px solid #2b2f3b;border-radius:34px;box-shadow:0 10px 40px rgba(0,0,0,.6);overflow:hidden;aspect-ratio:375/880;height:calc(100vh - 96px);max-width:100%}
+.phone img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.narration{overflow:auto;background:#141720;border-left:1px solid #2a2f3a;padding:18px}
+.narration .tag{font-size:12px;color:#ff8f87;font-weight:700}
+.narration h2{font-size:20px;margin:4px 0 12px}
+.narration .action{background:#1d2230;border-left:3px solid #2563eb;padding:10px 12px;border-radius:6px;font-size:14px;margin-bottom:14px}
+.narration .action b{display:block;font-size:12px;color:#9aa3b2;margin-bottom:2px}
+.narration p{font-size:15px;line-height:1.7;margin:0 0 12px;color:#d6dae3}
+.narration .goal{font-size:13px;color:#9aa3b2}
+.nav{display:flex;gap:8px;margin-top:18px}
+.nav button{flex:1;background:#222733;border:1px solid #333a49;border-radius:8px;padding:10px}
+.nav button.primary{background:#2563eb;border-color:#2563eb;font-weight:700}
+.nav button:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:12px;color:#7d8696;margin-top:10px}
+@media (max-width:1024px){
+  .layout{grid-template-columns:1fr 300px}
+  .step-list{display:none}
+  .stage{padding:10px}
+}
+@media (max-width:767px){
+  body{height:auto;min-height:100vh}
+  .top{flex-direction:column;align-items:flex-start}
+  .layout{display:flex;flex-direction:column}
+  .stage{padding:12px}
+  .browser{width:100%}
+  .phone{height:auto;width:min(340px,100%)}
+  .narration{border-left:0;border-top:1px solid #2a2f3a}
+  .step-list{display:block;border-right:0;border-bottom:1px solid #2a2f3a;padding:0}
+  .step-list details summary{padding:12px;font-size:14px;cursor:pointer}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>신메뉴 얼리 리뷰 · 사용자 플로우</h1>
+  <nav class="flow-tabs" id="tabs" aria-label="플로우 고르기"></nav>
+</header>
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="layout">
+  <aside class="step-list" id="steps" aria-label="단계 목록"></aside>
+  <main class="stage"><div class="browser" id="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="addr" id="addr"></span></div><img id="shot" alt=""></div><div class="phone" id="phone" hidden><img id="shotp" alt=""></div></main>
+  <aside class="narration" id="narr" aria-live="polite"></aside>
+</div>
+<script>
+const flows = [{"name": "① 회원이 리뷰 남기기", "goal": "로그인해 둔 사람이 신메뉴를 펼쳐 보고, 가운데 카드를 골라 리뷰 카드를 받는 길", "steps": [{"image": "screenshots/01-신메뉴펼쳐보기.png", "title": "신메뉴 펼쳐보기", "action": "신메뉴 사이트를 열어요", "narration": "어두운 바탕 가운데에 큰 카드가 놓이고 양옆에 작은 카드가 보여요. 큰 카드에는 판매 상태와 먼저 먹은 사람들 현황이 같이 나와요.", "phone": false}, {"image": "screenshots/02-휴대폰신메뉴펼쳐보기.png", "title": "휴대폰에서 보기", "action": "휴대폰으로 열어 봐요", "narration": "화면이 좁으면 카드가 하나씩 크게 보이고 옆으로 밀어요. 컴퓨터 화면과 같은 판이 그대로 나와요.", "phone": true}, {"image": "screenshots/03-카드넘겨고르기.png", "title": "카드를 넘겨 가운데로", "action": "카드를 옆으로 넘겨 먹어 본 메뉴를 가운데로 가져와요", "narration": "다음 버튼을 누르거나 옆 카드를 눌러 넘겨요. 키보드 ← → 도 돼요. 가운데로 온 카드만 커지면서 또 먹을래 비율과 리뷰 보기 버튼이 나와요.", "phone": false}, {"image": "screenshots/04-목록보기전환.png", "title": "목록 보기로 바꾸기", "action": "아래 목록 버튼을 눌러요", "narration": "펼쳐보기가 낯설면 세로 목록으로 바꿔 볼 수 있어요. 펼쳐보기 버튼으로 다시 돌아와요.", "phone": false}, {"image": "screenshots/05-신메뉴상세.png", "title": "신메뉴 상세", "action": "가운데 카드의 리뷰 보기를 눌러요", "narration": "큰 사진 옆에 먼저 먹은 사람들의 또 먹을래 / 한 번이면 됨 비율이 나와요. 아래 버튼에는 지금 남기면 몇 번째인지 미리 적혀 있어요.", "phone": false}, {"image": "screenshots/06-리뷰쓰기.png", "title": "리뷰 쓰기", "action": "리뷰하기를 눌러요", "narration": "물어보는 건 하나뿐이에요. \"먹어 보니 어땠어요?\" 아직 고르지 않아서 아래 버튼은 꺼져 있어요.", "phone": false}, {"image": "screenshots/07-판정고르기.png", "title": "판정 고르기", "action": "한 번이면 됨을 눌러요", "narration": "둘 중 하나만 누르면 버튼이 켜져요. 글을 쓸 필요가 없어서 10초면 끝나요.", "phone": false}, {"image": "screenshots/08-리뷰카드.png", "title": "리뷰 카드", "action": "리뷰 남기고 순번 받기를 눌러요", "narration": "\"47번째 평가자\"가 찍힌 리뷰 카드가 나와요. 사진으로 저장해 다른 사람과 나눌 수 있어요. 순번은 기록일 뿐 혜택이 아니라고 카드에 적혀 있어요.", "phone": false}]}, {"name": "② 비회원 맛보기에서 가입까지", "goal": "가입 전에 먼저 남겨 보고, 가입해서 순번을 받는 길", "steps": [{"image": "screenshots/09-비회원신메뉴펼쳐보기.png", "title": "비회원 신메뉴 펼쳐보기", "action": "가입하지 않고 둘러봐요", "narration": "가입하지 않아도 판은 볼 수 있어요. 오른쪽 위에 로그인 버튼이 있는 것만 달라요.", "phone": false}, {"image": "screenshots/10-비회원판정고르기.png", "title": "비회원 판정 고르기", "action": "또 먹을래를 눌러요", "narration": "가입 없이도 골라 볼 수 있어요. 버튼 글이 \"맛보기로 남기기\"로 바뀌어 있어요.", "phone": false}, {"image": "screenshots/11-맛보기결과.png", "title": "맛보기 결과", "action": "결과 카드를 확인해요", "narration": "순번 자리는 \"??번째\"예요. 이 판정은 이 기기에만 담겨 있고, 가입하면 몇 번째인지 알려 준다고 안내해요.", "phone": false}, {"image": "screenshots/12-로그인.png", "title": "로그인", "action": "가입하고 몇 번째인지 확인하기를 눌러요", "narration": "카카오로 시작해요. 마음이 바뀌면 둘러보기로 돌아갈 수도 있어요.", "phone": false}, {"image": "screenshots/13-가입동의.png", "title": "가입 동의", "action": "닉네임을 확인해요", "narration": "카카오 닉네임이 미리 채워져 있고 바꿀 수 있어요. 아래에 동의할 내용 3가지가 있어요.", "phone": false}, {"image": "screenshots/14-약관과개인정보.png", "title": "약관과 개인정보", "action": "보기를 눌러 읽어요", "narration": "동의 전에 이용약관과 개인정보 안내를 탭으로 나눠 읽어 볼 수 있어요.", "phone": false}, {"image": "screenshots/15-동의마치기.png", "title": "동의 마치기", "action": "모두 동의를 눌러요", "narration": "세 가지 모두 동의하면 가입 버튼이 켜져요. 맛보기로 남긴 판정이 같이 저장된다고 알려 줘요.", "phone": false}, {"image": "screenshots/16-이어저장리뷰카드.png", "title": "이어 저장된 리뷰 카드", "action": "가입하고 순번 받기를 눌러요", "narration": "맛보기가 리뷰 카드로 이어 저장돼요. 순번은 맛보기를 한 순서가 아니라 가입을 마친 순서대로 받아요.", "phone": false}]}, {"name": "③ 운영자가 메뉴 공개하기", "goal": "운영자가 로그인해 출시 예정 메뉴를 판매 중으로 바꾸고 사용자 화면에서 확인하는 길", "steps": [{"image": "screenshots/17-운영자로그인.png", "title": "운영자 로그인", "action": "아이디와 비밀번호를 넣어요", "narration": "운영자 팀원만 들어올 수 있어요. 먼저 아이디와 비밀번호를 확인해요.", "phone": false}, {"image": "screenshots/18-운영자확인코드.png", "title": "확인 코드", "action": "확인 코드 6자리를 넣어요", "narration": "휴대폰의 확인 숫자로 한 번 더 확인해요. 두 번 확인하는 이유는 아무나 메뉴를 바꾸지 못하게 하려는 거예요.", "phone": false}, {"image": "screenshots/19-운영자메뉴목록.png", "title": "운영자 메뉴 목록", "action": "고칠 메뉴의 고치기를 눌러요", "narration": "등록된 메뉴가 표로 나와요. 상태와 리뷰 수를 한눈에 보고, 새 메뉴 만들기와 고치기를 할 수 있어요.", "phone": false}, {"image": "screenshots/20-운영자메뉴편집.png", "title": "운영자 메뉴 편집", "action": "판매 상태를 바꿔요", "narration": "예시 트러플 버거를 출시 예정에서 판매 중으로 바꿔요. 출처 주소, 사진 주소, 다른 한 명이 점검했다는 체크까지 채워야 공개할 수 있어요.", "phone": false}, {"image": "screenshots/21-운영자공개후목록.png", "title": "공개 뒤 메뉴 목록", "action": "공개하기를 눌러요", "narration": "목록으로 돌아오면 바뀐 상태가 바로 보여요.", "phone": false}, {"image": "screenshots/22-공개된신메뉴펼쳐보기.png", "title": "공개된 신메뉴 펼쳐보기", "action": "사용자 화면을 열어요", "narration": "사용자 화면 맨 앞 카드로 곧바로 나와요. 아직 리뷰가 없어서 \"첫 평가자가 되어 보세요\"라고 안내해요.", "phone": false}]}, {"name": "④ 운영자가 리뷰 숨기기", "goal": "문제가 있는 리뷰를 숨기고 판 숫자에서 빠지는 걸 확인하는 길", "steps": [{"image": "screenshots/23-운영자리뷰숨기기.png", "title": "리뷰 숨기기 목록", "action": "메뉴를 골라 리뷰를 봐요", "narration": "리뷰가 순번 순서로 나열돼요. 줄마다 숨기기 버튼이 있어요.", "phone": false}, {"image": "screenshots/24-숨기기까닭입력.png", "title": "숨길 까닭 입력", "action": "까닭을 적고 숨기기를 눌러요", "narration": "까닭을 비워 두면 숨길 수 없어요. 순번은 그대로 두고, 판 비율에서만 빠진다고 안내해요.", "phone": false}, {"image": "screenshots/25-숨김완료.png", "title": "숨김 완료", "action": "상태가 바뀐 걸 확인해요", "narration": "숨긴 리뷰는 상태가 \"숨김\"이 돼요. 나중에 까닭도 다시 볼 수 있어요.", "phone": false}, {"image": "screenshots/26-숨김반영상세.png", "title": "숨김 반영된 상세", "action": "사용자 화면을 열어요", "narration": "같은 메뉴의 판이 46명에서 45명으로 줄었어요. 다음에 남기는 사람의 순번은 숨긴 것과 상관없이 계속 이어져요.", "phone": false}]}, {"name": "⑤ 내 리뷰 확인과 신고", "goal": "리뷰한 메뉴를 펼쳐보기·목록에서 확인하고, 내 계정·신고를 쓰는 길", "steps": [{"image": "screenshots/27-내리뷰표시펼쳐보기.png", "title": "내가 남긴 메뉴 표시", "action": "내가 리뷰한 메뉴를 가운데로 가져와요", "narration": "내가 리뷰한 메뉴 카드에는 내 판정과 순번이 같이 적혀 있어요.", "phone": false}, {"image": "screenshots/28-내리뷰표시목록.png", "title": "목록에서 내 순번 보기", "action": "목록 버튼을 눌러요", "narration": "목록 보기에서도 리뷰한 메뉴마다 내 리뷰 줄이 붙어 있어요.", "phone": false}, {"image": "screenshots/29-내계정.png", "title": "내 계정", "action": "오른쪽 위 내 닉네임을 눌러요", "narration": "닉네임과 가입 방법을 볼 수 있어요. 로그아웃과 탈퇴도 여기서 해요.", "phone": false}, {"image": "screenshots/30-권리침해신고권리고르기.png", "title": "권리 침해 신고", "action": "권리 종류를 골라요", "narration": "사진이나 상표 문제가 있으면 신고할 수 있어요. 어떤 권리 침해인지 고르는 창이 떠요.", "phone": false}, {"image": "screenshots/31-신고쓰기.png", "title": "신고 쓰기", "action": "내용과 연락처를 적어요", "narration": "어느 화면의 무엇이 문제인지 쓰고, 결과를 받을 연락처를 적어요.", "phone": false}, {"image": "screenshots/32-신고접수.png", "title": "신고 접수", "action": "신고 보내기를 눌러요", "narration": "접수됐다는 안내가 나와요. 신메뉴 보러 가기로 목록에 돌아갈 수 있어요.", "phone": false}]}];
+let fi = 0, si = 0;
+const visited = flows.map(f => f.steps.map(() => false));
+const $ = id => document.getElementById(id);
+
+function renderTabs() {
+  $('tabs').innerHTML = flows.map((f, i) =>
+    '<button class="flow-tab' + (i === fi ? ' active' : '') + '" data-f="' + i + '">' + f.name + '</button>').join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { fi = +b.dataset.f; si = 0; render(); }));
+}
+function renderList() {
+  const f = flows[fi];
+  const items = f.steps.map((s, i) =>
+    '<li class="' + (i === si ? 'active ' : '') + (visited[fi][i] ? 'visited' : '') + '"><button data-s="' + i + '"><span class="no"><span>' + (i + 1) + '</span></span><span>' + s.title + '</span></button></li>').join('');
+  const inner = '<h2>' + f.name + '</h2><ol>' + items + '</ol>';
+  $('steps').innerHTML = window.innerWidth < 768 ? '<details><summary>단계 목록 보기</summary>' + inner + '</details>' : inner;
+  $('steps').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { si = +b.dataset.s; render(); }));
+}
+function render() {
+  const f = flows[fi], s = f.steps[si];
+  visited[fi][si] = true;
+  renderTabs(); renderList();
+  const ph = !!s.phone;
+  $('browser').hidden = ph; $('phone').hidden = !ph;
+  const img = ph ? $('shotp') : $('shot');
+  img.src = s.image; img.alt = s.title + ' 화면';
+  $('addr').textContent = '신메뉴 얼리 리뷰 · ' + s.title;
+  $('bar').style.width = (visited[fi].filter(Boolean).length / f.steps.length * 100) + '%';
+  $('narr').innerHTML =
+    '<div class="tag">' + f.name + ' · ' + (si + 1) + ' / ' + f.steps.length + '</div>' +
+    '<h2>' + s.title + '</h2>' +
+    '<div class="action"><b>이 화면에서 하는 일</b>' + s.action + '</div>' +
+    '<p>' + s.narration + '</p><p class="goal">' + f.goal + '</p>' +
+    '<div class="nav"><button id="prev"' + (fi === 0 && si === 0 ? ' disabled' : '') + '>이전</button><button id="next" class="primary"' + (fi === flows.length - 1 && si === f.steps.length - 1 ? ' disabled' : '') + '>다음</button></div>' +
+    '<div class="hint">키보드 ← → 로도 넘길 수 있어요</div>';
+  $('prev').addEventListener('click', prev); $('next').addEventListener('click', next);
+}
+function next() { const f = flows[fi]; if (si < f.steps.length - 1) si++; else if (fi < flows.length - 1) { fi++; si = 0; } render(); }
+function prev() { if (si > 0) si--; else if (fi > 0) { fi--; si = flows[fi].steps.length - 1; } render(); }
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); });
+window.addEventListener('resize', renderList);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영자 메뉴 편집 - 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  [hidden]{display:none!important}
+  .admin-main form{max-width:640px}
+  .back{display:inline-flex;align-items:center;gap:var(--xs);min-height:44px;margin-bottom:var(--s);color:var(--text2);text-decoration:none;font-weight:600;font-size:15px}
+  .admin-main .field{margin-bottom:var(--l)}
+  .req{color:var(--error-text);font-weight:700}
+  fieldset{border:0;padding:0;margin:0 0 var(--l)}
+  legend{font-size:15px;font-weight:600;margin-bottom:var(--s);padding:0}
+  .radios{display:flex;flex-wrap:wrap;gap:var(--s) var(--l)}
+  .radios label{display:inline-flex;align-items:center;gap:var(--s);min-height:44px;font-weight:500;cursor:pointer}
+  .radios input{width:22px;height:22px;margin:0;accent-color:var(--primary)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--m)}
+  .photo-row{display:flex;gap:var(--s)}
+  .photo-row .input{flex:1}
+  .photo-row .btn{width:auto;padding:0 var(--m);height:48px;flex:none}
+  .preview{margin-top:var(--m);display:flex;gap:var(--m);align-items:flex-start}
+  .preview[hidden]{display:none}
+  .actions{display:flex;gap:var(--m);margin-top:var(--xl);flex-wrap:wrap}
+  .actions .btn{width:auto;min-width:160px;padding:0 var(--l)}
+  .note{font-size:13px;color:var(--text2);margin-top:var(--xs)}
+  .state-msg{padding:var(--m);border-radius:var(--r-input);background:var(--page);margin-bottom:var(--l);font-size:15px}
+  .state-msg.warn{background:#FFF7ED}
+  @media (max-width:767px){.two{grid-template-columns:1fr}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="admin">
+  <div id="navSlot"></div>
+  <main id="main" class="admin-main">
+    <a class="back" href="#" id="backLink"><span id="backIcon"></span>메뉴 목록</a>
+    <h1 id="title">메뉴 고치기</h1>
+    <div id="notFound" hidden></div>
+    <div id="banner" class="state-msg" role="status" hidden></div>
+
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="brand">브랜드 <span class="muted3" style="font-weight:400">(글자로만, 로고 없음)</span></label>
+        <input class="input" id="brand" autocomplete="off" aria-describedby="e-brand">
+        <p class="field-msg error" id="e-brand"></p>
+      </div>
+      <div class="field">
+        <label for="name">메뉴 이름 <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="name" autocomplete="off" aria-required="true" aria-describedby="e-name">
+        <p class="field-msg error" id="e-name"></p>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="release">출시일</label>
+          <input class="input" id="release" type="date" aria-describedby="e-release">
+          <p class="field-msg error" id="e-release"></p>
+        </div>
+        <div class="field">
+          <label for="saleStart">실제 판매 시작일·시각</label>
+          <input class="input" id="saleStart" type="datetime-local" aria-describedby="h-sale">
+          <p class="note" id="h-sale">어떤 길로든 처음 판 날이에요</p>
+        </div>
+      </div>
+
+      <fieldset aria-describedby="h-status e-status">
+        <legend>판매 상태</legend>
+        <div class="radios" id="statusRadios">
+          <label><input type="radio" name="status" value="soon">출시 예정</label>
+          <label><input type="radio" name="status" value="on">판매 중</label>
+          <label><input type="radio" name="status" value="limited">일부 한정</label>
+          <label><input type="radio" name="status" value="ended">판매 끝</label>
+        </div>
+        <p class="note" id="h-status">"판매 끝"은 브랜드 공지로 확인했을 때만 골라요</p>
+        <p class="field-msg error" id="e-status"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="source">확인한 출처 주소 <span class="req" aria-hidden="true">*</span> <span class="muted3" style="font-weight:400">(브랜드 발표 자료 등)</span></label>
+        <input class="input" id="source" type="url" inputmode="url" placeholder="https://" autocomplete="off" aria-describedby="e-source">
+        <p class="field-msg error" id="e-source"></p>
+      </div>
+      <div class="field">
+        <label for="checked">확인한 날짜 <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="checked" type="date" aria-describedby="h-checked e-checked" style="max-width:220px">
+        <p class="note" id="h-checked">화면에는 "○월 ○일 기준"으로 보여요</p>
+        <p class="field-msg error" id="e-checked"></p>
+      </div>
+
+      <fieldset>
+        <legend>재출시</legend>
+        <label class="check"><input type="checkbox" id="relaunch"><span>재출시예요</span></label>
+        <div class="field" id="roundField" hidden style="margin:var(--s) 0 0">
+          <label for="round">회차</label>
+          <input class="input" id="round" type="number" min="2" max="99" style="max-width:120px" aria-describedby="h-round e-round">
+          <p class="field-msg error" id="e-round"></p>
+        </div>
+        <p class="note" id="h-round">같은 메뉴가 다시 나온 거라면 같은 판으로 이어져요. 구성이 바뀌었다면 재출시가 아니라 새 메뉴로 만들어 주세요</p>
+      </fieldset>
+
+      <div class="field">
+        <label for="photoUrl">참고 사진 (Unsplash 주소) <span class="req" aria-hidden="true">*</span></label>
+        <div class="photo-row">
+          <input class="input" id="photoUrl" type="url" inputmode="url" placeholder="https://unsplash.com/photos/..." autocomplete="off" aria-describedby="e-photo">
+          <button type="button" class="btn btn-sub" id="previewBtn">미리 보기</button>
+        </div>
+        <p class="note">로고·브랜드 홍보 사진은 올리지 않아요. 일반 버거 사진만 쓰고 화면에는 "참고 이미지"로 보여요</p>
+        <p class="field-msg error" id="e-photo"></p>
+      </div>
+      <div class="field">
+        <label for="photoPick">프로토타입 사진 고르기 <span class="muted3" style="font-weight:400">(시험용: 폴더에 있는 사진 8장)</span></label>
+        <select class="input" id="photoPick" style="max-width:320px">
+          <option value="">사진을 골라 주세요</option>
+          <option value="1">사진 1</option><option value="2">사진 2</option><option value="3">사진 3</option><option value="4">사진 4</option>
+          <option value="5">사진 5</option><option value="6">사진 6</option><option value="7">사진 7</option><option value="8">사진 8</option>
+        </select>
+        <div class="preview" id="preview" hidden></div>
+      </div>
+      <div class="field">
+        <label for="photographer">사진가 이름 <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="photographer" autocomplete="off" aria-describedby="e-ph">
+        <p class="field-msg error" id="e-ph"></p>
+      </div>
+      <div class="field">
+        <label for="svg">대체 그림 (SVG 파일) <span class="muted3" style="font-weight:400">(사진을 못 쓸 때)</span></label>
+        <input class="input" id="svg" type="file" accept=".svg,image/svg+xml" style="padding:10px var(--m);height:auto" aria-describedby="h-svg">
+        <p class="note" id="h-svg">프로토타입에서는 파일 이름만 기록해요</p>
+      </div>
+
+      <label class="check"><input type="checkbox" id="peer"><span>다른 한 명이 점검했어요 (로고·매장·포장지 안 보임, 대표 색·서체 안 닮음)<span class="req" aria-hidden="true"> *</span></span></label>
+      <p class="field-msg error" id="e-peer"></p>
+
+      <p class="field-msg error" id="e-form" role="alert" style="font-size:15px"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-sub" id="saveDraft">초안 저장</button>
+        <button type="submit" class="btn" id="publish">공개하기</button>
+      </div>
+      <p class="note">공개 전에는 앱에 보이지 않아요. 공개하면 01 · 02 화면에 바로 나와요</p>
+    </form>
+  </main>
+</div>
+<script>
+(function () {
+  if (!App.requireAdmin()) return;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lsGet(k, d) { try { var v = localStorage.getItem('elr_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem('elr_' + k, JSON.stringify(v)); } catch (e) { /* 저장 막힘 */ } }
+
+  $('#navSlot').outerHTML = App.adminNavHTML('19');
+  App.bindAdminNav();
+  $('#backIcon').innerHTML = App.icons.back(20);
+  $('#backLink').href = App.url('19');
+
+  /* ---- 어떤 메뉴를 고치는가 ---- */
+  var id = App.params().id || '';
+  var drafts = lsGet('menuDrafts', {});
+  var published = id ? App.menuById(id) : null;
+  var isNew = !id;
+  var current = drafts[id] || published; // 초안이 있으면 초안부터 이어서 고침
+  if (id && !current) {
+    $('#f').hidden = true; $('#title').textContent = '메뉴를 찾을 수 없어요';
+    $('#notFound').hidden = false;
+    $('#notFound').innerHTML = App.stateHTML('주소가 잘못됐거나 지워진 메뉴예요', '메뉴 목록으로', 'nfBtn');
+    $('#nfBtn').addEventListener('click', function () { App.go('19'); });
+    return;
+  }
+  if (isNew) { $('#title').textContent = '새 메뉴 만들기'; $('#backLink').lastChild.textContent = '메뉴 목록'; }
+
+  function nextId() {
+    var max = 8; App.getMenus().forEach(function (m) { var n = parseInt(String(m.id).slice(1), 10); if (n > max) max = n; });
+    Object.keys(drafts).forEach(function (k) { var n = parseInt(String(k).slice(1), 10); if (n > max) max = n; });
+    return 'm' + (max + 1);
+  }
+  var menuId = isNew ? nextId() : id;
+
+  function fill(m) {
+    $('#brand').value = m.brand || ''; $('#name').value = m.name || '';
+    $('#release').value = m.releaseDate || ''; $('#saleStart').value = m.saleStartAt || '';
+    $$('input[name=status]').forEach(function (r) { r.checked = r.value === m.status; });
+    $('#source').value = m.sourceUrl || ''; $('#checked').value = m.statusDate || '';
+    $('#relaunch').checked = !!m.relaunch; $('#round').value = m.relaunchRound || '';
+    $('#photoUrl').value = m.photoUrl || ''; $('#photoPick').value = m.photo || '';
+    $('#photographer').value = m.photographer || (m.photo ? App.photoCredit(m).replace(/^사진: /, '').replace(/ \/ Unsplash$/, '') : '');
+    $('#peer').checked = !!m.peerChecked; svgName = m.svgName || '';
+    toggleRound(); if (m.photo) showPreview();
+  }
+  var svgName = '';
+  function toggleRound() { $('#roundField').hidden = !$('#relaunch').checked; }
+  $('#relaunch').addEventListener('change', toggleRound);
+  if (!isNew || current) fill(current || {});
+  if (drafts[id]) { var b = $('#banner'); b.hidden = false; b.textContent = published ? '저장해 둔 초안을 이어서 보고 있어요. 공개하면 앱에 반영돼요' : '아직 공개 전인 초안이에요'; }
+
+  /* ---- 사진 미리 보기 ---- */
+  function showPreview() {
+    var n = parseInt($('#photoPick').value, 10), p = $('#preview');
+    if (!n) { p.hidden = true; return; }
+    var fake = { photo: n };
+    p.hidden = false;
+    p.innerHTML = App.photoHTML(fake, 'card') + '<p class="caption muted">참고 이미지로 이렇게 보여요<br>' + esc(App.photoCredit(fake)) + '</p>';
+    if (!$('#photographer').value.trim()) $('#photographer').value = App.photoCredit(fake).replace(/^사진: /, '').replace(/ \/ Unsplash$/, '');
+  }
+  $('#photoPick').addEventListener('change', showPreview);
+  $('#previewBtn').addEventListener('click', function () {
+    var u = $('#photoUrl').value.trim();
+    if (u && !/^https:\/\/(www\.)?unsplash\.com\//i.test(u)) { setErr('photo', 'Unsplash 주소(https://unsplash.com/...)만 쓸 수 있어요'); return; }
+    setErr('photo', '');
+    if (!$('#photoPick').value) { App.toast('아래에서 시험용 사진을 골라 주세요. 인터넷 사진은 프로토타입에서 불러오지 않아요'); $('#photoPick').focus(); return; }
+    showPreview();
+  });
+  $('#svg').addEventListener('change', function () { svgName = this.files && this.files[0] ? this.files[0].name : ''; });
+
+  /* ---- 칸 오류 표시 ---- */
+  var inputOf = { brand: '#brand', name: '#name', release: '#release', status: '#statusRadios input', source: '#source', checked: '#checked', round: '#round', photo: '#photoUrl', ph: '#photographer', peer: '#peer' };
+  function setErr(k, msg) {
+    var e = $('#e-' + k); if (e) e.textContent = msg || '';
+    var el = $(inputOf[k]);
+    if (el && el.classList) { if (msg) { el.classList.add('is-error'); el.setAttribute('aria-invalid', 'true'); } else { el.classList.remove('is-error'); el.removeAttribute('aria-invalid'); } }
+  }
+  function clearErrs() { Object.keys(inputOf).forEach(function (k) { setErr(k, ''); }); $('#e-form').textContent = ''; }
+  function firstFocus(k) { var el = $(inputOf[k]); if (el) { el.focus(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } }
+
+  function read() {
+    var st = $$('input[name=status]').filter(function (r) { return r.checked; })[0];
+    var pickN = parseInt($('#photoPick').value, 10);
+    return {
+      id: menuId, brand: $('#brand').value.trim(), name: $('#name').value.trim(), releaseDate: $('#release').value, saleStartAt: $('#saleStart').value,
+      status: st ? st.value : '', sourceUrl: $('#source').value.trim(), statusDate: $('#checked').value,
+      relaunch: $('#relaunch').checked, relaunchRound: $('#relaunch').checked ? $('#round').value : '',
+      photoUrl: $('#photoUrl').value.trim(), photo: pickN || '', photographer: $('#photographer').value.trim(), svgName: svgName, peerChecked: $('#peer').checked
+    };
+  }
+
+  /* ---- 초안 저장: 메뉴 이름만 있으면 됨 ---- */
+  $('#saveDraft').addEventListener('click', function () {
+    clearErrs(); var m = read();
+    if (!m.name) { setErr('name', '메뉴 이름을 넣어 주세요'); firstFocus('name'); return; }
+    drafts = lsGet('menuDrafts', {}); drafts[m.id] = m; lsSet('menuDrafts', drafts);
+    App.toast('초안으로 저장했어요. 아직 공개되지 않았어요');
+    var b = $('#banner'); b.hidden = false; b.textContent = published ? '저장해 둔 초안이 있어요. 공개하면 앱에 반영돼요' : '아직 공개 전인 초안이에요';
+    history.replaceState(null, '', App.url('20', { id: m.id }));
+  });
+
+  /* ---- 공개하기: 필수 칸을 모두 확인 ---- */
+  $('#f').addEventListener('submit', function (e) {
+    e.preventDefault(); clearErrs(); var m = read(), first = null;
+    function bad(k, msg) { setErr(k, msg); if (!first) first = k; }
+    if (!m.name) bad('name', '메뉴 이름을 넣어 주세요');
+    if (!m.brand) bad('brand', '브랜드를 글자로 넣어 주세요');
+    if (!m.releaseDate) bad('release', '출시일을 넣어야 공개할 수 있어요');
+    if (!m.status) bad('status', '판매 상태를 골라 주세요');
+    if (!m.sourceUrl) bad('source', '확인한 출처 주소를 넣어 주세요. 비어 있으면 공개할 수 없어요');
+    else if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(m.sourceUrl)) bad('source', '주소 모양이 맞지 않아요 (https://로 시작)');
+    if (!m.statusDate) bad('checked', '확인한 날짜를 넣어 주세요');
+    if (m.relaunch && !(parseInt(m.relaunchRound, 10) >= 2)) bad('round', '재출시 회차를 2 이상 숫자로 넣어 주세요');
+    if (!m.svgName) {
+      if (!/^https:\/\/(www\.)?unsplash\.com\//i.test(m.photoUrl)) bad('photo', 'Unsplash 주소를 넣어 주세요. 사진을 못 쓰면 대체 그림(SVG)을 골라요');
+      else if (!m.photo) bad('photo', '시험용 사진을 아래에서 골라 주세요');
+      if (!m.photographer) bad('ph', '사진가 이름을 넣어 주세요');
+    }
+    if (!m.peerChecked) bad('peer', '다른 한 명이 점검한 뒤에 공개할 수 있어요');
+    if (first) { $('#e-form').textContent = '빠진 곳이 있어서 공개하지 못했어요. 빨간 글을 확인해 주세요. 초안 저장은 할 수 있어요'; firstFocus(first); return; }
+    var out = {
+      id: m.id, name: m.name, brand: m.brand, releaseDate: m.releaseDate, status: m.status, statusDate: m.statusDate,
+      relaunch: m.relaunch, photo: m.photo || 1, saleStartAt: m.saleStartAt, sourceUrl: m.sourceUrl, relaunchRound: m.relaunchRound,
+      photoUrl: m.photoUrl, photographer: m.photographer, svgName: m.svgName, peerChecked: true, publishedAt: new Date().toISOString()
+    };
+    if (isNew) { out.again = 0; out.once = 0; }
+    App.saveMenu(out);
+    drafts = lsGet('menuDrafts', {}); delete drafts[m.id]; lsSet('menuDrafts', drafts);
+    var b = $('#publish'); b.classList.add('is-busy'); b.disabled = true;
+    App.toast('공개했어요. 01 · 02 화면에 나와요');
+    setTimeout(function () { App.go('19'); }, 900);
+  });
+})();
+</script>
+</body>
+</html>

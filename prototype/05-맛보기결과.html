@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신메뉴 얼리 리뷰 - 맛보기 결과</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js" defer></script>
+<style>
+  .got{padding:var(--s) var(--m) var(--m);text-align:center}
+  .got h1{font-size:24px}
+  .card-wrap{padding:0 var(--m)}
+  .card-wrap .proof-card{animation:rise 300ms ease-out;gap:4px;padding:18px}
+  .card-wrap .proof-card .photo{width:52%}
+  .actions{padding:var(--l) var(--m) 0}
+  .keep{margin-top:var(--m);font-size:13px;color:var(--text2);text-align:center}
+  .actions .btn-text{margin-top:var(--s)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-card">
+  <header id="top"></header>
+  <main id="main"></main>
+  <div id="foot"></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var id = App.params().id, m = App.menuById(id), main = document.getElementById('main');
+  App.renderTopbar(document.getElementById('top'), { title: '맛보기 결과', left: 'close', right: 'none', onLeft: function () { App.go('02', { id: id }); } });
+  if (!m) { main.innerHTML = App.stateHTML('찾을 수 없는 메뉴예요', '신메뉴 보러 가기', 'toList'); document.getElementById('toList').addEventListener('click', function () { App.go('01'); }); return; }
+  var t = App.taste(id);
+  if (App.isLoggedIn() && App.myReview(id)) { location.replace(App.url('04', { id: id, already: 1 })); return; }
+  if (!t) {
+    main.innerHTML = '<div class="state" role="status">' + App.icons.empty() + '<p>남긴 맛보기가 없어요. 10초면 고를 수 있어요</p><a class="btn" href="' + App.url(m.status === 'soon' ? '02' : '03', { id: id }) + '" style="width:auto;padding:0 var(--xl)">' + (m.status === 'soon' ? '메뉴 보기' : '리뷰하기') + '</a></div>';
+    return;
+  }
+  document.title = m.name + ' 맛보기 결과 - 신메뉴 얼리 리뷰';
+  document.getElementById('foot').innerHTML = App.footerHTML(m);
+  var again = t.verdict === 'again';
+  var card = '<div class="proof-card" aria-label="맛보기 카드: ' + App.esc(m.name) + ', 순번은 가려져 있어요, ' + App.VERDICT_TEXT[t.verdict] + '">' + App.photoHTML(m, 'square') +
+    '<div class="pc-name">' + App.esc(m.name) + '</div><div class="pc-rank">??번째 평가자</div>' +
+    '<div class="pc-verdict" style="color:' + (again ? '#9DBAFB' : '#FDBA8C') + '">' + (again ? '↻ 내 입맛엔 또 먹을래' : '1 내 입맛엔 한 번이면 충분') + '</div>' +
+    '<div class="pc-notes">내 입맛 기준 개인 의견 · 팬 제작<br>맛보기라 순번을 아직 몰라요</div></div>';
+  main.innerHTML = '<div class="got"><h1>맛보기로 남겼어요</h1></div><div class="card-wrap">' + card + '</div>' +
+    '<div class="actions"><a class="btn" href="' + App.url('06', { from: '05', id: id }) + '">가입하고 몇 번째인지 확인하기</a>' +
+    '<p class="keep">고른 내용은 이 기기에 7일 보관돼요.<br>기록을 지우거나 다른 브라우저로 가면 사라질 수 있어요</p>' +
+    '<a class="btn btn-text" href="' + App.url('01') + '">둘러보기로 돌아가기</a></div>';
+});
+</script>
+</body>
+</html>

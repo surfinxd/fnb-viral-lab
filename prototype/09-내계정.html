@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 계정 · 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  .info-list{margin:0;padding:var(--s) var(--m) 0}
+  .info-list .row2{display:flex;justify-content:space-between;align-items:center;gap:var(--m);min-height:56px;border-bottom:1px solid var(--line)}
+  .info-list dt{font-size:15px;color:var(--text2);font-weight:500}
+  .info-list dd{margin:0;font-size:16px;font-weight:700;text-align:right;overflow-wrap:anywhere}
+  .acts{padding:var(--l) var(--m) 0}
+  .withdraw-row{display:flex;justify-content:flex-end;margin-top:var(--xl)}
+  .withdraw-row .btn-danger{width:auto;padding:0 var(--m);color:var(--text3);font-weight:500;text-decoration:underline}
+  .hide-notice{margin:var(--m) var(--m) 0;padding:var(--m);border-radius:var(--r-card);background:var(--secondary-soft);border:1px solid var(--secondary)}
+  .hide-notice h2{font-size:16px;color:var(--secondary-text)}
+  .hide-notice ul{margin:var(--s) 0 0;padding-left:20px;font-size:15px}
+  .hide-notice .btn{margin-top:var(--s);height:44px;font-size:14px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-read">
+  <header id="topbar"></header>
+  <main id="main">
+    <div id="view"></div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var A = App, $ = A.$, view = $('#view');
+  A.renderTopbar($('#topbar'), { title: '내 계정', left: 'back', right: 'none', fallback: '01' });
+
+  function renderOut() { // 로그인하지 않았을 때
+    view.innerHTML = A.stateHTML('로그인하면 내 계정을 볼 수 있어요', '카카오로 시작하기', 'toLogin');
+    $('#toLogin').addEventListener('click', function () { A.go('06', { from: '09' }); });
+  }
+  function renderIn(u) {
+    view.innerHTML = '<div id="hideSlot"></div>' +
+      '<dl class="info-list">' +
+        '<div class="row2"><dt>닉네임</dt><dd id="nickVal"></dd></div>' +
+        '<div class="row2"><dt>가입 방법</dt><dd>카카오</dd></div>' +
+      '</dl>' +
+      '<div class="acts"><button type="button" class="btn btn-sub" id="logoutBtn" style="height:56px">로그아웃</button>' +
+      '<div class="withdraw-row"><button type="button" class="btn btn-danger" id="withdrawBtn">탈퇴하기</button></div></div>';
+    $('#nickVal').textContent = u.nickname;
+    $('#logoutBtn').addEventListener('click', function () { A.logout(); A.go('01'); });
+    $('#withdrawBtn').addEventListener('click', askWithdraw);
+    showHideNotices();
+  }
+  /* 운영자가 숨긴 리뷰 안내 (elr_hideNotices: {reviewId, menuId, rank, text, seen}) */
+  function showHideNotices() {
+    var raw = A.store.get('hideNotices', []), all = Array.isArray(raw) ? raw : Object.keys(raw || {}).map(function (k) { return raw[k]; });
+    var fresh = all.filter(function (n) { return n && !n.seen; });
+    if (!fresh.length) return;
+    var box = document.createElement('section'); box.className = 'hide-notice'; box.setAttribute('role', 'status'); box.setAttribute('aria-labelledby', 'hnT');
+    box.innerHTML = '<h2 id="hnT">운영 기준에 따라 숨겨졌어요</h2><ul></ul><button type="button" class="btn btn-sub">확인했어요</button>';
+    var ul = box.querySelector('ul');
+    fresh.forEach(function (n) {
+      var m = n.menuId ? A.menuById(n.menuId) : null, li = document.createElement('li');
+      li.textContent = (m ? m.name + ' ' : '') + (n.rank ? n.rank + '번째 리뷰' : '리뷰') + (n.text ? ': ' + n.text : '');
+      ul.appendChild(li);
+    });
+    box.querySelector('button').addEventListener('click', function () {
+      var cur = A.store.get('hideNotices', []);
+      (Array.isArray(cur) ? cur : Object.keys(cur).map(function (k) { return cur[k]; })).forEach(function (n) { if (n) n.seen = true; });
+      A.store.set('hideNotices', Array.isArray(cur) ? cur : Object.keys(cur).map(function (k) { return cur[k]; }));
+      box.remove();
+    });
+    $('#hideSlot').appendChild(box);
+  }
+  function renderGone() {
+    view.innerHTML = A.stateHTML('탈퇴했어요. 그동안 함께해 주셔서 고마워요', '둘러보기로 돌아가기', 'toHome');
+    $('#toHome').addEventListener('click', function () { A.go('01'); });
+    var h = view.querySelector('p'); h.setAttribute('tabindex', '-1'); h.focus();
+  }
+
+  /* 탈퇴 확인 창: 되돌릴 수 없는 것들을 먼저 적고 확인받음 (공통 확인 창) */
+  function askWithdraw() {
+    A.confirm({ title: '정말 탈퇴할까요?', body: ['개인 정보는 바로 지워져요', '남긴 리뷰는 누가 남겼는지 떼고 비율에만 남아요', '공유한 카드 그림은 지울 수 없어요', '받은 순번은 다른 사람에게 다시 주지 않아요'], ok: '탈퇴하기', cancel: '그만두기', danger: true }).then(function (yes) {
+      if (yes) { A.withdraw(); A.toast('탈퇴했어요'); renderGone(); }
+    });
+  }
+
+  var u = A.user();
+  if (u) renderIn(u); else renderOut();
+})();
+</script>
+</body>
+</html>

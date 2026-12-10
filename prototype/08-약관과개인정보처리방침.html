@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관과 개인정보 처리방침 · 신메뉴 얼리 리뷰</title>
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+<style>
+  .tabs{display:flex;gap:var(--s);padding:var(--s) var(--m) var(--m);position:sticky;top:65px;background:var(--page);z-index:10;width:calc(100% - 32px);max-width:720px;margin:12px auto 0}
+  .tabs .pill{height:44px;padding:0 var(--m);background:var(--page)}
+  .tabs .pill[aria-pressed="true"]{background:var(--text);color:#fff}
+  .doc{padding:0 var(--m)}
+  .doc h1{font-size:22px;margin-bottom:var(--xs)}
+  .doc .draft{margin-bottom:var(--l);font-size:13px;color:var(--text3)}
+  .doc section{padding:var(--m) 0;border-top:1px solid var(--line)}
+  .doc h2{font-size:17px}
+  .doc p{margin-top:var(--xs);font-size:15px;color:var(--text2);font-weight:400;line-height:1.6;overflow-wrap:anywhere}
+  .doc .gloss{margin-top:var(--xs);padding:8px 12px;background:var(--page);border-radius:var(--r-input);font-size:14px;color:var(--text2)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="app w-read">
+  <header id="topbar"></header>
+  <nav class="tabs" aria-label="문서 고르기">
+    <button type="button" class="pill" id="tabTerms" aria-pressed="true" aria-controls="panelTerms">이용약관</button>
+    <button type="button" class="pill" id="tabPriv" aria-pressed="false" aria-controls="panelPriv">개인정보 처리방침</button>
+  </nav>
+  <main id="main">
+
+    <article class="doc" id="panelTerms" aria-labelledby="hTerms">
+      <h1 id="hTerms" tabindex="-1">이용약관</h1>
+      <p class="draft">프로토타입 문구예요. 최종 문구는 법률 확인 뒤에 넣어요</p>
+      <section><h2>1. 리뷰는 직접 먹어 본 사람만 남겨요</h2>
+        <p>이 서비스의 리뷰는 직접 먹어 본 신메뉴에 대한 내 입맛 기준의 개인 의견이에요. 먹지 않고 남기거나, 다른 사람 대신 남기면 안 돼요.</p></section>
+      <section><h2>2. 브랜드 관계자·대가 받은 분은 리뷰 금지</h2>
+        <p>해당 브랜드에서 일하거나, 리뷰 대가로 돈·상품·혜택을 받은 분은 그 메뉴의 리뷰를 남길 수 없어요.</p></section>
+      <section><h2>3. 한 사람 한 메뉴에 한 번</h2>
+        <p>같은 메뉴에는 한 번만 남길 수 있어요. 판정은 "또 먹을래"와 "한 번이면 됨" 두 가지예요.</p></section>
+      <section><h2>4. 순번은 기록일 뿐이에요</h2>
+        <p>"몇 번째 평가자" 순번은 남긴 순서를 알려 주는 기록이에요. 경품·할인 같은 혜택은 없어요. 리뷰 카드를 공유할 때도 이 점을 지켜 주세요.</p></section>
+      <section><h2>5. 팬이 만든 서비스예요</h2>
+        <p>브랜드와 관계없는 팬 제작 서비스예요. 메뉴 사진은 실제 메뉴와 다른 참고 이미지이고, 브랜드 이름은 그 브랜드가 한 평가로 읽히지 않게 쓸게요.</p></section>
+      <section><h2>6. 권리 침해 요청과 임시로 가리는 절차</h2>
+        <p>내 권리가 침해되었다고 느끼면 "권리 침해 신고"로 알려 주세요. 받은 즉시 가리는 것을 목표로 하고, 늦어도 24시간 안에 가려요. 확인한 뒤 다시 보이게 하거나 계속 가릴지 정해요.</p></section>
+      <section><h2>7. 탈퇴</h2>
+        <p>언제든 "내 계정"에서 탈퇴할 수 있어요. 탈퇴해도 이미 공유한 리뷰 카드 그림은 지울 수 없어요.</p></section>
+    </article>
+
+    <article class="doc" id="panelPriv" aria-labelledby="hPriv" hidden>
+      <h1 id="hPriv" tabindex="-1">개인정보 처리방침</h1>
+      <p class="draft">프로토타입 문구예요. 최종 문구는 법률 확인 뒤에 넣어요</p>
+      <section><h2>받는 정보</h2>
+        <p>카카오 회원 구분 번호와 닉네임, 이 두 가지만 받아요. 이름·전화번호·이메일·비밀번호는 받지 않아요.</p>
+        <p class="gloss">회원 구분 번호: 카카오가 사람마다 붙여 둔 번호예요. 이 번호로 같은 사람인지만 알아봐요.</p></section>
+      <section><h2>쓰는 곳</h2>
+        <p>같은 메뉴에 두 번 남기지 않게 막고, 내가 남긴 순번을 다시 보여 주는 데에만 써요. 광고나 다른 곳에 넘기지 않아요.</p></section>
+      <section><h2>다시 방문을 세는 기기 표식과 거부하는 방법</h2>
+        <p>몇 번 다시 왔는지 세려고 이 휴대폰에 작은 표시를 남겨요. 누구인지 알아볼 수 있는 정보는 담지 않아요.</p>
+        <p class="gloss">기기 표식: 이 휴대폰 브라우저에 남는 작은 기록이에요. 브라우저 설정의 "사이트 데이터 지우기"로 지우거나 저장을 막을 수 있어요. 막아도 리뷰는 볼 수 있어요.</p></section>
+      <section><h2>보관과 지움</h2>
+        <p>탈퇴하면 개인 정보는 바로 지워요. 백업해 둔 복사본은 30일 안에 모두 지워요. 남긴 리뷰는 누가 남겼는지 떼고 비율에만 남아요.</p></section>
+      <section><h2>만 14세 미만</h2>
+        <p>만 14세 미만은 가입할 수 없어요.</p></section>
+      <section><h2>문의</h2>
+        <p>궁금한 점은 운영 메일로 보내 주세요. 운영 메일 주소는 공개 전에 이곳에 넣어요.</p></section>
+    </article>
+  </main>
+  <div id="footerSlot"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var A = App, $ = A.$, P = A.params();
+  A.renderTopbar($('#topbar'), { title: '약관과 개인정보 처리방침', left: 'back', right: 'none', fallback: '01' });
+  $('#footerSlot').innerHTML = A.footerHTML();
+
+  var tabs = { terms: [$('#tabTerms'), $('#panelTerms')], privacy: [$('#tabPriv'), $('#panelPriv')] };
+  function show(key, focusHeading) {
+    Object.keys(tabs).forEach(function (k) {
+      var on = k === key; tabs[k][0].setAttribute('aria-pressed', String(on)); tabs[k][1].hidden = !on;
+    });
+    try { history.replaceState(null, '', '?tab=' + key); } catch (e) { /* 파일로 열 때 막힐 수 있음 */ }
+    if (focusHeading) tabs[key][1].querySelector('h1').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  $('#tabTerms').addEventListener('click', function () { show('terms'); });
+  $('#tabPriv').addEventListener('click', function () { show('privacy'); });
+  show(P.tab === 'privacy' ? 'privacy' : 'terms');
+})();
+</script>
+</body>
+</html>
